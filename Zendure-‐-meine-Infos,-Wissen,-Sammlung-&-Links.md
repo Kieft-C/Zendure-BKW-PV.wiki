@@ -8,13 +8,8 @@ Die technischen Angaben bei Solarmodulen sind für verschiedene Betrachtungspunk
  und das Testen unter festgelegten Normalbedingungen, NOCT.
 
 ![The-difference-between-STC-and-NOCT-in-photovoltaic-modules](https://github.com/user-attachments/assets/c7de4d25-31f8-421a-a18d-d78ce1b7c80d)
+
 Die Solareinstrahlung an einem Sommertag in Mitteleuropa beträgt rund 700 W/m2.
-
-
-<!--EndFragment-->
-</body>
-</html>
-
 
 Die Leerlaufspannung Voc ist die Spannung welche max. erreicht wird, aber durch geringe Temperaturen erhöht wird.
 Die Leerlaufspannung ist so hoch, wenn noch keine Sonne direkt das Panel trifft. Also es noch nicht arbeitet (Klemmspannung) aber schon gern "loslegen" würde.
