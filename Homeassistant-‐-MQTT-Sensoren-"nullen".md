@@ -1,15 +1,17 @@
-nach Erfolgreicher Einbindung der Sensoren in Homeassistant nach:
-https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
+Nach erfolgreicher Einbindung der MQTT Sensoren in Homeassistant
+- https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant -
 
-werden manche Sensoren nicht mehr ausreichend oft aktualisiert und bleiben mit falschen (alten) Werten stehen.
-Diese Sensoren sollte man nullen, damit die Statistik in HA nicht falsche Sachen verarbeitet.
+...werden manche Sensoren nicht mehr ausreichend oft aktualisiert und bleiben mit alten (falsch wirkenden) Werten stehen.
+Diese Sensoren kann man "nullen", damit die Statistik in HA korrekter dargestellt wird.
 
-z-master42 hat dies ebenfalls sehr gut bereits eingebunden.
-Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automation erstellt in HA.
-In HA Einstellungen -> Automationen & Szenen -> + Automation erstellen -> "Neue Automation erstellen"
-dann über die drei Punkte oben rechts "in YAML bearbeiten" und den Code einfügen.
+z-master42 hat dies ebenfalls sehr gut bereits erläutert.
+Ich zeige einen zweiten Weg, wie ich meine "Nullung" durchführe in HA.
+
+In HA unter "Einstellungen" -> "Automationen & Szenen" -> "+ Automation erstellen" (unten rechts) -> "Neue Automation erstellen"
+dann über die drei Punkte oben rechts "in YAML bearbeiten" und den Code dort einfügen.
+
 Zusätzlich <appKey>/<deviceID>/state abändern, wie in der mqtt.yaml.
-Und wie immer, extrem auf die Anordnungen & Einrückungen des Codes achten beim kopieren/bearbeiten.
+Darauf achten das beim kopieren des Codes alle Einrückungen, Groß- und Kleinschreibungen und Bestandteile bestehen bleiben.
 
 Automation "#Batterie Ladeleistung Nullen"
 ```
