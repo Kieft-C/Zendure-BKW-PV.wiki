@@ -6,6 +6,10 @@ Diese Sensoren sollte man nullen, damit die Statistik in HA nicht falsche Sachen
 
 z-master42 hat dies ebenfalls sehr gut bereits eingebunden.
 Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automation erstellt in HA.
+In HA Einstellungen -> Automationen & Szenen -> + Automation erstellen -> "Neue Automation erstellen"
+dann über die drei Punkte oben rechts "in YAML bearbeiten" und den Code einfügen.
+Zusätzlich <appKey>/<deviceID>/state abändern, wie in der mqtt.yaml.
+Und wie immer, extrem auf die Anordnungen & Einrückungen des Codes achten beim kopieren/bearbeiten.
 
 Automation "#Batterie Ladeleistung Nullen"
 ```
