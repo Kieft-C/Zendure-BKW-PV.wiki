@@ -7,12 +7,12 @@ bereits sehr gute Erläuterungen zu den Zendure Akkus (LiFePo4) geschrieben:
 
 externer Link zu Test von Zendure Akku's
 - [Zendure AB2000 Akku im Test – beheizbarer Akku für den Winterbetrieb Quelle: https://www.smartzone.de/zendure-ab2000-akku-test/](https://www.smartzone.de/zendure-ab2000-akku-test/)
-- [https://www.vatrerpower.com/de-de/blogs/news/lifepo4-voltage-chart-a-comprehensive-guide?srsltid=AfmBOooBK2GyR6zGrwyXU7kgwF149K2jQ2Oc0kMagV7JPyH8dYJtsclC](LiFePO4-Spannungsdiagramm: Ein umfassender Leitfaden )
+- [LiFePO4-Spannungsdiagramm: Ein umfassender Leitfaden ](https://www.vatrerpower.com/de-de/blogs/news/lifepo4-voltage-chart-a-comprehensive-guide?srsltid=AfmBOooBK2GyR6zGrwyXU7kgwF149K2jQ2Oc0kMagV7JPyH8dYJtsclC)
 
-Ich empfehle jedem, der "Probleme" bzw. Fragen hat, dies einmal durchzulesen, es hilft zum Grundverständnis,
-wie LiFePo4 Akku's funktionieren und behandelt & überwacht werden müssen.
+Ich empfehle jedem, der "Probleme" bzw. Fragen hat, dies durchzulesen, es hilft zum Grundverständnis,
+wie LiFePo4 Akku's funktionieren bzw. behandelt & überwacht werden sollten für eine lange Zukunft.
 
-Fehlen tut hier nur die Betrachtung von dem neuen Produkt "[HYPER2000](https://www.zendure.de/products/hyper-2000?_gl=1*1yn7s2z*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)" bzw. "[ACE1500](https://www.zendure.de/products/ace-1500?_gl=1*q0ypmq*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)".
+Fehlen tut in der Betrachtung von "surfer1264" die neuen Funktionen bzw. Produkte "[HYPER2000](https://www.zendure.de/products/hyper-2000?_gl=1*1yn7s2z*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)" bzw. "[ACE1500](https://www.zendure.de/products/ace-1500?_gl=1*q0ypmq*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)".
 Beide Produkte ermöglichen ua. ein Laden über das Netz (AC).
 
 Zendure hat interpretiert zwei Erfahrungsschritte in den letzten Jahren gemacht:
@@ -21,9 +21,14 @@ Zendure hat interpretiert zwei Erfahrungsschritte in den letzten Jahren gemacht:
 2. die Heizung allein bringt keine stetige Sicherheit und der Drift vom nicht ausgreiften BMS führt trotzdessen zur ungewollten Tiefentladung.
 Der Zendure (AllinOne Speicher) AIO2400 ist leider wohl stark betroffen in dem Winter 2024/2025.
 Der Speicher besitzt ebenfalls eine Heizung, aber durch mangelende Ladung durch PV-Strom und fehlende Ladungfunktion via Netz (AC) ist binnen Wochen die Zellen im Akku immer weiter abgedriftet. Es wurde die min. Zell-Entladespannung unterschritten und das BMS hat den Akku "geschlossen".
+Sodass selbst bei eingehender PV-Leistung oder dem zusätzlich erwerbaren Ladegerät es nicht mehr zu retten ist. Ein Totalausfall, leider.
 
+### (!) Tiefentladene LiFePo4 Akkus sollte man NIE laienhaft versuchen zu laden, da sich bei der Tiefentladung die Zellchemie auflöst. Diese kann ggf. sich wieder fangen beim "beleben" aber die Gefahr ist groß das er unkontrolliert heiß wird und sich aufbläht. (!)
 
-
+3. Durch die AC-Ladefunktion vom Hyper & Ace erfolgt bei erreichen der min. Zell-Entladespannung eine "Safety-Ladung".
+Diese AC-Safetyladung erfolgt unabhängig von dem vorherigen Modi / Einstellungen und hat nichts mit der Akku-Kalibirierung zu tun.
+Er lädt den Akku auf die zuletzt persönlich gewählten eingestellten untere SoC Grenze. (Standardmäßig bei 10%).
+Dies bedeutet, wenn man die SoC Grenze auf 35% setzt und lange die 100% nicht erreicht hat, der Akku abgedriftet und die Ladestandsanzeige nicht mehr korrekt stimmt, lädt er soviel Leistung in den Akku, bis die errechneten 35% Ladung wieder hergestellt sind.
 
 ------------
 ### Homeassistant
