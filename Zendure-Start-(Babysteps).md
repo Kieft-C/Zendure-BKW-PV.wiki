@@ -114,9 +114,46 @@ Automation: #OutputHomePower auf 0 nach 300sec Inaktivität
       payload: '{"outputHomePower":0}'
       topic: <appKey>/<deviceID>/state
   mode: single
-
 ```
-
+Automation: #solarpower1 auf 0 nach 180sec Inaktivität
 ```
-
+- id: '<deineAutomationID>'
+  alias: Setze solarpower1 auf 0, wenn er sich 180 Sekunden lang nicht ändert
+  description: Setze den Sensor solarpower1 auf 0, wenn er sich 180 Sekunden lang
+    nicht ändert.
+  triggers:
+  - entity_id:
+    - sensor.solarpower1
+    for:
+      seconds: 180
+    trigger: state
+  conditions: []
+  actions:
+  - action: mqtt.publish
+    data:
+      qos: '0'
+      payload: '{"solarPower1":0}'
+      topic: <appKey>/<deviceID>/state
+  mode: single
+```
+Automation: #solarpower2 auf 0 nach 180sec Inaktivität
+```
+- id: '<deineAutomationID>'
+  alias: Setze solarpower2 auf 0, wenn er sich 180 Sekunden lang nicht ändert
+  description: Setze den Sensor solarpower2 auf 0, wenn er sich 180 Sekunden lang
+    nicht ändert.
+  triggers:
+  - entity_id:
+    - sensor.solarpower2
+    for:
+      seconds: 180
+    trigger: state
+  conditions: []
+  actions:
+  - action: mqtt.publish
+    data:
+      qos: '0'
+      payload: '{"solarPower2":0}'
+      topic: <appKey>/<deviceID>/state
+  mode: single
 ```
