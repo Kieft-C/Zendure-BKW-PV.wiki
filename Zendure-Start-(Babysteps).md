@@ -7,7 +7,7 @@ Diese Sensoren sollte man nullen, damit die Statistik in HA nicht falsche Sachen
 z-master42 hat dies ebenfalls sehr gut bereits eingebunden.
 Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automation erstellt in HA.
 
-``#Batterie Ladeleistung Nullen`
+`#Batterie Ladeleistung Nullen`
 `- id: '<deineAutomationID>'`
   `alias: Batterieladung nullen`
   `description: ''`
@@ -40,5 +40,5 @@ Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automa
       `retain: false`
       `topic: <appKey>/<deviceID>/state`
       `payload: '{"outputPackPower":0}'`
-  `mode: single``
+  `mode: single`
 
