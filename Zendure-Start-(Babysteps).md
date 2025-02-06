@@ -7,7 +7,8 @@ Diese Sensoren sollte man nullen, damit die Statistik in HA nicht falsche Sachen
 z-master42 hat dies ebenfalls sehr gut bereits eingebunden.
 Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automation erstellt in HA.
 
-```#Batterie Ladeleistung Nullen
+Automation "#Batterie Ladeleistung Nullen"
+```
 - id: '<deineAutomationID>'
   alias: Batterieladung nullen
   description: ''
@@ -40,10 +41,11 @@ Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automa
       retain: false
       topic: <appKey>/<deviceID>/state
       payload: '{"outputPackPower":0}'
-  mode: single ```
+  mode: single
+```
 
-
-```#Batterie Entladeleistung Nullen
+Automation "#Batterie Entladeleistung Nullen"
+```
 - id: '<deineAutomationID>'
   alias: Batterieentladung nullen
   description: ''
@@ -65,9 +67,10 @@ Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automa
       topic: <appKey>/<deviceID>/state
       payload: '{"outputPackPower":0}'
     action: mqtt.publish
-  mode: single```
-
-```#OutputpackPower auf 0 nach 300sec Inaktivität
+  mode: single
+```
+Automation: #OutputpackPower auf 0 nach 300sec Inaktivität
+```
 - id: '<deineAutomationID>'
   alias: Setze outputpackpower auf 0 nach 300 Sekunden Inaktivität
   description: Setze den Sensor outputpackpower auf 0, wenn er sich 180 Sekunden lang
@@ -87,10 +90,10 @@ Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automa
       qos: '0'
       payload: '{"outputPackPower":0}'
       topic: <appKey>/<deviceID>/state
-  mode: single```
-
+  mode: single
 ```
-#OutputHomePower auf 0 nach 300sec Inaktivität
+Automation: #OutputHomePower auf 0 nach 300sec Inaktivität
+```
 - id: '<deineAutomationID>'
   alias: Setze outputhomepower auf 0 nach 300 Sekunden Inaktivität
   description: Setze den Sensor outputhomepower auf 0, wenn er sich 180 Sekunden lang
