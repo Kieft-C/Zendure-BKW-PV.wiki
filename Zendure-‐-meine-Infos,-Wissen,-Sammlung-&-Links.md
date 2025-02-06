@@ -3,6 +3,7 @@
 bereits sehr gute Erläuterungen zu den Zendure Akkus (LiFePo4) geschrieben:
 - [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
 - [Allgemeines zu LiFePO Akkus](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
+- [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
 - [Erfahrungsbericht 30.11.2024](https://github.com/surfer1264/Zendure-Stuff/wiki/Erfahrungsbericht-30.11.2024)
 
 externer Link zu Test von Zendure Akku's
