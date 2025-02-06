@@ -9,29 +9,28 @@ Ich zeige nur einen parallel Weg auf, ich habe so pro "nullung" eine YAML-Automa
 
 Automation "#Batterie Ladeleistung Nullen"
 ```
-- id: '<deineAutomationID>'
-  alias: Batterieladung nullen
-  description: ''
-  triggers:
+alias: Batterieladung nullen
+description: ""
+triggers:
   - entity_id:
-    - sensor.outputpackpower
+      - sensor.outputpackpower
     above: 0
     trigger: numeric_state
-  conditions:
+conditions:
   - condition: not
     conditions:
-    - condition: state
-      entity_id: sensor.packinputpower
-      state: '0'
-    - condition: state
-      entity_id: sensor.outputpackpower
-      state: '0'
-  actions:
+      - condition: state
+        entity_id: sensor.packinputpower
+        state: "0"
+      - condition: state
+        entity_id: sensor.outputpackpower
+        state: "0"
+actions:
   - metadata: {}
     data:
-      qos: '0'
+      qos: "0"
       topic: <appKey>/<deviceID>/state
-      payload: '{"packInputPower":0}'
+      payload: "{\"packInputPower\":0}"
     action: mqtt.publish
   - action: mqtt.publish
     metadata: {}
@@ -40,8 +39,8 @@ Automation "#Batterie Ladeleistung Nullen"
       qos: 0
       retain: false
       topic: <appKey>/<deviceID>/state
-      payload: '{"outputPackPower":0}'
-  mode: single
+      payload: "{\"outputPackPower\":0}"
+mode: single
 ```
 
 Automation "#Batterie Entladeleistung Nullen"
