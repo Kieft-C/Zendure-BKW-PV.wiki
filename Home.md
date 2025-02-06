@@ -23,7 +23,7 @@ Der Zendure (AllinOne Speicher) AIO2400 ist leider wohl stark betroffen in dem W
 Der Speicher besitzt ebenfalls eine Heizung, aber durch mangelende Ladung durch PV-Strom und fehlende Ladungfunktion via Netz (AC) ist binnen Wochen die Zellen im Akku immer weiter abgedriftet. Es wurde die min. Zell-Entladespannung unterschritten und das BMS hat den Akku "geschlossen".
 Sodass selbst bei eingehender PV-Leistung oder dem zusätzlich erwerbaren Ladegerät es nicht mehr zu retten ist. Ein Totalausfall, leider.
 
-### (!) Tiefentladene LiFePo4 Akkus sollte man NIE laienhaft versuchen zu laden, da sich bei der Tiefentladung die Zellchemie auflöst. Diese kann ggf. sich wieder fangen beim "beleben" aber die Gefahr ist groß das er unkontrolliert heiß wird und sich aufbläht. (!)
+**_(!) Tiefentladene LiFePo4 Akkus sollte man NIE laienhaft versuchen zu laden, da sich bei der Tiefentladung die Zellchemie auflöst. Diese kann ggf. sich wieder fangen beim "beleben" aber die Gefahr ist groß das er unkontrolliert heiß wird und sich aufbläht. (!)_**
 
 3. Durch die AC-Ladefunktion vom Hyper & Ace erfolgt bei erreichen der min. Zell-Entladespannung eine "Safety-Ladung".
 Diese AC-Safetyladung erfolgt unabhängig von dem vorherigen Modi / Einstellungen und hat nichts mit der Akku-Kalibirierung zu tun.
