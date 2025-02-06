@@ -1,4 +1,4 @@
-### Thema **Akku**
+### Thema **Akku / BMS / SoC**
 [surfer1264](https://github.com/surfer1264)
 bereits sehr gute Erläuterungen zu den Zendure Akkus (LiFePo4) geschrieben:
 - [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
