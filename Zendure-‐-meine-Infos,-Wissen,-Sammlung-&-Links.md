@@ -2,54 +2,89 @@
 
 Die technischen Angaben bei Solarmodulen sind für verschiedene Betrachtungspunkte und können nicht durchmischt werden.
 1. Die "STC" Leistung is die Angabe welche im Idealzustand erreicht wird, bei perfekten Winkel, Bescheinung, Temperatur etc. - dies erreicht man selten bis nie in unseren Breiten.
-2. Die "NOCT" Leistung ist realistischer, ich nehme mir aber, um safe zu sein meist die Mitte von NOCT&STC Angaben.
+2. Die "NOCT" Leistung ist realistischer, ich nehme mir aber, um safe zu sein meist die Mitte bei manchen Werten von den NOCT & STC Angaben.
 
  Das Testen unter festgelegten Idealbedingungen, STC,
  und das Testen unter festgelegten Normalbedingungen, NOCT.
 
 ![The-difference-between-STC-and-NOCT-in-photovoltaic-modules](https://github.com/user-attachments/assets/c7de4d25-31f8-421a-a18d-d78ce1b7c80d)
 
+[Bildnachweis:](https://mjkpower.com/the-difference-between-stc-and-noct-in-photovoltaic-modules/)
 Die Solareinstrahlung an einem Sommertag in Mitteleuropa beträgt rund 700 W/m2.
 
-Die Leerlaufspannung Voc ist die Spannung welche max. erreicht wird, aber durch geringe Temperaturen erhöht wird.
-Die Leerlaufspannung ist so hoch, wenn noch keine Sonne direkt das Panel trifft. Also es noch nicht arbeitet (Klemmspannung) aber schon gern "loslegen" würde.
-Dementsprechend liegt eine Spannung schon an.
-Deine 435 Module haben ein Voc bei STC von 51,8V
-mit Temperatur Koeffizient -0,24%/K heißt das bei 0°C.
-STC geht von 25°C aus, heißt -0,24% * -25K) = 6% on top.
-Voc bei 0°C = ~54,91V, da der HUB2000 eine Spannung von 60V abkann, ist hier alles gut.
-Wenn du die Module parallel verschaltest, was ja eh nur sinnig wäre.
-Damit ist die Spannung abgehakt.
+Ich nehme für die weitere Betrachtung ein existierendes Beispielmodul:
+
+Solarmodul 435Wp Trina Solar Vertex S+ TSM-NEG9RC.27 Doppelglas
+
+![475102400_29188068004125510_7729565483658516775_n](https://github.com/user-attachments/assets/ac6413bf-ef01-457b-953b-7bff1697910c)
+
+Die Leerlaufspannung Uoc oder Voc ist die Spannung welche max. erreicht werden sollte, aber durch geringe Außentemperaturen erhöht wird.
+Die Leerlaufspannung ist die höchste Spannung und liegt an, wenn noch keine Sonne direkt das Panel trifft.
+Es "arbeitet" dann noch nicht, aber schon gern "loslegen" würde.
+Dementsprechend liegt eine Spannung schon an, selbst wenn das PV-Modul noch nicht arbeitet.
+
+Sobald Sonne auf das Modul trifft, reduziert sich die Spannung und wird zur Klemmspannung.
+bzw. Spannung in Mpp als Umpp.
+Klemmspannung genannt, weil die Leistung "angeklemmt" ist.
+
+Exkurs:
+Dies ist das selbe Prinzip wie bei Akkus, "in Benutzung" ist die Klemmspannung kleiner.
+Je nachdem wie hoch der abgerufene Strom ist um die Leistung herzustellen, umso stärker bricht die Spannung ein.
+Wenn der Akku in Ruhe ist, keine Leistung abgerufen wird, ist es die Leerlaufspannung.
+
+Die 435er Module haben ein Voc bei STC von 51,8 V
+Der Temperatur Koeffizient ist -0,24%/K. STC mit 25°C und man möchte die Spannung bei 0°C wissen, bedeutet = -0,24% * -25K = 6% on top.
+Somit ist die Voc bei 0°C = ~54,91V.
+Der Hyper verträgt max. 55 V und HUB1200 & 2000 max. 60 V.
+Somit wäre man bei unter 0°C mit dem Hyper ggf. hier bereits an einer kritischen Spannung.
+
+Bei Parallel Verschaltung von den Solarmodulen, was bei BKW üblich ist, ist damit die Spannung gleich und die Ströme addieren sich.
+
 Nun zum Strom:
 Der max. Strom fließt ebenfalls nur wenn die Idealzustände im NOCT und STC erreicht sind.
-Sobald du einen nicht perfekten Winkel & Ausrichtung lokal hättest, muss man es runter skalieren.
-Dies lässt sich nicht gut berechnen mit einfachen mitteln.
-Der HUB2000 verarbeitet bis zu 26A und diese sind ja extrem variabel von früh bis spät.
+Sobald man einen nicht perfekten Winkel & Ausrichtung lokal hätte, muss man es runter skalieren.
+Dies lässt sich nicht gut berechnen mit einfachen Mitteln.
+
+Der HUB2000 verarbeitet bis zu 26A pro MPPT Eingang, der Hyper2000 kann 20,5A pro MPPT Eingang.
+Die Ströme sind so extrem variabel und ändern sich mit jeder Sonnenstandsänderung bzw. Wetter.
 Daher ist es anzuraten Module auch in Ost/Süd/West aufzuteilen, dass nicht gleich beschienen werden.
 Sodass der MPPT je nach Ausrichtung & Uhrzeit immer gut "bedient" wird.
-Da es bifiziale Module sind, ist der strom immer höher als die NOCT Angabe, aber auch nicht so hoch wie bei der STC +10% Angabe. Daher wäre hier meine goldene Mitte die STC Angabe selbst. Heißt 10,64A bekommst du an Isc raus bzw. Arbeitsstrom Impp 9,99A.
-Diese Werte erreicht man def. aber NUR wenn du 12/13 Uhr die Module genau gen Süden & Winkel zur Sonne ausgerichtet hast.
-Und jetzt musst du lokal erstmal deine Ausrichtung zur Peak Zeit bewerten und durchgehen ob Sie im Sommer deutlich massiver sein wird. Und dann rausfinden ob du diese idealwerte pro Modul bekommst.
-WEnn nicht und du eher sogar eine Aufteilung nur ansatzweise durchführen kannst, würde ich ohne mit der Wimper zu zucken 3x Module pro MPPT anschließen.
-Sodass selbst wenn von 10,64A x 3 = 31,92A theoretisch erreicht werden würden, aber nie wirklich mehr als 2 Panels "gut" ausgerichtet sind, es auch nicht mehr als die ~20A geben kann, dafür aber über den gesamten Tag rel. stabil. Sodass man sogar eher sagen kann.
-Wenn es dein Platz zulässt, könntest du 4x pro MPPT machen.
-Zwei gen Ost und Zwei gen West die unterschiedlich angewinkelt sind zur Sonne.
-Man kann da ne Menge raus holen.
+
+Da es bifiziale Module sind, ist der Strom immer höher als die NOCT Angabe, aber auch nicht so hoch wie bei der STC +10% Angabe.
+Daher wäre hier meine goldene Mitte die STC Angabe selbst.
+Heißt 10,64A bekommst du an Isc raus bzw. Arbeitsstrom Impp 9,99A.
+Diese Werte erreicht man definitiv aber NUR wenn du 12/13 Uhr die Module genau gen Süden & Winkel zur Sonne ausgerichtet wären.
+
+Man sollte lokal seine Ausrichtung zur Peak Zeit bewerten und durchgehen ob Sie im Sommer deutlich höher sein könnte.
+Und dann interpretieren ob man die Idealwerte pro Modul erreichen würde.
+
+Wenn nicht und du eher sogar eine Aufteilung nur ansatzweise durchführen kannst,
+würde ich ohne mit der Wimper zu zucken 3x Module pro MPPT beim Einsatz vom HUB2000 anschließen.
+
+Sodass selbst wenn von 10,64A x 3 = 31,92A theoretisch erreicht werden würden, aber nie wirklich mehr als 2 Panels "gut" ausgerichtet sind, es auch nicht mehr als die ~20A geben kann, dafür aber über den gesamten Tag rel. stabil.
+Sodass man sogar eher sagen kann, wenn es dein Platz zulässt, könntest du 4x pro MPPT machen.
+Zwei gen Ost und Zwei gen West die unterschiedlich ausgerichtet sind zur Sonne.
+Man kann da so eine Menge mehr raus holen und über den Tag mehr Ertrag erhalten.
+
 Aber die meisten haben stumpf ein Hausdach im Kopf, wo alles plan nebeneinander liegt und die Peak Leistung Nie erreicht wird weil die Ausrichtung & Winkel nicht stimmen zur Sonne. Und dies kompensieren Sie einfach durch Quantität.
-Hoffe du hast nun ein mehr Gefühl und verstehst, dass die Frage nicht so easy gestellt werden kann.
-Du schreibst zwar Süd-Ost Ausrichtung.
-Aber vielleicht ist diese ja nicht voll plan gleichmäßig und du kannst es zu deinem Vorteil ausnutzen.
-Generell überdimensioniert man seine PV Anlage, damit dann am Ende immer eine gute "über den Tag" leistung bekommt, da der MPPT nur das nimmt was er verarbeiten kann, er kann nicht wirklich überlastet werden.
-Und dann solltest du mit dem MPPT Strom immer sehr hoch an der Kotzgrenze sein, regelt dieser es auf die maximale Leistung eh noch runter, als zweiten Schutz.
-Also angenommen du hast deine 54,91V * 26A ausgereizt, durch 3x Module, die alle beschienen werden und ausgenutzt wird, wären dies 1.497,66 W,
-Der Hub lässt aber maximal 1200W zu:
-Dies ist wie eine doppelte Sicherheit.
-Weil man elektrotechnisch die Leistung immer aus zwei Werten bekommt. Spannung und Strom.
+Generell überdimensioniert man seine PV Anlage, damit dann am Ende immer eine gute "über den Tag" leistung bekommt,
+da der MPPT nur das nimmt was er verarbeiten kann, er kann nicht wirklich überlastet werden.
+
+Bei der Modulanzahl pro Ausrichtung/Uhrzeit sollte man mit dem MPPT Strom immer sehr hoch an der Kotzgrenze sein,
+der HUB2000 regelt dieser es auf die maximale Leistung noch runter, als zweiten Schutz.
+
+Also angenommen man hat die Werte ausgereizt mit 54,91V * 26A,
+durch 3x Module, die alle beschienen werden und ausgenutzt wird, wären dies rechnerisch = 1.497,66 W,
+Der Hub lässt aber maximal 1200W zu: Dies ist vermutlich eine zweite Sicherheit.
+
+Die Leistung bekommt man immer aus zwei Werte: Spannung und Strom.
 Wenn der Strom hoch ist, wird die Spannung gering sein.
-1200W zb.: 2x 20A Module wäre die Spannung =
-1200 / 40A = 30V, dies geht aber nicht, da der MPPT max. 26A verarbeiten kann.
-Sodass die Rechnung richtig wäre: 30V * 26A = 780W anstelle 1200W.
-Und daher ist eine hohe Spannung relevant, damit der Strom gering ist und dann die Gesamtleistungs beschränkung greift, bevor der MPPT Strom regler es runter cuttet.
+
+Der HUB kann pro PV Eingan: 1200W wenn man jetzt 2x 20A Module annimmt wäre die Spannung = 1200 / 40A = 30V
+dies geht aber nicht, da der MPPT max. 26A verarbeiten kann.
+Sodass die Rechnung richtig daraus folgen würde 30V * 26A = 780 W anstelle 1200 W.
+
+Und daher ist eine hohe ModulSpannung so relevant, damit der Strom möglichst gering ist und dann die Gesamtleistungs als 1.Grenze greift, bevor der MPPT Stromregler es runter cuttet und begrenzt obwohl das System in der Leistung mehr könnte.
 Deswegen kann man mit "falschen" Modulen auch alles anschließen und ggf. nie die Werte erreichen die man glaubt gekauft zu haben.
 
 ### **Akku / BMS / SoC**
