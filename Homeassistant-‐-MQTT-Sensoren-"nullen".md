@@ -143,7 +143,7 @@ actions:
     data:
       qos: "0"
       payload: "{\"packInputPower\":0}"
-      topic: 6A00732K/KTEfLQ5L/state
+      topic: <appKey>/<deviceID>/state
 mode: single
 ````
 
@@ -163,7 +163,7 @@ actions:
     data:
       qos: "0"
       payload: "{\"solarinputpower\":0}"
-      topic: 6A00732K/KTEfLQ5L/state
+      topic: <appKey>/<deviceID>/state
 mode: single
 ```
 
