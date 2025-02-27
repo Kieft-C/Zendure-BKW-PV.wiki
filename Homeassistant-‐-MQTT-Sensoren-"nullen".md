@@ -47,6 +47,7 @@ actions:
       topic: <appKey>/<deviceID>/state
       payload: "{\"outputPackPower\":0}"
 mode: single
+
 ```
 
 Automation "#Batterie Entladeleistung Nullen"
@@ -73,7 +74,7 @@ actions:
     action: mqtt.publish
 mode: single
 ```
-Automation: #OutputpackPower auf 0 nach 300sec Inaktivität
+Automation: #OutputpackPower auf 0 nach 180sec Inaktivität
 ```
 alias: Setze outputpackpower auf 0 nach 300 Sekunden Inaktivität
 description: >-
@@ -119,6 +120,53 @@ actions:
       topic: <appKey>/<deviceID>/state
 mode: single
 ```
+Automation: PackInputPower auf 0, nach 180 sek. inaktivität
+
+```
+alias: Setze packinputpowerauf 0, wenn er sich 180 Sekunden lang nicht ändert.
+description: Setze den packinputpowerauf 0, wenn er sich 180 Sekunden lang nicht ändert.
+triggers:
+  - entity_id:
+      - sensor.packinputpower
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 300
+    trigger: state
+  - trigger: numeric_state
+    entity_id:
+      - sensor.packinputpower
+    below: 1000
+conditions: []
+actions:
+  - action: mqtt.publish
+    data:
+      qos: "0"
+      payload: "{\"packInputPower\":0}"
+      topic: 6A00732K/KTEfLQ5L/state
+mode: single
+````
+
+Automation: #solarinputpower auf 0 nach 180sec Inaktivität
+```
+alias: Setze solarInputPower auf 0, wenn er sich 180 Sekunden lang nicht ändert.
+description: Setze den solarInputPower auf 0, wenn er sich 180 Sekunden lang nicht ändert.
+triggers:
+  - entity_id:
+      - sensor.solarinputpower
+    for:
+      seconds: 180
+    trigger: state
+conditions: []
+actions:
+  - action: mqtt.publish
+    data:
+      qos: "0"
+      payload: "{\"solarinputpower\":0}"
+      topic: 6A00732K/KTEfLQ5L/state
+mode: single
+```
+
 Automation: #solarpower1 auf 0 nach 180sec Inaktivität
 ```
 alias: Setze solarpower1 auf 0, wenn er sich 180 Sekunden lang nicht ändert
