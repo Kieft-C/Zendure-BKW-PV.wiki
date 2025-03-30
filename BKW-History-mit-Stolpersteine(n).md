@@ -1,14 +1,24 @@
 In diesem Wiki möchte ich meinen Verlauf des BKW Aufbaus erläutern und welche Erfahrungen & Stolpersteine ich gesammelt habe.
 Meine Lernkurve war nicht gerdade klein und gepaart von Hals-Über-Kopf-Käufen vs. intensives Rein-Nerd'en.
 
-**17.04.2024** habe ich den erste Anfrage bei meinem Vermieter durchgeführt, ob ich ein BKW errichten durfte.
+_**17.04.2024**_<br>
+habe ich den erste Anfrage bei meinem Vermieter durchgeführt, ob ich ein BKW errichten durfte.
 Antwort: NEIN, es zerstört das schöne Fassadenbild.
 
-**Ende April 2025** wurde das "SolarPaket I" vom Bundestag und Bundesrat beschlossen und war mein Initial Impuls.
+_**Ende April 2025**_<br>
+wurde das "SolarPaket I" vom Bundestag und Bundesrat beschlossen und war mein Initial Impuls.
 
-**07.05.2025** erhielt ich meinen ersten WR " DEYE SUN-M80G3-EU-Q0 Mikrowechselrichter mit NA-Relais - WIFI integriert "
+_**07.05.2025**_ <br>
+erhielt ich meinen ersten WR " DEYE SUN-M80G3-EU-Q0 Mikrowechselrichter mit NA-Relais - WIFI integriert "
 Zur selben Zeit habe ich bei Kleinanzeigen geschaut ob und welche PV-Module ich kaufen könnte.
 Den Deye WR hatte ich öfters erlesen und als "gut" empfunden und tatsächlich war ich aber weder im klaren welche technischen Abhängigkeiten solch ein WR und PV-Module haben könnten. Etwas später hat mich hier dann auch ein erster Stolperstein dies mir gezeigt.
 Bei Kleinanzeigen habe ich dann 2x passende Module gefunden, passend emfpunden wurden damals nur die Abmaße welche ich als relevant empfand.
-Meine ersten 2x Wattstunde WS180M-HV
-![](https://www.dropbox.com/scl/fi/rmjdtkan1nmwdbqsrbqni/20240509.JPG?rlkey=ijvrvanx1j90fdk2o5hhygtgv&st=nktwkfex&dl=0)
+<br>
+![Clipboard_03-30-2025_01](https://github.com/user-attachments/assets/a00f3d25-556f-4a93-9126-4267cdcb2963) Meine ersten 2x Wattstunde WS180M-HV<br>
+
+Der Krampf den externen zusätzlichen NA-Schutz vom WR zu installieren hat die ersten Kopfschmerzen bereitet und dafür gab es dann eine "Solarman" App,
+die mir sowohl Eingänge PV1 und PV2 in Leistung, Strom und Spannung angezeigt hat. Und dies war mein Start für das Interessieren für diese Werte und den Wunsch sie zu verstehen. Und in diesem Zuge habe ich gelernt, dass meine "HV" module für Hochvolt stehen und ich Camping-Größen gekauft hab die unübliche hohe Spannung hatten. Dies zeigte sich später noch als sehr positiv, was mir aber erst sehr viel später bewusst wurde.
+![](https://www.invt.com/uploads/img1/20211109/618a5a7aef294.jpg)<br>
+Leider war Solarman bis dato die einzige App die so detailiert Infos von den PV Eingängen freigeschaltet hat, ich wünschte andere Hersteller würden diese bekannte Info auch freigeben.
+
+
