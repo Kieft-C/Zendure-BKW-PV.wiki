@@ -26,7 +26,7 @@ _**10.05.2024**_<br>
 habe ich dann dieses erste BKW beim Markstammregister offiziell gemeldet, unaufregend, simpel, wie es von der Regierung gedacht war.
 
 _**02.06.2024**_<br>
-![Clipboard_03-30-2025_01](https://github.com/user-attachments/assets/deb059a8-e818-4ca5-9421-4f2ae59cc09b)<br>
+![Clipboard_03-30-2025_01](https://github.com/user-attachments/assets/deb059a8-e818-4ca5-9421-4f2ae59cc09b) 1x Voltimax 120Wp und 2x Wattstunde 180Wp<br>
 Bestellung von " VOLTIMA Genio GSM120-36 Solarmodul 120 Watt Monokristallin " diese wurde gesucht wiederrum nur wegen den Abmaßen und versuch möglichst günstigen Preis zu erhalten. Dieses Modul hatte Spannungen Voc:25,35V und Vmpp:21,45V. Der Deye WR aber einen MPPT Spannungsbereich von 20V bzw. 25-55V. Sodass ich das Modul zurück geschickt habe, da es nicht "funktionierte". Leider war dies nur mein Unwissen und nicht das Modul... weder hatte ich den Winkel / Ausrichtung bedacht, noch die Spannung die der WR benötigt.<br>
 Sodass ich es am 19.06. zurück schickte.
 
