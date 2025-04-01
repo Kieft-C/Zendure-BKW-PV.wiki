@@ -8,6 +8,7 @@ Hatte mich aber schon mal vorsorglich beim Markstammregister angemeldet, sicher 
 
 _**Ende April 2024**_<br>
 wurde das "SolarPaket I" vom Bundestag und Bundesrat beschlossen und war mein Initial Impuls.
+[LINK](https://www.bmwk.de/Redaktion/DE/Artikel/Energie/solarpaket-1.html)
 
 Am _**07.05.2024**_ <br>
 erhielt ich meinen ersten WR, den "DEYE SUN-M80G3-EU-Q0 Mikrowechselrichter mit NA-Relais - WIFI integriert"
@@ -16,17 +17,21 @@ Den Deye WR hatte ich öfters erlesen und als persönlich "gut" empfunden und ic
 Bei Kleinanzeigen habe ich dann 2x passende Module gefunden, damals hab ich nur die Abmaße welche ich als relevant empfand geprüft.
 <br>
 ![Clipboard_03-30-2025_01](https://github.com/user-attachments/assets/a00f3d25-556f-4a93-9126-4267cdcb2963) Meine ersten 2x Wattstunde WS180M-HV (180Wp)<br>
+![grafik](https://github.com/user-attachments/assets/9f9e4bb2-a42e-481a-98bc-ba7fa8353a8b)
 
-Der Krampf den externen zusätzlichen NA-Schutz vom Deye WR zu installieren hat die ersten Kopfschmerzen bereitet und dafür gab es dann eine "Solarman" App, die mir sowohl Eingänge PV1 und PV2 in Leistung, Strom und Spannung angezeigt hat. Dies war mein Start für das intensivere Auseinander setzen mit diesen Werten. In diesem Zuge habe ich gelernt, dass meine "HV" Modul von Wattstunde für "Hochvolt" steht und ich eine CampingVan-Variante gekauft habe die eine unübliche (gute) hohe Spannung hat. Dies zeigte sich später unbewusst zufällig positiv.
+Der Krampf den externen zusätzlichen NA-Schutz vom Deye WR zu installieren hat die ersten Kopfschmerzen bereitet und dafür gab es dann eine "Solarman" App, die mir sowohl Eingänge PV1 und PV2 in Leistung, Strom und Spannung angezeigt hat. Dies war mein Start für das intensivere Auseinander setzen mit diesen Werten. In diesem Zuge habe ich gelernt, dass meine "HV" Modul von Wattstunde für "Hochvolt" steht und ich eine CampingVan-Variante gekauft habe die eine unübliche (gute) hohe Spannung hat. Dies zeigte sich später unbewusst zufällig positiv.<br>
 ![](https://www.invt.com/uploads/img1/20211109/618a5a7aef294.jpg)<br>
 Leider war Solarman bis dato die einzige App die so detailiert Infos von den PV Eingängen freigeschaltet hat, ich wünschte andere Hersteller würden diese bekannte Info auch freigeben.<br>
 Durch diese App und Spannungs- und Strom-Darstellung habe ich auch gelernt (gesehen) das lange bevor der Strom und somit Leistung generiert wird, die Spannung bereits anliegt, viel früher als man denkt.
 
 _**10.05.2024**_<br>
-habe ich dann dieses erste BKW beim Markstammregister offiziell gemeldet, unaufregend - simpel, wie es von der Regierung gedacht war.
+habe ich dann dieses erste BKW beim Markstammregister offiziell gemeldet, unaufregend - simpel, wie es von der Regierung gedacht war.<br>
+[LINK](https://www.marktstammdatenregister.de/MaStR)
 
 _****16.05.2024****_
-Kauf vom ersten 5er Set "Shelly Plug S". Dies war der Start mit diesen tollen ZwischenSteckdosen, welche anfangs nur genutzt wurden um meine verbraucher kennenzulernen.
+Kauf vom ersten 5er Set "Shelly Plug S". Dies war der Start mit diesen tollen ZwischenSteckdosen, welche anfangs nur genutzt wurden um meine verbraucher kennenzulernen.<br>
+![grafik](https://github.com/user-attachments/assets/5c362bc0-e1cd-4c9a-a662-25c8f7a3f14d)
+
 Durch dieses "Kennenlernen" habe ich festgestellt, dass ich jede Menge "versteckte" unnötige Standby Geräte habe.
 Bzw. diese Standby Leistung so hoch war, dass erst ein vor Augen führen in der Shelly App mir gezeigt hat was man hier "verballert".
 Ich habe allein so knapp 500-1000W / Tag gefunden die ich vermeiden konnte. Teils durch zusätzlich 3fach Verteiler m. Schaltern,
@@ -47,10 +52,12 @@ Kauf von "2x 110 Watt Solarmodul, Schindel, monokristallin, Bluesun"
 Da ich unglücklich mit dem "Voltima 120Wp Modul" war, hab ich anschließend zwei 110Wp BlueSun Module gekauft,
 zwei zum Preis (fast) von einem Voltima 120Wp Modul. Habe diese in Reihe geschlossen am Deye um eine höhere Spannung zu erhalten. Dies lief natürlich besser als gedacht, und ich hatte aber angefangen mit den Daten wie Spannung, Strom und Leistung mich immer mehr zu beschäftigen.
 Sodass ich hier den ersten Stolperstein der ungeeigneten zugeringen Modulspannung kennengelernt hab und umso mehr Happy war, dass die 2x 180Wp Module zufällig "Hochvolt" Module waren mit Voc:51,50V und Vmpp:39,50V, lucky me.
-Diese beiden 110er Module lagen dann Richtung je Ost- und Süd anfangs. Die beiden 180Wp lagen weiterhin Richtung Süd ausgerichtet. Die West Abdeckung fehlte mir noch zu dem Zeitpunkt.
+Diese beiden 110er Module lagen dann Richtung je Ost- und Süd anfangs. Die beiden 180Wp lagen weiterhin Richtung Süd ausgerichtet. Die West Abdeckung fehlte mir noch zu dem Zeitpunkt.<br>
+![grafik](https://github.com/user-attachments/assets/4a84c5ec-e176-4f8f-921b-5f1bb8b23e5f)
+
 
 _**27.06.2024**_<br>
-![Clipboard_03-31-2025_01](https://github.com/user-attachments/assets/b4f49195-d7da-4586-90f6-57d8abd0dc8c)
+![Clipboard_03-31-2025_01](https://github.com/user-attachments/assets/b4f49195-d7da-4586-90f6-57d8abd0dc8c)<br>
 Kauf vom Speichersystem Zendure AIO2400, welches ich am 07.07. abgeholt haben muss, damit ich es am Folgewochenende
 einrichten kann. Das war schön ungeduldig und habe das Gewicht vom AIO unterschätzt beim Hochtragen in den 4stock Stock.
 Verschaltet wurden dann PV1 die 2x 180Wp und an PV2 die 2x 110Wp Module parallel. Dies war parallel so möglich,
@@ -62,6 +69,15 @@ Durch die Verschaltung je PV-Port der Module parallel, hatte ich an PV1 Umpp:39,
 _**01.07.2024**_
 Test-Kauf von 2x WATTSTUNDE® SOLA Frame Mono 100Wp HV um Sie mit den 2x 110Wp BlueSun Modulen zu vergleichen.
 Daher das Wattstunde deutlich teurer waren, bei nicht annährend deutlich besserer Leistung gingen Sie schnell zurück am 04.07.
+![grafik](https://github.com/user-attachments/assets/1ea0285e-2519-46a6-b339-d4e48fdb9c52)
+
+_**02.07.2024**_
+Einrichtung von Homeassistant Green ([LINK](https://www.home-assistant.io/green/))<br>
+![grafik](https://github.com/user-attachments/assets/046fb4cf-fa74-4d03-8730-7880ba67aa35)<br>
+Gesehen bei einem Arbeitskollegen, der damit ein tolles Dashboard für seine große PV-Anlage eingerichtet hatte.<br>
+Die ersten Schritte waren sehr schwer für mich zu verstehen, aber woche für woche kam ich mehr rein.
+Ziel war es die Daten vom AIO2400 in einer Langzeit statistik besser aufzubereiten, die Mächtigkeit war mir damals noch nicht bewusst.
+Später dazu mehr.
 
 _**09.07.2024**_
 Kauf von 3x weiteren 110Wp BlueSun Modulen, welche dann die West-Richtung abdecken sollte.
@@ -83,7 +99,9 @@ mit der er sich an die Leistung von den Überwachungsgeräten anpasst, diese sol
 Der WR Deye den ich besass soll nicht so gut gewesen sein wie der APsystem EZ-1M, welchen ich bei Kleinanzeigen dann versucht hab zu finden.
 Ob diese Regelgeschwindigskeitsunterschiede wirklich durch den WR massiv beeinflusst werden kann ich heute nicht mehr sagen,
 aber ich wollte das max. aus meinem System ziehen. Wenn der Toaster anlief, benötigte der AIO knapp 1-2min um auf 800W Ausgangsleistung hoch zu fahren.
-Dies hab ich mit dem EZ-1M homöopathisch verbessert.
+Dies hab ich mit dem EZ-1M homöopathisch verbessert.<br>
+![grafik](https://github.com/user-attachments/assets/625e0fd5-33b5-4ded-af41-54d24c67957c)<br>
+
 Mit den Modulen 2x 180Wp und 5x 110Wp hatte ich so viel Energie gespeichert welche ich wenig genutzt hab,
 da erstens noch nicht alle Geräte überwacht wurden und/oder die Regelgeschwindigkeit mir zu gering war.
 Leider konnte ich zu dem Zeitpunkt noch nicht die fest-angeschlossenen Verbraucher überwachen wie Herd und Beleuchtung.
@@ -95,7 +113,7 @@ Somit hatte ich dann im Peak 15x Shelly Plug S verbaut und mit dem Zendure AIO24
 ich hatte damit nun alles überwacht, bis auf die fest-angeschlossenen Verbraucher.
 Und die Freundin war semi-erfreut über die überall verbauten WLAN-Zwischen-Steckdosen, sodass ich auch drüber anfing 
 doch einen Wechsel zum Shelly 3EM Pro durchzuführen, auch wenn ich keine Ahnung hatte wie.
-Der Zähler ist leider im Keller im Sammelraum vom Vermieter, unerreichbar und der Sicherungskasten ist Mietersache und dort darf nur 
+Der Zähler ist leider im Keller (Elektro-Zählerraum) unerreichbar und der Sicherungskasten ist Mietersache und dort darf nur 
 ein Elektriker dran arbeiten.
 
 _**27.07.2024**_
@@ -107,12 +125,34 @@ Kauf von 3ten 180Wp Modul, was sich als sehr kompliziert herausgestellt hatte.
 Was nach 1. ja nicht gut wäre und ich versucht hab zu vermeiden. So habe ich Kleinanzeigen und Co. sehr intensiv beobachtet und dann bei Köln eines gefunden für relativ schmalen Preis. Da es Goldstaub für mich war, habe ich zugeschlagen und es über ein befreundetes Unternehmen zu mir mit transportieren lassen um wenigstens den irre Paketpreis zu vermeiden.
 
 _**30.08.2024**_
-Finaler Aufbau mit AIO, aber nicht Ende der Fahnenstange! ;-)
+Finaler Aufbau mit AIO, aber nicht Ende der Fahnenstange! ;-)<br>
 ![{D4FAB9A8-40D5-4024-B038-48F9FBE354BB}](https://github.com/user-attachments/assets/397080cd-e76c-46fb-97ae-0b1b186453cc)
-
 
 15.09.2024
 Kauf von Shelly 3EM Pro
 
+10.10.2024
+Abholung vom AIO2400 durch die Spedition
+
+21.10.2024
+Kauf von PV Modul "Offgridtec 100W 39V Solarmodul monokristallin"
+
+01.11.2024
+Lieferung vom HYPER2000 + 2x AB2000
+
 08.11.2024
-Kauf von 110Wp, welches mir meine Freundin zum Geburtstag schenkte.
+Kauf von 110Wp BlueSun, welches mir meine Freundin zum Geburtstag schenkte.
+
+Mitte 2024
+Kauf von AB1000 bei Kleinanzeigen.
+
+24.12.2024
+Kauf von 180Wp Wattstunde, welches mir meine Freundin zu Weihnachten schenkte. Ich hatte noch ein Goldstaub Stück gefunden,
+und war mehr als glücklich als ich Dies von Ihr als Geschenk erhalten habe.
+Dies war das letzte und 13te PV-Modul was somit ins System gebracht wurde. Viel mehr Platz ist nicht mehr in der Wohnung. ;-)
+In Summe sind dies nun 1.700Wp mit folgendem Setup:
+![grafik](https://github.com/user-attachments/assets/73ca2652-9f3d-42d3-b114-a86a38f717e7)
+
+Januar 2025
+Umbau von 4mm² auf 6mm² für die West-Seite, um die Leistungsverluste durch die längeren Leitungen zu reduzieren.
+Schönerweise konnte ich 
