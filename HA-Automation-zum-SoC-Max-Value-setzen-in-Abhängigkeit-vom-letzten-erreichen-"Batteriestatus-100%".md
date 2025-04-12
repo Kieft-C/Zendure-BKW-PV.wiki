@@ -70,6 +70,6 @@ Sodass er plötzlich extrem schnell hoch springt.
 "number.hyper_2000_soc_set" ist mein Sensor aus der FireSon HA Integration (via HACS) welcher die Soc Grenze einstellt.
 ggf. heißt dieser bei Euch anders und muss entsprechend ausgetauscht werden.
 
-Funktioniert bei Version:
+Funktioniert bei Version:<br>
 HA CORE 2025.4.2<br>
 Zendure Home assistant Integration 1.0.31
