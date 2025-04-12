@@ -71,5 +71,5 @@ Sodass er plötzlich extrem schnell hoch springt.
 ggf. heißt dieser bei Euch anders und muss entsprechend ausgetauscht werden.
 
 Funktioniert bei Version:
-HA CORE 2025.4.2
+HA CORE 2025.4.2<br>
 Zendure Home assistant Integration 1.0.31
