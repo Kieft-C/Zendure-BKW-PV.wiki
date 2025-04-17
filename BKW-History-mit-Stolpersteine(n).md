@@ -129,10 +129,16 @@ Finaler Aufbau mit AIO, aber nicht Ende der Fahnenstange! ;-)<br>
 ![{D4FAB9A8-40D5-4024-B038-48F9FBE354BB}](https://github.com/user-attachments/assets/397080cd-e76c-46fb-97ae-0b1b186453cc)
 
 15.09.2024
-Kauf von Shelly 3EM Pro
+Kauf von Shelly 3EM Pro und anschließender Einbau am 30.09. von diesem.
+Dies ermöglichte nun endlich eine Überwachung aller meiner Leistungen (Verbraucher) in der Wohnung und diese wurden an den AIO gemeldet. 
 
 10.10.2024
-Abholung vom AIO2400 durch die Spedition
+Endlich Abholung vom defekten AIO2400 durch die Spedition, noch vor dem richtigen Herbst, bevor es deutlich kälter und feuchter geworden ist.
+Dies war die gesamte Zeit auch meine Angst, dass feuchtigkeit eindringt und langfristig dem Gerät schadet.
+In der Zeit von Juli bis September hatte ich weiter mich belesen und mit Regelgeschwindigkeit, erwartender Leistung,
+weiterem Ausbau der Module und dem Shelly beschäftigt. Heraus kam, was ich dann mit dem Austausch parallel durchgeführt habe,
+ein Tausch in den Hyper2000 + 2x AB2000. Da dieser das Premium Modell zu dem Zeitpunkt war und gerade relativ frisch auf dem Markt kam.
+Es wirkte wie als wäre dies die Lösung für alles was ich vorab als "problem" festgestellt hatte.
 
 21.10.2024
 Kauf von PV Modul "Offgridtec 100W 39V Solarmodul monokristallin"
@@ -155,4 +161,7 @@ In Summe sind dies nun 1.700Wp mit folgendem Setup:
 
 Januar 2025
 Umbau von 4mm² auf 6mm² für die West-Seite, um die Leistungsverluste durch die längeren Leitungen zu reduzieren.
-Schönerweise konnte ich 
+Schönerweise konnte ich alle meine Kabel bei Kleinanzeigen wieder verkaufen.
+Zudem habe ich die Homeassistant Einbindung des Hyper2000 via MQTT einmal komplett neu aufgesetzt.
+In diesem Zuge ist mir aufgefallen, dass das Energy Dashboard nicht so genau die Sachen anzeigt wie ichs erwarte bzw. an meinem digitalen Zähler ablesen konnte.
+https://iamklaus.org/de/shelly-3em-photovoltaik-home-assistant-saldieren/
