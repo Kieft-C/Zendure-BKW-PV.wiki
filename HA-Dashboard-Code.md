@@ -670,6 +670,7 @@ subview: false
 Innerhalb dieses Dashboards werden auch Sensoren abgefragt, welche ich in meiner Configuration.yaml selbst erstellt hab.
 Da ich gemerkt hab, dass leider das was die Sensoren aus der Zendure Integration senden nicht 100% stimmt.
 Der Eigenverbrauch, das reale Laden & Entladen ist immer etwas anders. Warum Zendure dies so angeht hab ich leider bis heute nicht herausfinden können.
+
 ````
   - platform: template
     sensors:
