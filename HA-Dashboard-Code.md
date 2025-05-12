@@ -665,3 +665,54 @@ sections:
 max_columns: 4
 dense_section_placement: true
 subview: false````
+<br>
+Innerhalb dieses Dashboards werden auch Sensoren abgefragt, welche ich in meiner Configuration.yaml selbst erstellt hab.
+Da ich gemerkt hab, dass leider das was die Sensoren aus der Zendure Integration senden nicht 100% stimmt.
+Der Eigenverbrauch, das reale Laden & Entladen ist immer etwas anders. Warum Zendure dies so angeht hab ich leider bis heute nicht herausfinden können.
+
+````
+  - platform: template
+    sensors:
+      ab_discharge_real:
+        friendly_name: "AB Entladen"
+        unique_id: "abEntladen"
+        value_template: >
+            {% if states('sensor.hyper_2000_pack_state') == '2' %}
+                {{ (states('sensor.hyper_2000_battery_1_power') | float) +
+                (states('sensor.hyper_2000_battery_2_power') | float) +
+                (states('sensor.hyper_2000_battery_3_power') | float) }}
+            {% else %}
+                0
+            {% endif %}
+        unit_of_measurement: "W"
+      ab_charge_real:
+        friendly_name: "AB Laden"
+        unique_id: "abLaden"
+        value_template: >
+            {% if states('sensor.hyper_2000_pack_state') == '1' %}
+                {{ (states('sensor.hyper_2000_battery_1_power') | float) +
+                (states('sensor.hyper_2000_battery_2_power') | float) +
+                (states('sensor.hyper_2000_battery_3_power') | float) }}
+            {% else %}
+                0
+            {% endif %}
+        unit_of_measurement: "W"
+        
+  - platform: template
+    sensors:
+      hyper_eigenverbrauch:
+        friendly_name: "Hyper Eigenverbrauch"
+        unique_id: "hyper_eigenverbrauch"
+        unit_of_measurement: "W"  # oder die passende Einheit
+        value_template: >
+            {% set pack_power_2 = states('sensor.hyper_2000_output_pack_power') | float(0) %}
+            {% set charge_real = states('sensor.ab_charge_real') | float(0) %}
+            {% set pack_input_power = states('sensor.hyper_2000_pack_input_power') | float(0) %}
+            {% set discharge_real = states('sensor.ab_discharge_real') | float(0) %}
+
+            {% if states('sensor.hyper_2000_pack_state') == '1' %}
+              {{ pack_power_2 - charge_real }}
+            {% else %}
+              {{ discharge_real - pack_input_power }}
+            {% endif %}
+````
