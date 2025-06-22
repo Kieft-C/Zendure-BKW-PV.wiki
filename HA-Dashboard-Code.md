@@ -8,6 +8,7 @@ https://github.com/kalkih/mini-graph-card<br>
 https://github.com/FireSon/Zendure-HA<br>
 https://github.com/FL550/dwd_weather<br>
 https://github.com/mampfes/ha_epex_spot<br>
+https://github.com/BJReplay/ha-solcast-solar<br>
 
 ````type: sections
 title: PV
@@ -22,9 +23,47 @@ sections:
         forecast_type: daily
         secondary_info_attribute: humidity
         forecast_slots: 5
+      - type: custom:bar-card
+        title: erwartete PV Leistung
+        entities:
+          - entity: sensor.solcast_pv_forecast_prognose_heute
+            name: Heute
+          - entity: sensor.solcast_pv_forecast_prognose_morgen
+            name: Morgen
+          - entity: sensor.solcast_pv_forecast_prognose_tag_3
+            name: in 3T
+          - entity: sensor.solcast_pv_forecast_prognose_tag_4
+            name: in 4T
+          - entity: sensor.solcast_pv_forecast_prognose_tag_5
+            name: in 5T
+        entity_row: false
+        direction: up
+        stack: horizontal
+        severity:
+          - color: Red
+            from: 0
+            to: 2
+          - color: orange
+            from: 2.1
+            to: 3
+          - color: null
+            from: 3.1
+            to: 5
+          - color: Green
+            from: 5.1
+            to: 10
+        max: 8
+        height: null
+        width: 60%
+        positions:
+          name: outside
+          value: outside
+          minmax: "off"
+          icon: "off"
+        decimal: 1
       - type: custom:mini-graph-card
         entities:
-          - entity: sensor.solarinputpower
+          - entity: sensor.hyper_2000_solar_input_power
         name: MPPT1+2 [last 6mon]
         chart_type: bar
         show:
@@ -74,8 +113,8 @@ sections:
       - type: energy-usage-graph
       - type: history-graph
         entities:
-          - entity: sensor.hyper_2000_output_home_power_2
-          - entity: sensor.shellypro3em_a0dd6ca0b780_total_active_power
+          - entity: sensor.hyper_2000_output_home_power
+          - entity: sensor.shellypro3em_xxx_total_active_power
           - entity: sensor.ab_discharge_real
           - entity: sensor.hyper_2000_pack_input_power
         hours_to_show: 2
@@ -94,7 +133,7 @@ sections:
               yellow: 300
               red: 600
           - type: gauge
-            entity: sensor.hyper_2000_output_pack_power_2
+            entity: sensor.hyper_2000_output_pack_power
             max: 800
             severity:
               green: 400
@@ -103,7 +142,7 @@ sections:
             needle: true
             name: Ladeleistung Akku
           - type: gauge
-            entity: sensor.hyper_2000_output_home_power_2
+            entity: sensor.hyper_2000_output_home_power
             name: Leistung an Whg
             needle: true
             max: 1200
@@ -111,6 +150,15 @@ sections:
               green: 0
               yellow: 300
               red: 600
+          - type: gauge
+            needle: true
+            max: 120
+            severity:
+              green: 0
+              yellow: 30
+              red: 60
+            entity: sensor.hyper_eigenverbrauch
+            unit: W
           - type: gauge
             needle: true
             max: 1200
@@ -130,22 +178,9 @@ sections:
             entity: sensor.ab_charge_real
             unit: W
           - type: gauge
+            entity: sensor.shellypro3em_xxx_temperature
             needle: true
-            max: 120
-            severity:
-              green: 0
-              yellow: 30
-              red: 60
-            entity: sensor.hyper_eigenverbrauch
-            unit: W
-        columns: 3
-      - square: false
-        type: grid
-        cards:
-          - type: gauge
-            entity: sensor.shellypro3em_a0dd6ca0b780_temperature
-            needle: true
-            name: Shelly 3EM Pro
+            name: Temp Shelly 3EMPro
             min: 0
             max: 75
             severity:
@@ -162,21 +197,15 @@ sections:
               green: 0
               yellow: 40
               red: 50
-          - type: tile
-            entity: sensor.remainouttime
-            vertical: true
-            name: Zeit bis Leer
-            hide_state: false
-            show_entity_picture: false
-        columns: 3
+        columns: 4
       - type: custom:mini-graph-card
         name: Σ Batterie [2d]
         entities:
-          - entity: sensor.socset
+          - entity: number.hyper_2000_soc_set
             show_line: false
             show_points: false
             show_state: true
-          - entity: sensor.electriclevel
+          - entity: sensor.hyper_2000_electric_level
             show_line: true
             show_points: true
             show_state: true
@@ -201,11 +230,6 @@ sections:
         align_header: center
         align_icon: left
         font_size_header: 15
-      - type: tile
-        entity: sensor.electriclevel_at_100_time
-        features_position: bottom
-        vertical: false
-        name: Count 100% in 14Days
       - square: false
         type: grid
         cards:
@@ -213,14 +237,10 @@ sections:
             cards:
               - type: custom:mini-graph-card
                 entities:
-                  - entity: sensor.min_v_zelle_batterie3
-                    name: Bat1 (AB1000)
+                  - entity: sensor.bat1_min_vol
+                    name: AB1000S
                     show_state: false
-                  - entity: sensor.batterielevel_batterie3
-                    show_state: false
-                  - entity: sensor.max_v_zelle_batterie3
-                    show_state: false
-                  - entity: sensor.temp_batterie3
+                  - entity: sensor.bat1_max_vol
                     show_state: false
                 hours_to_show: 168
                 smoothing: false
@@ -237,14 +257,14 @@ sections:
                 font_size_header: 10
               - type: custom:flex-horseshoe-card
                 entities:
-                  - entity: sensor.hyper_2000_battery_1_soc_level
+                  - entity: sensor.bat1_soc_level
                     area: BAT1
-                  - entity: sensor.hyper_2000_battery_1_min_vol
-                  - entity: sensor.hyper_2000_battery_1_max_vol
-                  - entity: sensor.hyper_2000_battery_1_max_temp
-                  - entity: sensor.hyper_2000_battery_1_power
-                  - entity: sensor.hyper_2000_battery_1_batcur
-                  - entity: sensor.hyper_2000_battery_1_total_vol
+                  - entity: sensor.bat1_min_vol
+                  - entity: sensor.bat1_max_vol
+                  - entity: sensor.bat1_max_temp
+                  - entity: sensor.bat1_power
+                  - entity: sensor.bat1_batcur
+                  - entity: sensor.bat1_total_vol
                 show:
                   horseshoe_style: lineargradient
                 layout:
@@ -311,14 +331,10 @@ sections:
             cards:
               - type: custom:mini-graph-card
                 entities:
-                  - entity: sensor.min_v_zelle_batterie1
+                  - entity: sensor.bat2_min_vol
                     show_state: false
-                    name: Bat2 (AB2000)
-                  - entity: sensor.batterielevel_batterie1
-                    show_state: false
-                  - entity: sensor.max_v_zelle_batterie1
-                    show_state: false
-                  - entity: sensor.temp_batterie1
+                    name: AB2000
+                  - entity: sensor.bat2_max_vol
                     show_state: false
                 hours_to_show: 168
                 show:
@@ -334,14 +350,14 @@ sections:
                 font_size_header: 10
               - type: custom:flex-horseshoe-card
                 entities:
-                  - entity: sensor.hyper_2000_battery_2_soc_level
+                  - entity: sensor.bat2_soc_level
                     area: BAT2
-                  - entity: sensor.hyper_2000_battery_2_min_vol
-                  - entity: sensor.hyper_2000_battery_2_max_vol
-                  - entity: sensor.hyper_2000_battery_2_max_temp
-                  - entity: sensor.hyper_2000_battery_2_power
-                  - entity: sensor.hyper_2000_battery_2_batcur
-                  - entity: sensor.hyper_2000_battery_2_total_vol
+                  - entity: sensor.bat2_min_vol
+                  - entity: sensor.bat2_max_vol
+                  - entity: sensor.bat2_max_temp
+                  - entity: sensor.bat2_power
+                  - entity: sensor.bat2_batcur
+                  - entity: sensor.bat2_total_vol
                 show:
                   horseshoe_style: lineargradient
                 layout:
@@ -410,14 +426,10 @@ sections:
                 cards:
                   - type: custom:mini-graph-card
                     entities:
-                      - entity: sensor.min_v_zelle_batterie2
-                        name: Bat3 (AB2000)
+                      - entity: sensor.bat3_min_vol
+                        name: AB2000
                         show_state: false
-                      - entity: sensor.batterielevel_batterie2
-                        show_state: false
-                      - entity: sensor.max_v_zelle_batterie2
-                        show_state: false
-                      - entity: sensor.temp_batterie2
+                      - entity: sensor.bat3_max_vol
                         show_state: false
                     hours_to_show: 168
                     smoothing: false
@@ -434,14 +446,14 @@ sections:
                     font_size_header: 10
               - type: custom:flex-horseshoe-card
                 entities:
-                  - entity: sensor.hyper_2000_battery_3_soc_level
+                  - entity: sensor.bat3_soc_level
                     area: BAT3
-                  - entity: sensor.hyper_2000_battery_3_min_vol
-                  - entity: sensor.hyper_2000_battery_3_max_vol
-                  - entity: sensor.hyper_2000_battery_3_max_temp
-                  - entity: sensor.hyper_2000_battery_3_power
-                  - entity: sensor.hyper_2000_battery_3_batcur
-                  - entity: sensor.hyper_2000_battery_3_total_vol
+                  - entity: sensor.bat3_min_vol
+                  - entity: sensor.bat3_max_vol
+                  - entity: sensor.bat3_max_temp
+                  - entity: sensor.bat3_power
+                  - entity: sensor.bat3_batcur
+                  - entity: sensor.bat3_total_vol
                 show:
                   horseshoe_style: lineargradient
                 layout:
@@ -512,109 +524,75 @@ sections:
         type: grid
         cards:
           - type: gauge
-            entity: sensor.shellypro3em_a0dd6ca0b780_total_active_power
+            entity: sensor.shellypro3em_xxx_total_active_power
             needle: false
             max: 3500
             name: Restbezug (Shelly)
-          - type: energy-grid-neutrality-gauge
-          - type: custom:mini-graph-card
-            entities:
-              - entity: sensor.hyper_2000_pass
-                name: Bypass
-            align_icon: center
-            show:
-              name: true
-              icon: true
-              graph: false
-            smoothing: false
-            state_map:
-              - value: "0"
-                label: "OFF"
-              - value: "2"
-                label: "ON"
-            font_size: 45
-            font_size_header: 10
-        columns: 3
-      - square: false
-        type: grid
-        cards:
           - type: energy-self-sufficiency-gauge
           - type: energy-solar-consumed-gauge
-          - type: energy-carbon-consumed-gauge
         columns: 3
       - square: false
         type: grid
         cards:
-          - type: custom:mini-graph-card
-            entities:
-              - entity: sensor.hyper_2000_auto_heat
-                name: AB Heat
-            align_icon: center
-            show:
-              name: true
-              icon: true
-              graph: false
-            smoothing: false
-            state_map:
-              - value: "0"
-                label: "OFF"
-              - value: "1"
-                label: "ON"
-            font_size: 45
-            font_size_header: 10
-          - type: custom:mini-graph-card
-            entities:
-              - entity: binary_sensor.hyper_2000_wifi_state_2
-                name: HypWiFi
-            align_icon: center
-            show:
-              name: true
-              icon: true
-              graph: false
-            smoothing: false
-            state_map:
-              - value: Aus
-                label: "OFF"
-              - value: Ein
-                label: "ON"
-            font_size: 45
-            font_size_header: 10
-          - type: custom:mini-graph-card
-            entities:
-              - entity: sensor.hyper_2000_pack_state_2
-                name: HypStatus
-            align_icon: center
-            show:
-              name: true
-              icon: true
-              graph: false
-            smoothing: false
-            state_map:
-              - value: "0"
-                label: Standby
-              - value: "1"
-                label: Laden
-              - value: "2"
-                label: Entladen
-            font_size: 45
-            font_size_header: 10
-        columns: 3
+          - type: tile
+            entity: select.zendure_manager_operation
+            features_position: bottom
+            vertical: false
+          - type: tile
+            entity: sensor.hyper_2000_connection_status
+            features_position: bottom
+            vertical: false
+        columns: 2
       - type: horizontal-stack
         cards:
           - type: tile
-            name: WD Cloud
+            name: Heat ABs
             show_entity_picture: false
             hide_state: false
             vertical: false
-            entity: binary_sensor.mycloudex2ultra_network_status
+            entity: binary_sensor.hyper_2000_heat_state
+            features_position: bottom
           - type: tile
-            entity: binary_sensor.ping_x13_ben
             show_entity_picture: true
             vertical: false
-            name: X13-Ben
+            name: HypWifi
+            features_position: bottom
+            entity: binary_sensor.hyper_2000_wifi_state
           - type: tile
-            entity: device_tracker.192_168_1_53
-            name: iPhone v Ben
+            features_position: bottom
+            vertical: false
+            entity: sensor.hyper_2000_pack_state
+            name: HypStatus
+      - type: horizontal-stack
+        cards:
+          - type: tile
+            entity: sensor.hyper_2000_remain_out_time
+            vertical: false
+            name: t bis MinSoC
+            hide_state: false
+            show_entity_picture: false
+            features_position: bottom
+          - type: tile
+            entity: sensor.hyper_2000_remain_input_time
+            vertical: false
+            name: t bis MaxSoc
+            hide_state: false
+            show_entity_picture: false
+            features_position: bottom
+      - type: horizontal-stack
+        cards:
+          - type: tile
+            show_entity_picture: false
+            hide_state: false
+            vertical: false
+            entity: binary_sensor.hyper_2000_pass
+            features_position: bottom
+            name: Bypass
+          - type: tile
+            entity: sensor.electriclevel_at_100_time
+            features_position: bottom
+            vertical: false
+            name: Count 100% in 14d
       - type: tile
         show_entity_picture: true
         vertical: false
@@ -635,85 +613,37 @@ sections:
         vertical: false
         entity: sensor.energy_export_monthly
         name: Export Monthly
-      - type: tile
-        show_entity_picture: true
-        vertical: false
-        entity: sensor.pv_kwh_tag
-      - type: tile
-        show_entity_picture: true
-        vertical: false
-        entity: sensor.pv_kwh_monat
-      - type: tile
-        show_entity_picture: true
-        vertical: false
-        entity: sensor.pv_kwh_jahr
-      - type: tile
-        entity: sensor.epex_spot_data_net_price
-        show_entity_picture: true
-        vertical: false
-        name: Börsenstrompreis
+      - type: horizontal-stack
+        cards:
+          - type: tile
+            show_entity_picture: false
+            hide_state: false
+            vertical: false
+            entity: sensor.pv_kwh_tag
+            features_position: bottom
+            name: PV Day
+          - type: tile
+            show_entity_picture: true
+            vertical: false
+            name: PV Month
+            features_position: bottom
+            entity: sensor.pv_kwh_monat
+          - type: tile
+            features_position: bottom
+            vertical: false
+            entity: sensor.pv_kwh_jahr
+            name: PV Jahr
       - type: history-graph
         entities:
-          - entity: sensor.temp_batterie1
-          - entity: sensor.temp_batterie2
-          - entity: sensor.hypertemp
-          - entity: sensor.temp_batterie3
           - entity: sensor.aussentemperatur_www
+          - entity: sensor.hyper_2000_hyper_tmp
+          - entity: sensor.BAT1_max_temp
+          - entity: sensor.BAT2_max_temp
+          - entity: sensor.shellypro3em_xxx_temperature
         hours_to_show: 24
         logarithmic_scale: false
         min_y_axis: -5
 max_columns: 4
 dense_section_placement: true
 subview: false
-````
-<br>
-Innerhalb dieses Dashboards werden auch Sensoren abgefragt, welche ich in meiner Configuration.yaml selbst erstellt hab.
-Da ich gemerkt hab, dass leider das was die Sensoren aus der Zendure Integration senden nicht 100% stimmt.
-Der Eigenverbrauch, das reale Laden & Entladen ist immer etwas anders. Warum Zendure dies so angeht hab ich leider bis heute nicht herausfinden können.
-
-````
-  - platform: template
-    sensors:
-      ab_discharge_real:
-        friendly_name: "AB Entladen"
-        unique_id: "abEntladen"
-        value_template: >
-            {% if states('sensor.hyper_2000_pack_state') == '2' %}
-                {{ (states('sensor.hyper_2000_battery_1_power') | float) +
-                (states('sensor.hyper_2000_battery_2_power') | float) +
-                (states('sensor.hyper_2000_battery_3_power') | float) }}
-            {% else %}
-                0
-            {% endif %}
-        unit_of_measurement: "W"
-      ab_charge_real:
-        friendly_name: "AB Laden"
-        unique_id: "abLaden"
-        value_template: >
-            {% if states('sensor.hyper_2000_pack_state') == '1' %}
-                {{ (states('sensor.hyper_2000_battery_1_power') | float) +
-                (states('sensor.hyper_2000_battery_2_power') | float) +
-                (states('sensor.hyper_2000_battery_3_power') | float) }}
-            {% else %}
-                0
-            {% endif %}
-        unit_of_measurement: "W"
-        
-  - platform: template
-    sensors:
-      hyper_eigenverbrauch:
-        friendly_name: "Hyper Eigenverbrauch"
-        unique_id: "hyper_eigenverbrauch"
-        unit_of_measurement: "W"  # oder die passende Einheit
-        value_template: >
-            {% set pack_power_2 = states('sensor.hyper_2000_output_pack_power') | float(0) %}
-            {% set charge_real = states('sensor.ab_charge_real') | float(0) %}
-            {% set pack_input_power = states('sensor.hyper_2000_pack_input_power') | float(0) %}
-            {% set discharge_real = states('sensor.ab_discharge_real') | float(0) %}
-
-            {% if states('sensor.hyper_2000_pack_state') == '1' %}
-              {{ pack_power_2 - charge_real }}
-            {% else %}
-              {{ discharge_real - pack_input_power }}
-            {% endif %}
 ````
