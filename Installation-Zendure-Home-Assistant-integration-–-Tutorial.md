@@ -6,10 +6,10 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Home Assistant Zendure integration version mind. v1.1.3
   - aktuelle Version via https://github.com/Zendure/Zendure-HA (FireSons Integration wurde von zendure übernommen)
 
-#### Step 1: Set Up HACS (If not already done)
+#### Step 1: Installtion von HACS (wenn nicht bereits installiert)
 - https://hobbyblogging.de/home-assistant-hacs-installation
 
-#### Step 2: Add the Zendure Integration to HACS
+#### Step 2: Hinzufügen der Zendure Integration via HACS
 - Nachdem HACS eingerichtet ist, können Sie die Zendure-Integration ganz einfach hinzufügen, indem Sie hier klicken: [LINK](https://my.home-assistant.io/redirect/hacs_repository/?owner=Zendure&repository=Zendure-HA&category=integration)
 
 - Zugriff auf HACS:
