@@ -1,4 +1,4 @@
-Welcome to the Zendure-BKW-PV wiki!
+Willkommen zu meiner Wiki-Seite.
 
 Allgemeine Wissenssammlung & Erläuterungen zu Zendure Produkten, Auswahl PV-Module und Akku-Technologie: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/BKW-&-Zendure-%E2%80%90-meine-Infos,-Wissen,-Sammlung-&-Links)
 
