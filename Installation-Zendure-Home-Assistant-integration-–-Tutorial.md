@@ -58,7 +58,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Es werden folgende Geräte getrennt angelegt:
   - Zendure Manager, mit folgenden Auswahl möglichkeiten.
 <img width="304" height="470" alt="{7084A36D-E444-445B-8943-C4500A6B32BF}" src="https://github.com/user-attachments/assets/e9c6f276-a3ff-4247-8f24-e960fc417296" /><br>
-   - smarte Leistungsregelung - ist die Nulleinspeisung mit dem Abgleich eures P1-Power Sensors
+    - smarte Leistungsregelung - ist die Nulleinspeisung mit dem Abgleich eures P1-Power Sensors
   - jeder Akku wird separat aufgelistet
   - Jedes "Kopf" Zendure Gerät wird einzeln aufgelistet (zb.: Hyper, oder SF800 etc.)
   - jedes "Kopf" gerät muss noch eine Geräte Sicherungsgruppe (oder Fusegroup) zu geordnet bekommen, ohne diese Zuordnung funktioniert der Smartmatch Mode **NICHT (!)**
