@@ -51,7 +51,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
     - mqttpsw: zugehöriges passwort zum angelegten user
     - Wifi SSID: euer lokaler WLAN Name (bevorzugt geraten wird zu 2,4Ghz)
     - Wifi Passwort: das dazugehörige passwort zum WLAN
-  - wenn Ihr dies alles richtig eingetragen habt und "ok" gedrückt habt, tauchen nun im besten Falle eure Geräte in einer Liste
+  - wenn Ihr dies alles richtig eingetragen habt und "ok" gedrückt habt, tauchen nun im besten Falle eure Geräte in einer Liste auf
 
 // Via MQTT Explorer lässt sich prüfen ob die Daten aus dem HA Server abgerufen werden können und man kann somit prüfen ob die Daten korrekt sind. https://mqtt-explorer.com/
 
@@ -63,3 +63,18 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
   - Jedes "Kopf" Zendure Gerät wird einzeln aufgelistet (zb.: Hyper, oder SF800 etc.)
   - jedes "Kopf" gerät muss noch eine Geräte Sicherungsgruppe (oder Fusegroup) zu geordnet bekommen, ohne diese Zuordnung funktioniert der Smartmatch Mode **NICHT (!)**
     - daher erforderliche nächste Aktion, sonst funktioniert nichts: Gehen Sie zu jedem Gerät und wählen Sie dessen „Gerätesicherungsgruppe“ aus. Wenn sich die Geräte in derselben Phase befinden, können Sie „Sicherungsgruppe max. Y Watt“ auswählen, wobei Y die maximale Leistung ist, die der Wechselstromanschluss verarbeiten kann. Gehen Sie dann zum zweiten Gerät und wählen Sie: „Teil von Gerät X Sicherungsgruppe“. Auf diese Weise können Sie Geräte gruppieren, und die Integration stellt sicher, dass sie zusammen die maximale Leistung nicht überschreiten. Wenn ein Gerät allein steht, wählen Sie einfach „Gerät hat eigenen Stromkreis oder eigene Phase“.
+
+#### Step 4: optional Umschaltung "CLOUD" zu "Lokal"
+- Wenn man sich von der Cloud abkoppeln möchte und den smartmatch mode der integration sauber laufen hat, gibt es pro "Kopf" Gerät die Einstellung der "Verbindungsart"
+<img width="312" height="188" alt="{53BAFDF2-D92B-4C4C-B86B-C597220E4298}" src="https://github.com/user-attachments/assets/f704eb5b-8700-413c-b77d-1157ba23c477" /><br>
+- diese kann bei korrekten Daten auf lokal umgestellt werden. Nicht zu hektisch hier hin & her schalten (!) Immer mind. 5min dazwischen pause.
+- Bluetooth stick muss installiert sein für lokale Kommunikation und in HA via "bluetooth" auch angezeigt werden
+
+TroubleShot:
+
+- sollten eure geräte nur teilweise auftauchen und/oder ggf. nur teilweise Entitäten Werte anzeigen
+  - Bei "eisntellungen" -> "geräte und Dienste" -> "Zendure Integration" -> drei punkte "neu laden" drücken
+  - <img width="858" height="708" alt="{947E89C9-4346-4FC7-A73A-CE1A23F6A983}" src="https://github.com/user-attachments/assets/65bdd161-1cb0-4b80-b3d6-7338a467f181" /><br>
+  - anschließend HA neustarten und dann sollte es korrekt angezeigt werden
+
+- Ums
