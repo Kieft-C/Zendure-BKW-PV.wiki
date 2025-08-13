@@ -23,7 +23,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
     - Es gibt hier die Möglichkeit auch "eine andere Versionen" herunter zuladen und ggf. bei Problemen zurück zu springen, falls der neue Release fehler aufzeigen sollte
 
 <img width="534" height="485" alt="{39BB6EE7-E25A-48AE-95D5-95ED969B8B2B}" src="https://github.com/user-attachments/assets/d48ac97a-d12a-497d-a2d5-0a227b160f3b" />
-<img width="547" height="499" alt="{66393052-93C7-4BC9-BC32-2200772DE14A}" src="https://github.com/user-attachments/assets/a8468fe1-756e-425f-837d-ab708eb618e3" />
+<img width="547" height="499" alt="{66393052-93C7-4BC9-BC32-2200772DE14A}" src="https://github.com/user-attachments/assets/a8468fe1-756e-425f-837d-ab708eb618e3" /><br>
 - HA wird anschließend einen Neustart erbitten, falls nicht, führt diesen manuell aus
 
 #### Step 3: Einrichtung der Zendure Integration
