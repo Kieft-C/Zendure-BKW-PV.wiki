@@ -53,6 +53,8 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
     - Wifi Passwort: das dazugehörige passwort zum WLAN
   - wenn Ihr dies alles richtig eingetragen habt und "ok" gedrückt habt, tauchen nun im besten Falle eure Geräte in einer Liste
 
+// Via MQTT Explorer lässt sich prüfen ob die Daten aus dem HA Server abgerufen werden können und man kann somit prüfen ob die Daten korrekt sind. https://mqtt-explorer.com/
+
 - Es werden folgende Geräte getrennt angelegt:
   - Zendure Manager, mit folgenden Auswahl möglichkeiten.
 <img width="304" height="470" alt="{7084A36D-E444-445B-8943-C4500A6B32BF}" src="https://github.com/user-attachments/assets/e9c6f276-a3ff-4247-8f24-e960fc417296" /><br>
