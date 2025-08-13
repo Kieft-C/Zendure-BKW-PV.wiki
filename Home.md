@@ -11,3 +11,5 @@ Mein HA Dashboard Code mit Verweis welche Addons/Cards noch notwendig für sind.
 
 Eine HA Anzeige fürs dashboard, für mich die perfekte Wahl zur Anzeige der Zendure Akku-Daten.
 [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Homeassistant-%22flex%E2%80%90horseshoe%E2%80%90card%22-f%C3%BCr-Battery-Anzeige-mit-Zendure%E2%80%90Integration)
+
+Zendure HA Intergration Tutorial [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial)
