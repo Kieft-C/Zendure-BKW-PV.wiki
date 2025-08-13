@@ -1,1 +1,11 @@
 Welcome to the Zendure-BKW-PV wiki!
+
+Allgemeine Wissenssammlung & Erläuterungen zu Zendure Produkten, Auswahl PV-Module und Akku-Technologie: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/BKW-&-Zendure-%E2%80%90-meine-Infos,-Wissen,-Sammlung-&-Links)
+
+Meine Historie des BKW... von null to overdose. [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/BKW-History-mit-Stolpersteine(n))
+
+Eine HA Automation, welche zur Schonung der Zendure Akkus dient. Und alle 14 Tage sie aber kalibriert (voll-lädt).
+[LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/HA-Automation-zum-SoC-Max-Value-setzen-in-Abh%C3%A4ngigkeit-vom-letzten-erreichen-%22Batteriestatus-100%25%22
+
+Eine HA Anzeige fürs dashboard, für mich die perfekte Wahl zur Anzeige der Zendure Akku-Daten.
+[LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Homeassistant-%22flex%E2%80%90horseshoe%E2%80%90card%22-f%C3%BCr-Battery-Anzeige-mit-Zendure%E2%80%90Integration)
