@@ -70,11 +70,8 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - diese kann bei korrekten Daten auf lokal umgestellt werden. Nicht zu hektisch hier hin & her schalten (!) Immer mind. 5min dazwischen pause.
 - Bluetooth stick muss installiert sein für lokale Kommunikation und in HA via "bluetooth" auch angezeigt werden
 
-TroubleShot:
-
+### TroubleShot:
 - sollten eure geräte nur teilweise auftauchen und/oder ggf. nur teilweise Entitäten Werte anzeigen
   - Bei "eisntellungen" -> "geräte und Dienste" -> "Zendure Integration" -> drei punkte "neu laden" drücken
   - <img width="858" height="708" alt="{947E89C9-4346-4FC7-A73A-CE1A23F6A983}" src="https://github.com/user-attachments/assets/65bdd161-1cb0-4b80-b3d6-7338a467f181" /><br>
   - anschließend HA neustarten und dann sollte es korrekt angezeigt werden
-
-- Ums
