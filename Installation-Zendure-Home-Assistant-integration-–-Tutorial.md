@@ -6,7 +6,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Home Assistant Zendure integration version mind. v1.1.3
   - aktuelle Version via https://github.com/Zendure/Zendure-HA (FireSons Integration wurde von zendure übernommen)
 - optionial für lokal MQTT: Bluetooth Stick bzw. Bluetooth Funktionalität in HA installiert
-  - ausser bei SF800Pro und 2400AC, diese nutzen ZenSDK und benötigen kein Bluetooth zur lokalen Kommunikation. Was ZenSDK genau ist, leider keine Ahnung, hier ggf. eine erläuterung: [LINK](https://github.com/Zendure/zenSDK/blob/main/docs/de.md)
+  - ausser bei SF800Pro und 2400AC, diese nutzen ZenSDK und benötigen kein Bluetooth zur lokalen Kommunikation. Was ZenSDK genau ist, leider keine Ahnung, hier ggf. eine erläuterung: https://github.com/Zendure/zenSDK/blob/main/docs/de.md
 
 #### Step 1: Installtion von HACS (wenn nicht bereits installiert)
 - https://hobbyblogging.de/home-assistant-hacs-installation
