@@ -1,14 +1,14 @@
 Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integration von FireSon in Home Assistant und ermöglicht die Automatisierung von Zendure-Geräten.
 
-### Vorraussetzung:
+### Voraussetzung:
 - Homeassistant, als Basis system laufend
 - Home Assistant Community Store (HACS) muss installiert sein und erreichbar sein
 - Home Assistant Zendure integration version mind. v1.1.3
   - aktuelle Version via https://github.com/Zendure/Zendure-HA (FireSons Integration wurde von zendure übernommen)
-- optionial für lokal MQTT: Bluetooth Stick bzw. Bluetooth Funktionalität in HA installiert
+- optional: für lokal MQTT: Bluetooth Stick bzw. Bluetooth Funktionalität in HA installiert
   - ausser bei SF800Pro und 2400AC, diese nutzen ZenSDK und benötigen kein Bluetooth zur lokalen Kommunikation. Was ZenSDK genau ist, leider keine Ahnung, hier ggf. eine erläuterung: https://github.com/Zendure/zenSDK/blob/main/docs/de.md
 
-#### Step 1: Installtion von HACS (wenn nicht bereits installiert)
+#### Step 1: Installation von HACS (wenn nicht bereits installiert)
 - https://hobbyblogging.de/home-assistant-hacs-installation
 
 #### Step 2: Hinzufügen der Zendure Integration via HACS
@@ -35,7 +35,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Zendure Token:
   - Der Token-API-Schlüssel findet Ihr in dem Zendure-Konto in der Zendure App
   - Zendure App -> Profil -> "Autorisierung-Cloud-Schlüssel" dieser wird für euch erstellt und darf mit niemanden geteilt werden
-  - der Token muss in dem Zendure Account abgefragt worden sein, welcher euer Hauptaccount ist wo die Geräte regestriert wurden, NICHT mit einem Zweitaccount (wie anfangs die Integration genutzt wurde, bevor es den Token gab)
+  - der Token muss in dem Zendure Account abgefragt worden sein, welcher euer Hauptaccount ist wo die Geräte registriert wurden, NICHT mit einem Zweitaccount (wie anfangs die Integration genutzt wurde, bevor es den Token gab)
 - "P1 Sensor für Smart Matching"
   - möchtet Ihr die zendure Integration nicht zur Datenanzeige nutzen, sondern auch zur Nulleinspeiseregelung, gebt Ihr hier die Entität an, welche zum Abgleich der Nulleinspeisung genutzt werden soll
   - bei mir ist ein Shelly 3em pro und der total active power sensor
