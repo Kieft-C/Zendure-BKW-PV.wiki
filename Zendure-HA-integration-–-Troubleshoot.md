@@ -14,3 +14,16 @@
   - ZenSDK ist die neue Kommunikationsart um die lokale Kommunikation via MQTT herzustellen
   - SF800 Pro & 2400AC können ZenSDK und vermutlich alle zukünfitgen Zendure Geräte
   - HUB1200, HUB2000, AIO2400, HYPER2000 und SF800 benötigen eine Bluetooth Verbindung für die Umstellung auf lokales MQTT und sind nicht ZenSDK kompatibel
+
+### Bei mir funktioniert, trotz des Tutorials nicht alles richig und ich komme nicht weiter
+  - dann ist es hilfreich ein Debug Log zu erstellen und in Github ein Issue zu eröffnen
+  1. Jeder hat mit der Nutzung von HACS ein Profil bei Github, damit könnt ihr euch einloggen
+  2. "New Issue" erstellen mit: https://github.com/Zendure/Zendure-HA/issues/new/choose
+  3. Problem dort möglichst genau aber dennoch kurz beschreiben und Debug Log mit anhängen
+
+### Wie erstelle ich ein DebugLog ?
+  1. Bei "Eintellungen" -> "Geräte und Dienste" -> "Zendure Integration" -> Drei punkte oben rechts in der Statusleiste "Debug-Protokoll aktivieren" drücken<br><img width="800" height="150" alt="{96EFB17B-F198-41F6-9B43-906463360849}" src="https://github.com/user-attachments/assets/9214ec4d-b8ab-45df-8825-589046577711" /><br>
+  2. anschließend sollte diese zeile auftauchen:<br>
+<img width="750" height="150" alt="{F49AFBF5-1F22-4619-9BDE-6C1B1CD50791}" src="https://github.com/user-attachments/assets/9c18fa35-1324-4afa-a1d7-e5694250be3d" /><br>
+  3. sobald Ihr wieder es deaktiviert, wird das Debug-Logfile lokal auf euer Gerät gespeichert
+
