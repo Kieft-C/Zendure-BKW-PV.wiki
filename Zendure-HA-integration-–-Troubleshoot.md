@@ -22,13 +22,14 @@
   - steht bei dem Zendure Kopf Gerät eine Bluetooth MAC-Adresse? Dies ist das zeichen, dass die BLE Verbindung vorhanden ist
   - ist die Entität "Verbindungsstatus: Verbunden" bei Cloud? falls nein -> Integration neu konfigurieren und Daten prüfen 
 <img width="371" height="59" alt="{8784A806-DF82-46F7-80EC-D7CD00DFD37C}" src="https://github.com/user-attachments/assets/b4410c86-2b52-4c22-af49-279d14150a18" />
-***
 
+***
 
 ### Bei mir gibt es kein ZenSDK, wann kommt das Update?
   - ZenSDK ist die neue Kommunikationsart um die lokale Kommunikation via MQTT herzustellen
   - SF800 Pro & 2400AC können ZenSDK und vermutlich alle zukünfitgen Zendure Geräte
   - HUB1200, HUB2000, AIO2400, HYPER2000 und SF800 benötigen eine Bluetooth Verbindung für die Umstellung auf lokales MQTT und sind nicht ZenSDK kompatibel
+
 ***
 
 ### Bei mir funktioniert "nichts", trotz des Tutorials nicht alles richig und ich komme nicht weiter, aber meine Daten zur Installation stimmen 100%
