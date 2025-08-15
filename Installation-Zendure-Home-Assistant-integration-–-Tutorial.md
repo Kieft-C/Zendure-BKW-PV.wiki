@@ -63,8 +63,8 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 <img width="228" height="352" alt="{7084A36D-E444-445B-8943-C4500A6B32BF}" src="https://github.com/user-attachments/assets/e9c6f276-a3ff-4247-8f24-e960fc417296" /><br>
     - smarte Leistungsregelung - ist die Nulleinspeisung mit dem Abgleich eures P1-Power Sensors
   - jeder Akku wird separat aufgelistet
-  - Jedes "Kopf" Zendure Gerät wird einzeln aufgelistet (zb.: Hyper, oder SF800 etc.)
-  - jedes "Kopf" gerät muss noch eine Geräte Sicherungsgruppe (oder Fusegroup) zu geordnet bekommen, ohne diese Zuordnung funktioniert der Smartmatch Mode **NICHT (!)**
+  - Jedes "Kopf" Zendure Gerät wird einzeln aufgelistet (z.B. Hyper, oder SF800 etc.)
+  - jedes "Kopf" Gerät muss noch eine Geräte Sicherungsgruppe (oder Fusegroup) zugeordnet bekommen, ohne diese Zuordnung funktioniert der Smartmatch Mode **NICHT (!)**
     - daher erforderliche nächste Aktion, sonst funktioniert nichts: Gehen Sie zu jedem Gerät und wählen Sie dessen „Gerätesicherungsgruppe“ aus. Wenn sich die Geräte in derselben Phase befinden, können Sie „Sicherungsgruppe max. Y Watt“ auswählen, wobei Y die maximale Leistung ist, die der Wechselstromanschluss verarbeiten kann. Gehen Sie dann zum zweiten Gerät und wählen Sie: „Teil von Gerät X Sicherungsgruppe“. Auf diese Weise können Sie Geräte gruppieren, und die Integration stellt sicher, dass sie zusammen die maximale Leistung nicht überschreiten. Wenn ein Gerät allein steht, wählen Sie einfach „Gerät hat eigenen Stromkreis oder eigene Phase“.
 
 #### Step 4: optional Umschaltung "CLOUD" zu "Lokal"
