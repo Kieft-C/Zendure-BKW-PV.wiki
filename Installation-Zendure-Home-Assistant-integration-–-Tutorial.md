@@ -24,14 +24,14 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
   - HACS lädt die Zendure-Integration automatisch herunter und installiert sie in Ihrer Home Assistant-Instanz.
     - Es gibt hier die Möglichkeit auch "eine andere Versionen" herunter zuladen und ggf. bei Problemen zurück zu springen, falls der neue Release fehler aufzeigen sollte
 
-<img width="534" height="485" alt="{39BB6EE7-E25A-48AE-95D5-95ED969B8B2B}" src="https://github.com/user-attachments/assets/d48ac97a-d12a-497d-a2d5-0a227b160f3b" />
-<img width="547" height="499" alt="{66393052-93C7-4BC9-BC32-2200772DE14A}" src="https://github.com/user-attachments/assets/a8468fe1-756e-425f-837d-ab708eb618e3" /><br>
+<img width="400" height="363" alt="{39BB6EE7-E25A-48AE-95D5-95ED969B8B2B}" src="https://github.com/user-attachments/assets/d48ac97a-d12a-497d-a2d5-0a227b160f3b" />
+<img width="410" height="374" alt="{66393052-93C7-4BC9-BC32-2200772DE14A}" src="https://github.com/user-attachments/assets/a8468fe1-756e-425f-837d-ab708eb618e3" /><br>
 - HA wird anschließend einen Neustart erbitten, falls nicht, führt diesen manuell aus
 
 #### Step 3: Einrichtung der Zendure Integration
 - Gehe zu "Einstellungen" -> "Geräte & Dienste" - > "+ Integration hinzufügen" und dort Zendure Integration suchen
 - Dann öffnet sich ein Fenster welches Daten abfragt zur Einrichtung:
-<img width="448" height="461" alt="grafik" src="https://github.com/user-attachments/assets/15a4e6f2-10be-4eff-8c7d-d1d6ac53bece" /><br>
+<img width="336" height="345" alt="grafik" src="https://github.com/user-attachments/assets/15a4e6f2-10be-4eff-8c7d-d1d6ac53bece" /><br>
 - Zendure Token:
   - Der Token-API-Schlüssel findet Ihr in dem Zendure-Konto in der Zendure App
   - Zendure App -> Profil -> "Autorisierung-Cloud-Schlüssel" dieser wird für euch erstellt und darf mit niemanden geteilt werden
@@ -47,7 +47,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
   - **HINWEIS**: erweiterte Kenntnisse und Schritte nötig, nichts für einsteiger!
   - wenn ihr dies aktiviert, folgt ein weiteres popup was weitere daten abfragt.
   - Mosquitto AddOn muss vorab installiert worden sein [LINK](https://www.home-assistant.io/integrations/mqtt/)
-<img width="441" height="614" alt="grafik" src="https://github.com/user-attachments/assets/48e2540e-a461-4904-b66a-3d0b977acca3" /><br>
+<img width="330" height="460" alt="grafik" src="https://github.com/user-attachments/assets/48e2540e-a461-4904-b66a-3d0b977acca3" /><br>
     - mqttserver: ist die IP von euerem HA-Server
     - mqttport: 1883 (standard-port)
     - mqttuser: user den Ihr im mosquitto addon angelegt habt oder bei HA "Einstellungn"->"personen"->"Benutzer"
@@ -60,7 +60,7 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 
 - Es werden folgende Geräte getrennt angelegt:
   - Zendure Manager, mit folgenden Auswahl möglichkeiten.
-<img width="304" height="470" alt="{7084A36D-E444-445B-8943-C4500A6B32BF}" src="https://github.com/user-attachments/assets/e9c6f276-a3ff-4247-8f24-e960fc417296" /><br>
+<img width="228" height="352" alt="{7084A36D-E444-445B-8943-C4500A6B32BF}" src="https://github.com/user-attachments/assets/e9c6f276-a3ff-4247-8f24-e960fc417296" /><br>
     - smarte Leistungsregelung - ist die Nulleinspeisung mit dem Abgleich eures P1-Power Sensors
   - jeder Akku wird separat aufgelistet
   - Jedes "Kopf" Zendure Gerät wird einzeln aufgelistet (zb.: Hyper, oder SF800 etc.)
