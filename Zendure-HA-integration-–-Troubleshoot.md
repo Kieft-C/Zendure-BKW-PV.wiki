@@ -7,6 +7,14 @@
 
 ***
 
+### Nach Update von der HA Integration geht nichts mehr, davor lief es ohne Probleme
+  - <img width="421" height="210" alt="478582010-4022380b-d594-42d3-89ea-81cbe1f26bc8" src="https://github.com/user-attachments/assets/70377d09-b433-4fc4-a08e-b435604fdf7d" /><br>
+  - vermutlich hast du von einer sehr alten Version auf eine relativ neue ge-updatet
+  - mit Einführung des Zendure-API-Tokens ist die Integration nicht mehr mit dem ZweiAccount möglich und muss konfiguriert werden
+  - bitte lösche die Integration und einmal aus HACS ebenfalls entfernen und arbeite anschließend das Tutorial durch: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial)
+
+***
+
 ### Smartmode aus dem ZendureManager funktioniert nicht.
   - Integration mit mind. Version 1.1.3 installiert?
   - Fusegroup und/oder P1 Power Sensor korrekt angegeben?
