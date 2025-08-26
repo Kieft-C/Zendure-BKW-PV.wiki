@@ -90,10 +90,13 @@ Deswegen kann man mit "falschen" Modulen auch alles anschließen und ggf. nie di
 ### **Akku / BMS / SoC**
 [surfer1264](https://github.com/surfer1264)
 bereits sehr gute Erläuterungen zu den Zendure Akkus (LiFePo4) geschrieben:
-- [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
+- [Lademanagement und Kalibrierung](https://github.com/surfer1264/ZendureWiki/wiki/Lademanagement-und-Kalibrierung)
 - [Allgemeines zu LiFePO Akkus](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
-- [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
-- [Erfahrungsbericht 30.11.2024](https://github.com/surfer1264/Zendure-Stuff/wiki/Erfahrungsbericht-30.11.2024)
+- [Winterbetrieb](https://github.com/surfer1264/ZendureWiki/wiki/Winterbetrieb) + [WinterBetrieb Reloaded](https://github.com/surfer1264/ZendureWiki/wiki/Winterbetrieb-Reloaded)
+- [Erfahrungsbericht 30.11.2024](https://github.com/surfer1264/ZendureWiki/wiki/Erfahrungsbericht-30.11.2024)
+
+bzw. die Gesamtseite von Surfer12464
+https://github.com/surfer1264/ZendureWiki/wiki
 
 externer Link zu Test von Zendure Akku's
 - [Zendure AB2000 Akku im Test – beheizbarer Akku für den Winterbetrieb Quelle: https://www.smartzone.de/zendure-ab2000-akku-test/](https://www.smartzone.de/zendure-ab2000-akku-test/)
