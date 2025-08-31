@@ -74,4 +74,13 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Bluetooth stick muss installiert sein für lokale Kommunikation und in HA via "bluetooth" auch angezeigt werden
 - die Bluetooth Verbindung wird beim einmaligen umstellen von Cloud zu lokal oder anders herum benötigt, anschließend senden die MQTT Daten via Wifi
 
+#### Verbindungsstatus
+Es gibt die Entität "Verbindungsstatus" welche euch ab 1.1.4 vermutlich anzeigen wird ob die Umschaltung auf lokal MQTT erfolgreich war.<br>
+      "0": "Unbekannt"<br>
+      "1": "HEMS"<br>
+      "2": "Keine Sicherungsgruppe"<br>
+      "10": "Verbunden (Cloud)"<br>
+      "11": "Verbunden (Local)"<br>
+      "12": "Verbunden (zenSDK)"<br>
+
 ### TroubleShot Sammlung: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
