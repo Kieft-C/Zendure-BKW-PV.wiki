@@ -1,28 +1,30 @@
 Original Daten von:
 https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
+&
+https://github.com/Zendure/Zendure-HA/discussions/658
 
 **Batterie Daten**
 
-| **Attribute   **| **Data Type** | **Beschreibung**      
-| batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) |
-| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C`   
-| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0`                                                                                                                                                    
-| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` 
-| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
-| socLevel    | int       | Batterie Ladezustand in % (SoC Level)                                                                                                                                                                                                                                                     
-| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)
-| softVersion | int       | Software version  (BMS) 
-| totalVol    | int       | Batterie Gesamtspannung in V                                                                                                                                               
+| **Attribute   **| **Data Type** | **Beschreibung** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
+| batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X |  | | |
+| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | |  | X |  | | |   
+| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | |  | X |  | | |                                                                                                                                                   
+| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | |  | X |  | | |
+| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | |  | X |  | | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | |  | X |  | | |                                                                                                                                                                                                                                                    
+| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | |  | X |  | | |
+| softVersion | int       | Software version  (BMS) | |  | X |  | | |
+| totalVol    | int       | Batterie Gesamtspannung in V | |  | X |  | | |                                                                                                                                              
 
 //**Nicht eindeutige Batterie Daten**//
-| **Attribute   **| **Data Type** | **Beschreibung**
-| packType    | int       | Not used   
+| **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
+| packType    | int       | Not used | |  |  | X | | |  
 
 ----
 
 **Geräte Daten - Nur-Leserecht**
 
-| **Attribute   **| **Data Type** | **Beschreibung**    
+| **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
 | automodel       | int       | Energieplan (Zustände nicht bekannt) |
 | connectionstatus | int      | Verbindungsstatus                                           |
@@ -47,8 +49,8 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
 | wifistate | int       | WLAN Verbindungsstatus |
 
-//**Nicht eindeutige Geräte Daten nur Leserechte Daten:**//
-| **Attribute   **| **Data Type** | **Beschreibung**    
+//**Nicht eindeutige Geräte Daten nur Leserechte Daten:**// 
+| **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
 | aistate | int       | unbekannt                                          |
 | autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |
@@ -98,7 +100,7 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 
 **Geräte Daten - Lese- & Schreibrecht**
 
-| //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
+| **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus) |
 | gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)        |
 | gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten) |
@@ -109,6 +111,6 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                            | 
 
 //**Nicht eindeutige geräte Lese- & Schreibrecht Daten:**//
-| //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
+| **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | masterswitch | int       | unbekannt |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |
