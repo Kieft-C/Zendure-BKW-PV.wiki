@@ -18,18 +18,13 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 **Geräte Daten - Nur-Leserecht**
 
 | **Attribute   **| **Data Type** | **Beschreibung**    
-| acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
 | availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
 | automodel       | int       | Energieplan (Zustände nicht bekannt) |
 | chargelimit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
-| connectionstatus | int       | Verbindungsstatus                                           |
-| dataReady       | int       | 0: Not ready, 1: Ready                                               |
-| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
+| connectionstatus | int      | Verbindungsstatus                                           |
 | dspversion      | int       | AC-Firmeware Version                                           |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
-| FMVolt          | int       | Voltage activation - Voltage value                                   |
 | gridInputPower  | int       | AC Ladeleistung in W                                                 |
-| gridState       | int       | 0: Not connected, 1: Connected                                       |
 | heatState       | int       | Batterie Heizungszustand 0: Not heating, 1: Heating                  |
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0         |
 | mastersoftversion | int     | Master-Firmeware Version                                           |
@@ -39,33 +34,52 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)                              |
 | packNum         | int       | Anzahl der erkannten Batterien                                       |
 | pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      |
-| pvStatus        | int       | 0: Stopped, 1: Running                                               |
 | remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung)                             |
 | remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X                                         |
-| reverseState    | int       | 0: No, 1: Reverse flow                                               |
 | solarInputPower | int       | Gesamt Solar-Eingangsleistung                                             |
 | solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        |
 | solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        |
-| socStatus       | int       | 0: No, 1: Calibrating                                                |
+| socStatus       | int       | automatische Kalibirierung aktiv (0: Off, 1: On) |
 | socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
 | wifistate | int       | WLAN Verbindungsstatus |
 
-Nicht eindeutig bekannte nur Leserechte Daten:
-| //**autoheat        **//| int       | **//unbekannt                                           //** |
-| //**lowtemperature  **//| int       | //**unbekannt **//|
-
+Nicht eindeutige nur Leserechte Daten:
+| **Attribute   **| **Data Type** | **Beschreibung**    
+| autoheat        | int       | unbekannt                                          |
+| lowtemperature  | int       | unbekannt |
+| hemsstate | int       | vermutlich HEMS Status|
+| faultlevel | int       | unbekannt |
+| hubstate | int       | HUB Status? unbekannt|
+| acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
+| dataReady       | int       | 0: Not ready, 1: Ready                                               |
+| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
+| FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |
+| gridState       | int       | 0: Not connected, 1: Connected                                       |
+| reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
+| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt)                                              |
+| pvStatus        | int       | 0: Stopped, 1: Running                                               |
+| switchcount | int       | unbekannt |
+| inputmode | int       | unbekannt |
+| blueOta | int       | vermutlich Update verfügbar ? |
+| plugstate | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
+| oldmode | int       | unbekannt |
+| localstate | int       | unbekannt |
+| ctoff | int       | unbekannt |
+| circuitCheckMode | int       | unbekannt |
 
 **Geräte Daten - Lese- & Schreibrecht**
 
-| Attribute       | Data Type | Description                                                     |
-| --------------- | --------- | --------------------------------------------------------------- |
-| writeRsp        | N/A       | Read/write response acknowledgment                              |
-| acMode          | int       | 1: Input, 2: Output                                             |
-| inputLimit      | int       | AC charging power limit                                         |
-| outputLimit     | int       | Output power limit                                              |
-| socSet          | int       | 700-1000: 70%-100%                                              |
-| minSoc          | int       | 0-500: 0%-50%                                                   |
-| gridReverse     | int       | 0: Disabled, 1: Allowed reverse flow, 2: Forbidden reverse flow |
+| //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
+| acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus) |
+| inputLimit      | int       | Eingangsleistung in W                                         |
+| outputLimit     | int       | Ausgangsleistung in W                                              |
+| socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                            | 
+| minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                  |
+| gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten) |
 | inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)                                      |
-| gridStandard    | int       | Grid connection standard 0: Germany 1: France 2: Austria        |
+| gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)        |
+
+Nicht eindeutige Lese- & Schreibrecht Daten:
+| //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
+| writeRsp        | N/A       | Read/write response acknowledgment                              |
