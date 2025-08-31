@@ -39,7 +39,6 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | solarInputPower | int       | Gesamt Solar-Eingangsleistung                                             |
 | solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        |
 | solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        |
-| socStatus       | int       | automatische Kalibirierung aktiv (0: Off, 1: On) |
 | socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
 | wifistate | int       | WLAN Verbindungsstatus |
@@ -48,7 +47,7 @@ Nicht eindeutige nur Leserechte Daten:
 | **Attribute   **| **Data Type** | **Beschreibung**    
 | autoheat        | int       | unbekannt                                          |
 | lowtemperature  | int       | unbekannt |
-| hemsstate | int       | vermutlich HEMS Status|
+| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? |
 | faultlevel | int       | unbekannt |
 | hubstate | int       | HUB Status? unbekannt|
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
@@ -57,16 +56,25 @@ Nicht eindeutige nur Leserechte Daten:
 | FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |
 | gridState       | int       | 0: Not connected, 1: Connected                                       |
 | reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
-| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt)                                              |
+| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                                              |
 | pvStatus        | int       | 0: Stopped, 1: Running                                               |
 | switchcount | int       | unbekannt |
-| inputmode | int       | unbekannt |
-| blueOta | int       | vermutlich Update verfügbar ? |
+| inputmode | int       | unbekannt (0; 1) |
+| blueOta | int       | vermutlich Update verfügbar ? (0: ja ? ; 1: nein?) |
 | plugstate | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
-| oldmode | int       | unbekannt |
+| oldmode | int       | unbekannt (0; 1) |
 | localstate | int       | unbekannt |
-| ctoff | int       | unbekannt |
-| circuitCheckMode | int       | unbekannt |
+| ctoff | int       | unbekannt (0; 1 ) |
+| circuitCheckMode | int       | unbekannt (0; 1 ) |
+| clusterSw | int       | unbekannt (0; 1 ) |
+| gridoffmode | int       | unbekannt (0; 1 ) |
+| gridstandard | int       | unbekannt (0; 1 ) |
+| masterhaerversion | int       | unbekannt |
+| chargingmode | int      | Modus 2 ? unbekannt |
+| chargingtype | int       | Typ 2 ? unbekannt |
+| phasecheck | int       | unbekannt (0; 1 ) |
+| phaseswitch | int       | unbekannt (0; 1 ) |
+| socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" ? |
 
 **Geräte Daten - Lese- & Schreibrecht**
 
@@ -83,3 +91,4 @@ Nicht eindeutige nur Leserechte Daten:
 Nicht eindeutige Lese- & Schreibrecht Daten:
 | //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
 | writeRsp        | N/A       | Read/write response acknowledgment                              |
+| masterswitch | int       | unbekannt |
