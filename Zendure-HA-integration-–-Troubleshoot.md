@@ -3,7 +3,9 @@
 ### BLE Verbindung wird nicht angezeigt bzw. nur sporadisch und damit klappt Umschaltung auf lokal MQTT nicht
   - vermutlich liegt es an der schlechten Reichweite von Bluetooth Stick & Zendure Device
   - einfachste Lösung: Abstand verringern und/oder fenster/türen öffnen bei der Umschaltung von Cloud zu lokal
-  - mittels https://github.com/agittins/bermuda kann man die Geräte Signalstärke via RSSI Angabe besser einschätzen
+  - mittels https://github.com/agittins/bermuda kann man die Geräte Signalstärke via RSSI Angabe besser einschätzen<br>
+<img width="335" height="90" alt="{A66A49C1-32CB-4A41-8F61-CFCB57A9FFB6}" src="https://github.com/user-attachments/assets/3d92447b-fff3-45e1-94bc-3640b2361d96" /><br>
+
 
 ***
 
