@@ -13,6 +13,10 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)
 | softVersion | int       | Software version  (BMS) 
 | totalVol    | int       | Batterie Gesamtspannung in V                                                                                                                                               
+
+
+**Nicht eindeutige Batterie Daten**
+| **Attribute   **| **Data Type** | **Beschreibung**
 | packType    | int       | Not used   
 
 **Geräte Daten - Nur-Leserecht**
@@ -20,7 +24,6 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | **Attribute   **| **Data Type** | **Beschreibung**    
 | availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
 | automodel       | int       | Energieplan (Zustände nicht bekannt) |
-| chargelimit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
 | connectionstatus | int      | Verbindungsstatus                                           |
 | dspversion      | int       | AC-Firmeware Version                                           |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
@@ -43,52 +46,66 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
 | wifistate | int       | WLAN Verbindungsstatus |
 
-Nicht eindeutige nur Leserechte Daten:
+Nicht eindeutige Geräte Daten nur Leserechte Daten:
 | **Attribute   **| **Data Type** | **Beschreibung**    
-| autoheat        | int       | unbekannt                                          |
-| lowtemperature  | int       | unbekannt |
-| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? |
-| faultlevel | int       | unbekannt |
-| hubstate | int       | HUB Status? unbekannt|
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
-| dataReady       | int       | 0: Not ready, 1: Ready                                               |
-| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
-| FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |
-| gridState       | int       | 0: Not connected, 1: Connected                                       |
-| reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
-| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                                              |
-| pvStatus        | int       | 0: Stopped, 1: Running                                               |
-| switchcount | int       | unbekannt |
-| inputmode | int       | unbekannt (0; 1) |
-| blueOta | int       | vermutlich Update verfügbar ? (0: ja ? ; 1: nein?) |
-| plugstate | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
-| oldmode | int       | unbekannt (0; 1) |
-| localstate | int       | unbekannt |
+| aistate | int       | unbekannt                                          |
+| autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |
+| blueOta | int       | Bluetooth an/aus? (0: aus; 1: an) |
+| bindstate | int       | unbekannt                                          |
+| charge(max?)limit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
 | ctoff | int       | unbekannt (0; 1 ) |
 | circuitCheckMode | int       | unbekannt (0; 1 ) |
 | clusterSw | int       | unbekannt (0; 1 ) |
-| gridoffmode | int       | unbekannt (0; 1 ) |
-| gridstandard | int       | unbekannt (0; 1 ) |
-| masterhaerversion | int       | unbekannt |
 | chargingmode | int      | Modus 2 ? unbekannt |
 | chargingtype | int       | Typ 2 ? unbekannt |
+| dataReady       | int       | 0: Not ready, 1: Ready                                               |
+| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
+| factorymodeState | int       | unbekannt |
+| faultlevel | int       | unbekannt |
+| fanmode | int       |  Ventilator (bei SF800Pro) (Vermutung: 0: nicht installiert/1: installiert) |
+| fanspeed | int       | Ventilator-Geschwindigkeit (bei SF800Pro) (Vermutung: 0: Aus/1: langsam/2: schnell) |
+| FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |
+| gridState       | int       | 0: Not connected, 1: Connected                                       |
+| gridoffmode | int       | unbekannt (0; 1 ) |
+| gridoffpower | int       | unbekannt (in W ?) |
+| gridstandard | int       | unbekannt (0; 1 ) 
+| hubstate | int       | HUB Status? unbekannt|
+| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? |
+| inputmode | int       | unbekannt (0; 1) |
+| IOTState| int       | unbekannt |
+| LCNState| int       | unbekannt |
+| lowtemperature  | int       | Unter Temperaturgrenze erreicht um Batterie Heizung zu aktivieren (0: Nein; 1: Ja) ? |
+| localstate | int       | unbekannt |
+| masterhaerversion | int       | unbekannt |
+| oldmode | int       | unbekannt (0; 1) |
+| OTAState | int       | unbekannt (0; 1) |
 | phasecheck | int       | unbekannt (0; 1 ) |
 | phaseswitch | int       | unbekannt (0; 1 ) |
+| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                                              |
+| pvStatus        | int       | 0: Stopped, 1: Running                                               |
+| plugstate | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
+| reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
+| rssi | int       | vermutlich Wifi Signalstärke in -dBm |
+| switchcount | int       | unbekannt |
 | socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" ? |
+| smartmode | int       | unbekannt |
+| ts | int       | unbekannt |
+| tsZone | int       | unbekannt |
 
 **Geräte Daten - Lese- & Schreibrecht**
 
 | //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
 | acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus) |
+| gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)        |
+| gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten) |
 | inputLimit      | int       | Eingangsleistung in W                                         |
+| inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)                                      |
+| minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                  |
 | outputLimit     | int       | Ausgangsleistung in W                                              |
 | socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                            | 
-| minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                  |
-| gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten) |
-| inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)                                      |
-| gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)        |
 
-Nicht eindeutige Lese- & Schreibrecht Daten:
+Nicht eindeutige geräte Lese- & Schreibrecht Daten:
 | //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
-| writeRsp        | N/A       | Read/write response acknowledgment                              |
 | masterswitch | int       | unbekannt |
+| writeRsp        | N/A       | Read/write response acknowledgment                              |
