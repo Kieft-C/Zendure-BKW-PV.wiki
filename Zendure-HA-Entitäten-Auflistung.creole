@@ -6,19 +6,19 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 **Batterie Daten**
 
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X |  | | |
-| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | |  | X |  | | |   
-| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | |  | X |  | | |                                                                                                                                                   
-| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | |  | X |  | | |
-| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | |  | X |  | | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | |  | X |  | | |                                                                                                                                                                                                                                                    
-| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | |  | X |  | | |
-| softVersion | int       | Software version  (BMS) | |  | X |  | | |
-| totalVol    | int       | Batterie Gesamtspannung in V | |  | X |  | | |                                                                                                                                              
+| batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X |  | | 
+| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | |  | X |  | | 
+| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | |  | X |  | |                                                                                                                                                    
+| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | |  | X |  | | 
+| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | |  | X |  | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | |  | X |  | |                                                                                                                                                                                                                                                    
+| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | |  | X |  | | 
+| softVersion | int       | Software version  (BMS) | |  | X |  | | 
+| totalVol    | int       | Batterie Gesamtspannung in V | |  | X |  | |                                                                                                                                               
 
 //**Nicht eindeutige Batterie Daten**//
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| packType    | int       | Not used | |  |  | X | | |  
+| packType    | int       | Not used | |  |  | X | |   
 
 ----
 
