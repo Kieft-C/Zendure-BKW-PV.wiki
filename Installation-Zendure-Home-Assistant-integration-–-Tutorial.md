@@ -74,6 +74,9 @@ Dieses Tutorial führt durch die Installation der offiziellen Zendure-Integratio
 - Bluetooth stick muss installiert sein für lokale Kommunikation und in HA via "bluetooth" auch angezeigt werden
 - die Bluetooth Verbindung wird beim einmaligen umstellen von Cloud zu lokal oder anders herum benötigt, anschließend senden die MQTT Daten via Wifi
 
+Wenn alles erfolgreich eingetragen hat un die umstellung auf lokal geklappt hat, bekommt man ab version 1.1.4 auch solch eine Benachrichtigung.<br>
+<img width="488" height="271" alt="grafik" src="https://github.com/user-attachments/assets/3f5bfc23-753a-416f-a972-d58c9a968a96" />
+
 #### Verbindungsstatus
 Es gibt die Entität "Verbindungsstatus" welche euch ab 1.1.4 vermutlich anzeigen wird ob die Umschaltung auf lokal MQTT erfolgreich war.<br>
       "0": "Unbekannt"<br>
