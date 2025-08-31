@@ -1,0 +1,71 @@
+Original Daten von:
+https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
+
+**Batterie Daten**
+
+| **Attribute   **| **Data Type** | **Beschreibung**      
+| batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) |
+| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C`   
+| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0`                                                                                                                                                    
+| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` 
+| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level)                                                                                                                                                                                                                                                     
+| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)
+| softVersion | int       | Software version  (BMS) 
+| totalVol    | int       | Batterie Gesamtspannung in V                                                                                                                                               
+| packType    | int       | Not used   
+
+**Geräte Daten - Nur-Leserecht**
+
+| **Attribute   **| **Data Type** | **Beschreibung**    
+| acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
+| availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
+| automodel       | int       | Energieplan (Zustände nicht bekannt) |
+| chargelimit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
+| connectionstatus | int       | Verbindungsstatus                                           |
+| dataReady       | int       | 0: Not ready, 1: Ready                                               |
+| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
+| dspversion      | int       | AC-Firmeware Version                                           |
+| electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
+| FMVolt          | int       | Voltage activation - Voltage value                                   |
+| gridInputPower  | int       | AC Ladeleistung in W                                                 |
+| gridState       | int       | 0: Not connected, 1: Connected                                       |
+| heatState       | int       | Batterie Heizungszustand 0: Not heating, 1: Heating                  |
+| hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0         |
+| mastersoftversion | int     | Master-Firmeware Version                                           |
+| outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               |
+| outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               |
+| packInputPower  | int       | Batterie Ausgangsleistung (Entladen) in W                            |
+| packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)                              |
+| packNum         | int       | Anzahl der erkannten Batterien                                       |
+| pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      |
+| pvStatus        | int       | 0: Stopped, 1: Running                                               |
+| remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung)                             |
+| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X                                         |
+| reverseState    | int       | 0: No, 1: Reverse flow                                               |
+| solarInputPower | int       | Gesamt Solar-Eingangsleistung                                             |
+| solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        |
+| solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        |
+| socStatus       | int       | 0: No, 1: Calibrating                                                |
+| socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |
+| strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
+| wifistate | int       | WLAN Verbindungsstatus |
+
+Nicht eindeutig bekannte nur Leserechte Daten:
+| //**autoheat        **//| int       | **//unbekannt                                           //** |
+| //**lowtemperature  **//| int       | //**unbekannt **//|
+
+
+**Geräte Daten - Lese- & Schreibrecht**
+
+| Attribute       | Data Type | Description                                                     |
+| --------------- | --------- | --------------------------------------------------------------- |
+| writeRsp        | N/A       | Read/write response acknowledgment                              |
+| acMode          | int       | 1: Input, 2: Output                                             |
+| inputLimit      | int       | AC charging power limit                                         |
+| outputLimit     | int       | Output power limit                                              |
+| socSet          | int       | 700-1000: 70%-100%                                              |
+| minSoc          | int       | 0-500: 0%-50%                                                   |
+| gridReverse     | int       | 0: Disabled, 1: Allowed reverse flow, 2: Forbidden reverse flow |
+| inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)                                      |
+| gridStandard    | int       | Grid connection standard 0: Germany 1: France 2: Austria        |
