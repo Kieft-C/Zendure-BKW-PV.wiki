@@ -14,10 +14,11 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | softVersion | int       | Software version  (BMS) 
 | totalVol    | int       | Batterie Gesamtspannung in V                                                                                                                                               
 
-
-**Nicht eindeutige Batterie Daten**
+//**Nicht eindeutige Batterie Daten**//
 | **Attribute   **| **Data Type** | **Beschreibung**
 | packType    | int       | Not used   
+
+----
 
 **Geräte Daten - Nur-Leserecht**
 
@@ -46,7 +47,7 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
 | wifistate | int       | WLAN Verbindungsstatus |
 
-Nicht eindeutige Geräte Daten nur Leserechte Daten:
+//**Nicht eindeutige Geräte Daten nur Leserechte Daten:**//
 | **Attribute   **| **Data Type** | **Beschreibung**    
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
 | aistate | int       | unbekannt                                          |
@@ -93,6 +94,8 @@ Nicht eindeutige Geräte Daten nur Leserechte Daten:
 | ts | int       | unbekannt |
 | tsZone | int       | unbekannt |
 
+----
+
 **Geräte Daten - Lese- & Schreibrecht**
 
 | //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
@@ -105,7 +108,7 @@ Nicht eindeutige Geräte Daten nur Leserechte Daten:
 | outputLimit     | int       | Ausgangsleistung in W                                              |
 | socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                            | 
 
-Nicht eindeutige geräte Lese- & Schreibrecht Daten:
+//**Nicht eindeutige geräte Lese- & Schreibrecht Daten:**//
 | //**Attribute       **//| //**Data Type**// | //**Description                                                     **//|
 | masterswitch | int       | unbekannt |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |
