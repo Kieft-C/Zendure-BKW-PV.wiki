@@ -27,17 +27,18 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 **Geräte Daten - Nur-Leserecht**
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
+| availablekWh    | int       | errechnte verfügare gespeicherte Energie                      | X |  | X |  | |
 | aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X |  | |
 | aggr_charge_total| int       | tägliche Menge an Lade Energy                     | X |  | X |  | |
 | automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X |  | X |  | |
-| connectionstatus | int      | Verbindungsstatus                                                    | X |  | X |  | |
+| connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  | X |  | |
 | dspversion      | int       | AC-Firmeware Version                                                 |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
 | gridInputPower  | int       | AC Ladeleistung in W                                                 | X ohne Funktion |  | X |  | |
 | heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X |  | X |  | |
-| hubstate | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | | X ohne Funktion |  | | 
+| hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | | X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0         |
+| inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)    | X |  | X |  | |
 | mastersoftversion | int     | Master-Firmeware Version                                             | X |  | X |  | |
 | outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               | X |  | X |  | |
 | outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               | X |  | X |  | |
@@ -45,8 +46,10 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X |  | |
 | packNum         | int       | Anzahl der erkannten Batterien                                       | X |  | X |  | |
 | pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      | X |  | X |  | |
-| remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung) |
-| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X              |
+| pvbrand         | int        | erkannte Wechselrichter Hersteller ("0": "Sonstige/integriert", "1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun")                        | X |  | X |  | |
+| remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung) | X |  | X |  | |
+| remainInputTime | int       | Verbleibende Zeit bis Laden (via Zendure ohne SoC Max Grenz betrachtung) | X |  | X |  | |
+| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X (via HA Intergration) | X |  | X |  | |
 | solarInputPower | int       | Gesamt Solar-Eingangsleistung                                        | X |  | X |  | |
 | solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        | X |  | X |  | |
 | solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        | X |  | X |  | |
@@ -92,12 +95,10 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | OTAState        | int       | unbekannt (0; 1) |
 | phasecheck      | int       | unbekannt (0; 1 ) |
 | phaseswitch     | int       | unbekannt (0; 1 ) |
-| pvbrand         | int        | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                        |
 | pvStatus        | int       | 0: Stopped, 1: Running                                               |
 | plugstate       | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
 | reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
 | rssi            | int       | vermutlich Wifi Signalstärke in -dBm |
-
 | socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" nicht genau klar ? | X ohne Funktion |  | X |  | |
 | smartmode       | int       | unbekannt | X |  | | | |
 | smartpower      | int       | unbekannt | X |  | | | |
@@ -108,15 +109,20 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 
 **Geräte Daten - Lese- & Schreibrecht**
 
-| **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus) |
-| gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)        |
-| gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten) |
-| inputLimit      | int       | Eingangsleistung in W                                         |
-| inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)                                      |
-| minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                  |
-| outputLimit     | int       | Ausgangsleistung in W                                              |
-| socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                            | 
+| **Attribute**       | **Data Type** | **Description **                        | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
+| autorecover     | int       | Nach dem Ausschalten des Bypass (pass_mode) legt dieser Schalter fest, ob der "automatische" Bypass-Modus am nächsten Tag wieder aktiviert werden soll (0: Aus, 1: An)                        |  X |  | | | |
+| acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus)                        |  X (nur Ausgang) |  | X | | |
+| connection      | int       | Verbindungsart wählen (0: Cloud, 1: Lokal) nur via HA Zendure Integration               |  X |  | X | | |
+| Fusegroup       | int       | via HA Intergration: "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe", "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is necessary, if you would like to use the smart control function              | X |  | X | | |
+| gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)                  |
+| gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten)          |  |  | X | | | 
+| inputLimit      | int       | Eingangsleistung in W                                                                   | X (kein AC In) |  | X | | |  
+| minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                            | X |  | X | | |
+| mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X |  | X | | |
+| outputLimit     | int       | Ausgangsleistung in W                                                                   | X |  | X | | |
+| passmode        | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten)                      | X |  |  | | |
+| socSet          | int       | Max Soc Set 70%-100% (= 700-1000)                                                       | X |  | X | | |
+| buzzerswitch    | int       | Ton (0: aus, 1: an) | X |  |  |  | |
 
 //**Nicht eindeutige geräte Lese- & Schreibrecht Daten:**//
 | **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
