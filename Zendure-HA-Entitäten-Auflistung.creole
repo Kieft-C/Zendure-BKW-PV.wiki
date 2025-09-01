@@ -13,7 +13,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X |  | X |  | |                                                                                                                                                    
 | minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | X |  | X |  | | 
 | power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X |  | X |  | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  | X |  | |                                                                                                                                                                                                                                                    
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  | X | | |                                                                                                                                                                                                                                                    
 | state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X |  | | 
 | softVersion | int       | Software version  (BMS) | X |  | X |  | | 
 | totalVol    | int       | Batterie Gesamtspannung in V | X |  | X |  | |                                                                                                                                               
@@ -34,7 +34,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  | X |  | |
 | dspversion      | int       | AC-Firmeware Version                                                 |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
-| gridInputPower  | int       | AC Ladeleistung in W                                                 | X ohne Funktion |  | X |  | |
+| gridInputPower  | int       | AC Ladeleistung in W                                                 | X ohne Funktion |  | X | X | |
 | heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X |  | X |  | |
 | hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | | X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0         |
@@ -55,56 +55,56 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        | X |  | X |  | |
 | socLevel        | int       | Mittelwert aller Batterien Ladezustände in % (SoC Level)             | X |  | X |  | |                                                                                                                                                                                                                                                    
 | soh             | int       | GesundheitsZustand der Batterie in %                                 | X |  |   |  | |
-| socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |
+| socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |  |  | X | X | |
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
-| switchcount     | int       | Ein Sensor, der einen Wechsel zählt zwischen Laden, Entladen und Leerlauf erkennt. | X |  | X |  | |
+| switchcount     | int       | Ein Sensor, der einen Wechsel zählt zwischen Laden, Entladen und Leerlauf erkennt. | X |  | X | X | |
 | wifistate       | int       | WLAN Verbindungsstatus                                              | X |  | X |  | |
 
 //**Nicht eindeutige Geräte Daten nur Leserechte Daten:**// 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
-| aistate | int       | unbekannt                                          |
+| acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |  |  |  | X | |
+| aistate         | int       | unbekannt                                                            |  |  |  | X | |
 | autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |
-| blueOta | int       | Bluetooth an/aus? (0: aus; 1: an) nicht klar | X |  | X |  | |
-| bindstate | int       | unbekannt                                          |
-| charge(max?)limit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
+| blueOta         | int       | Bluetooth an/aus? (0: aus; 1: an) nicht klar                         | X |  | X |  | |
+| bindstate       | int       | unbekannt                                                            |  |  |  | X | |
+| charge(max?)limit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  |  | X | |
 | ctoff | int       | unbekannt (0; 1 ) |
 | circuitCheckMode | int       | unbekannt (0; 1 ) |
-| clusterSw | int       | unbekannt (0; 1 ) |
+| clusterSw       | int       | unbekannt (0; 1 ) |
 | chargingmode | int      | Modus 2 ? unbekannt |
 | chargingtype | int       | Typ 2 ? unbekannt |
-| dataReady       | int       | 0: Not ready, 1: Ready                                               |
-| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |
-| factorymodeState | int       | unbekannt |
+| dataReady       | int       | 0: Not ready, 1: Ready                                               |  |  |  | X | |
+| dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |  |  |  | X | |
+| factorymodeState| int       | unbekannt                                                            |  |  |  | X | |
 | faultlevel | int       | unbekannt |
-| fanmode | int       |  Ventilator (bei SF800Pro) (Vermutung: 0: nicht installiert/1: installiert) |
-| fanspeed | int       | Ventilator-Geschwindigkeit (bei SF800Pro) (Vermutung: 0: Aus/1: langsam/2: schnell) |
-| FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |
-| gridState       | int       | 0: Not connected, 1: Connected                                       |
-| gridoffmode | int       | unbekannt (0; 1 ) |
-| gridoffpower | int       | unbekannt (in W ?) |
+| fanmode         | int       |  Ventilator (bei SF800Pro) (Vermutung: 0: nicht installiert/1: installiert) |  |  |  | X | |
+| fanspeed        | int       | Ventilator-Geschwindigkeit (bei SF800Pro) (Vermutung: 0: Aus/1: langsam/2: schnell) |  |  |  | X | |
+| FMVolt (VoltWakeup)          | int       | Voltage activation - Voltage value                                   |  |  | X | X | |
+| gridState       | int       | 0: Not connected, 1: Connected                                       |  |  |  | X | |
+| gridoffmode | int       | unbekannt (0; 1 ) |  |  |  | X | |
+| gridoffpower | int       | unbekannt (in W ?) |  |  |  | X | |
 | gridstandard | int       | unbekannt (0; 1 ) 
 | hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? | nicht unterstützt |  | X |  | |
 | inputmode | int       | unbekannt (0; 1) | X |  | X |  | |
-| IOTState        | int       | unbekannt |
-| LCNState        | int       | unbekannt |
+| IOTState        | int       | unbekannt |  |  |  | X | |
+| LCNState        | int       | unbekannt |  |  |  | X | |
 | lowtemperature  | int       | Unter Temperaturgrenze erreicht um Batterie Heizung zu aktivieren (0: Nein; 1: Ja) ? |
 | localstate      | int       | unbekannt |
 | masterhaerversion | int       | unbekannt | X |  | X |  | |
 | maxpower        | int       | selbe wie inverseMaxPower ? | |  | | X |  |
-| oldmode         | int       | unbekannt (0; 1) |
-| OTAState        | int       | unbekannt (0; 1) |
+| oldmode         | int       | unbekannt (0; 1) |  |  | X | X | |
+| OTAState        | int       | unbekannt (0; 1) |  |  |   | X | |
 | phasecheck      | int       | unbekannt (0; 1 ) |
 | phaseswitch     | int       | unbekannt (0; 1 ) |
-| pvStatus        | int       | 0: Stopped, 1: Running                                               |
+| pvStatus        | int       | 0: Stopped, 1: Running                                               |  |  |  | X | |
 | plugstate       | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
-| reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
-| rssi            | int       | vermutlich Wifi Signalstärke in -dBm |
+| reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |  |  |  | X | |
+| rssi            | int       | vermutlich Wifi Signalstärke in -dBm |  |  |  | X | |
 | socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" nicht genau klar ? | X ohne Funktion |  | X |  | |
 | smartmode       | int       | unbekannt | X |  | | | |
 | smartpower      | int       | unbekannt | X |  | | | |
-| ts              | int       | unbekannt |
-| tsZone          | int       | unbekannt |
+| ts              | int       | unbekannt |  |  |  | X | |
+| tsZone          | int       | unbekannt |  |  |  | X | |
 
 ----
 
@@ -128,4 +128,4 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 //**Nicht eindeutige geräte Lese- & Schreibrecht Daten:**//
 | **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | masterswitch | int       | unbekannt | X |  | X |  | |
-| writeRsp        | N/A       | Read/write response acknowledgment                              |
+| writeRsp        | N/A       | Read/write response acknowledgment                              |  |  |  | X | |
