@@ -91,6 +91,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | lowtemperature  | int       | Unter Temperaturgrenze erreicht um Batterie Heizung zu aktivieren (0: Nein; 1: Ja) ? |
 | localstate      | int       | unbekannt |
 | masterhaerversion | int       | unbekannt | X |  | X |  | |
+| maxpower        | int       | selbe wie inverseMaxPower ? | |  | | X |  |
 | oldmode         | int       | unbekannt (0; 1) |
 | OTAState        | int       | unbekannt (0; 1) |
 | phasecheck      | int       | unbekannt (0; 1 ) |
