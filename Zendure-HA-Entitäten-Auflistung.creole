@@ -2,19 +2,21 @@ Original Daten von:
 https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 &
 https://github.com/Zendure/Zendure-HA/discussions/658
+&
+https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendure%E2%80%90HA-Integration
 
 **Batterie Daten**
 
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X |  | | 
-| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | |  | X |  | | 
-| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | |  | X |  | |                                                                                                                                                    
-| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | |  | X |  | | 
-| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | |  | X |  | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | |  | X |  | |                                                                                                                                                                                                                                                    
-| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | |  | X |  | | 
-| softVersion | int       | Software version  (BMS) | |  | X |  | | 
-| totalVol    | int       | Batterie Gesamtspannung in V | |  | X |  | |                                                                                                                                               
+| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | X |  | X |  | | 
+| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X |  | X |  | |                                                                                                                                                    
+| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | X |  | X |  | | 
+| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X |  | X |  | |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  | X |  | |                                                                                                                                                                                                                                                    
+| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X |  | | 
+| softVersion | int       | Software version  (BMS) | X |  | X |  | | 
+| totalVol    | int       | Batterie Gesamtspannung in V | X |  | X |  | |                                                                                                                                               
 
 //**Nicht eindeutige Batterie Daten**//
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
@@ -26,35 +28,41 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | availablekWh    | int       | errechnte verfügare gespeicherte Energie                      |
-| automodel       | int       | Energieplan (Zustände nicht bekannt) |
-| connectionstatus | int      | Verbindungsstatus                                           |
-| dspversion      | int       | AC-Firmeware Version                                           |
+| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X |  | |
+| aggr_charge_total| int       | tägliche Menge an Lade Energy                     | X |  | X |  | |
+| automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X |  | X |  | |
+| connectionstatus | int      | Verbindungsstatus                                                    | X |  | X |  | |
+| dspversion      | int       | AC-Firmeware Version                                                 |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       |
-| gridInputPower  | int       | AC Ladeleistung in W                                                 |
-| heatState       | int       | Batterie Heizungszustand 0: Not heating, 1: Heating                  |
+| gridInputPower  | int       | AC Ladeleistung in W                                                 | X ohne Funktion |  | X |  | |
+| heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X |  | X |  | |
+| hubstate | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | | X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0         |
-| mastersoftversion | int     | Master-Firmeware Version                                           |
-| outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               |
-| outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               |
-| packInputPower  | int       | Batterie Ausgangsleistung (Entladen) in W                            |
-| packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen)                              |
-| packNum         | int       | Anzahl der erkannten Batterien                                       |
-| pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      |
-| remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung)                             |
-| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X                                         |
-| solarInputPower | int       | Gesamt Solar-Eingangsleistung                                             |
-| solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        |
-| solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        |
+| mastersoftversion | int     | Master-Firmeware Version                                             | X |  | X |  | |
+| outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               | X |  | X |  | |
+| outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               | X |  | X |  | |
+| packInputPower  | int       | Batterie Ausgangsleistung (Entladen) in W                            | X |  | X |  | |
+| packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X |  | |
+| packNum         | int       | Anzahl der erkannten Batterien                                       | X |  | X |  | |
+| pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      | X |  | X |  | |
+| remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung) |
+| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X              |
+| solarInputPower | int       | Gesamt Solar-Eingangsleistung                                        | X |  | X |  | |
+| solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        | X |  | X |  | |
+| solarPower2     | int       | Solar MPPT 2 Eingangsleistung                                        | X |  | X |  | |
+| socLevel        | int       | Mittelwert aller Batterien Ladezustände in % (SoC Level)             | X |  | X |  | |                                                                                                                                                                                                                                                    
+| soh             | int       | GesundheitsZustand der Batterie in %                                 | X |  |   |  | |
 | socLimit        | int       | 0: Normal state, 1: Lade Limit erreicht (SoC Max Level), 2: Entlade limit erreicht (SoC Min Level) |
 | strength        | int       | WiFi / WLAN Signalstärke (0: schlecht bis 3: gut)  |
-| wifistate | int       | WLAN Verbindungsstatus |
+| switchcount     | int       | Ein Sensor, der einen Wechsel zählt zwischen Laden, Entladen und Leerlauf erkennt. | X |  | X |  | |
+| wifistate       | int       | WLAN Verbindungsstatus                                              | X |  | X |  | |
 
 //**Nicht eindeutige Geräte Daten nur Leserechte Daten:**// 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation       |
 | aistate | int       | unbekannt                                          |
 | autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |
-| blueOta | int       | Bluetooth an/aus? (0: aus; 1: an) |
+| blueOta | int       | Bluetooth an/aus? (0: aus; 1: an) nicht klar | X |  | X |  | |
 | bindstate | int       | unbekannt                                          |
 | charge(max?)limit     | int       | je nach Batterieanzahl max. Ladeleistung in W |
 | ctoff | int       | unbekannt (0; 1 ) |
@@ -73,28 +81,28 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 | gridoffmode | int       | unbekannt (0; 1 ) |
 | gridoffpower | int       | unbekannt (in W ?) |
 | gridstandard | int       | unbekannt (0; 1 ) 
-| hubstate | int       | HUB Status? unbekannt|
-| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? |
-| inputmode | int       | unbekannt (0; 1) |
-| IOTState| int       | unbekannt |
-| LCNState| int       | unbekannt |
+| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? | nicht unterstützt |  | X |  | |
+| inputmode | int       | unbekannt (0; 1) | X |  | X |  | |
+| IOTState        | int       | unbekannt |
+| LCNState        | int       | unbekannt |
 | lowtemperature  | int       | Unter Temperaturgrenze erreicht um Batterie Heizung zu aktivieren (0: Nein; 1: Ja) ? |
-| localstate | int       | unbekannt |
-| masterhaerversion | int       | unbekannt |
-| oldmode | int       | unbekannt (0; 1) |
-| OTAState | int       | unbekannt (0; 1) |
-| phasecheck | int       | unbekannt (0; 1 ) |
-| phaseswitch | int       | unbekannt (0; 1 ) |
-| pvbrand | int       | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                                              |
+| localstate      | int       | unbekannt |
+| masterhaerversion | int       | unbekannt | X |  | X |  | |
+| oldmode         | int       | unbekannt (0; 1) |
+| OTAState        | int       | unbekannt (0; 1) |
+| phasecheck      | int       | unbekannt (0; 1 ) |
+| phaseswitch     | int       | unbekannt (0; 1 ) |
+| pvbrand         | int        | erkannte Wechselrichter Hersteller (Zustände unbekannt; sonstige/integriert)                        |
 | pvStatus        | int       | 0: Stopped, 1: Running                                               |
-| plugstate | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
+| plugstate       | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) ? |
 | reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |
-| rssi | int       | vermutlich Wifi Signalstärke in -dBm |
-| switchcount | int       | unbekannt |
-| socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" ? |
-| smartmode | int       | unbekannt |
-| ts | int       | unbekannt |
-| tsZone | int       | unbekannt |
+| rssi            | int       | vermutlich Wifi Signalstärke in -dBm |
+
+| socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" nicht genau klar ? | X ohne Funktion |  | X |  | |
+| smartmode       | int       | unbekannt | X |  | | | |
+| smartpower      | int       | unbekannt | X |  | | | |
+| ts              | int       | unbekannt |
+| tsZone          | int       | unbekannt |
 
 ----
 
@@ -112,5 +120,5 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 
 //**Nicht eindeutige geräte Lese- & Schreibrecht Daten:**//
 | **Attribute**       | **Data Type** | **Description ** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
-| masterswitch | int       | unbekannt |
+| masterswitch | int       | unbekannt | X |  | X |  | |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |
