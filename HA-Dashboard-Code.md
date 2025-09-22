@@ -6,28 +6,28 @@ Hier mein gesamter Dashboard Code.<br>
 Als Dashboard Integrationen aus HACS habe ich geladen:<br>
 https://github.com/spacerokk/bar-card<br>
 - für die Bars rechts unten, Temperatur Anzeige
-<br>
-https://github.com/AmoebeLabs/flex-horseshoe-card<br>
-- für einzel Batterie Anzeigen, inkl. Temperatur, Max/MinV, Strom, Gesamtspannung etc.<br>
-<br>
-https://github.com/kalkih/mini-graph-card<br>
--  für die Batterie Anzeige (2 Tage) inkl. SoC aktuelles Level und MaxSoC Level als Hintergrund Shape<br>
-<br>
-https://github.com/Zendure/Zendure-HA<br>
-- um überhaupt die Daten zu erhalten und zudem local MQTT zu nutzen und Smartmatch Mode via HA steuern/regeln zu lassen<br>
-<br>
-https://github.com/FL550/dwd_weather<br>
-- für Wetter Anzeige 0815<br>
-<br>
-https://github.com/BJReplay/ha-solcast-solar<br>
-- für die Vorhersage welche kwh ich in den kommenden 7 Tagen zu erwarten habe<br>
-<br>
-https://github.com/dropqube/pv-forecast-card<br>
-- um die Vorhersage von Solcast darzustellen in Balken plus einen marker zu haben, wo man am aktuellen Tag sich befindet und noch Rest kwh zu erwarten hat an PV<br>
-<br>
-https://iamklaus.org/de/shelly-3em-photovoltaik-home-assistant-saldieren/<br>
-- für Shelly 3EM (pro) saldierung und korrekter Daten erfassung zur Fütterung des Energy Dashboards<br>
-<br>
+
+https://github.com/AmoebeLabs/flex-horseshoe-card
+- für einzel Batterie Anzeigen, inkl. Temperatur, Max/MinV, Strom, Gesamtspannung etc.
+
+https://github.com/kalkih/mini-graph-card
+-  für die Batterie Anzeige (2 Tage) inkl. SoC aktuelles Level und MaxSoC Level als Hintergrund Shape
+
+https://github.com/Zendure/Zendure-HA
+- um überhaupt die Daten zu erhalten und zudem local MQTT zu nutzen und Smartmatch Mode via HA steuern/regeln zu lassen
+
+https://github.com/FL550/dwd_weather
+- für Wetter Anzeige 0815
+
+https://github.com/BJReplay/ha-solcast-solar
+- für die Vorhersage welche kwh ich in den kommenden 7 Tagen zu erwarten habe
+
+https://github.com/dropqube/pv-forecast-card
+- um die Vorhersage von Solcast darzustellen in Balken plus einen marker zu haben, wo man am aktuellen Tag sich befindet und noch Rest kwh zu erwarten hat an PV
+
+https://iamklaus.org/de/shelly-3em-photovoltaik-home-assistant-saldieren/
+- für Shelly 3EM (pro) saldierung und korrekter Daten erfassung zur Fütterung des Energy Dashboards
+
 
 ````
 type: sections
