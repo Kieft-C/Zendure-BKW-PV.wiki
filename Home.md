@@ -11,7 +11,7 @@
 <img width="210" height="80" alt="ha-logo-small" src="https://github.com/user-attachments/assets/11a51c3b-26f9-4570-b114-44e25e49ec33" /><br>
 #### Mein HA Dashboard Code mit Verweis welche Addons/Cards noch notwendig für sind. [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/HA-Dashboard-Code)
 
-####  Eine HA Anzeige fürs dashboard, für mich die perfekte Wahl zur Anzeige der Zendure Akku-Daten. [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki#mein-ha-dashboard-code-mit-verweis-welche-addonscards-noch-notwendig-f%C3%BCr-sind-link)
+####  Eine HA Anzeige fürs dashboard, für mich die perfekte Wahl zur Anzeige der Zendure Akku-Daten. [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Homeassistant-%22flex%E2%80%90horseshoe%E2%80%90card%22-f%C3%BCr-Battery-Anzeige-mit-Zendure%E2%80%90Integration)
 
 ![automation-audio-engineer](https://github.com/user-attachments/assets/4185129b-2782-4e4e-8d79-30a35c0bc4d0)
 #### Eine HA Automation, welche zur Schonung der Zendure Akkus dient. Und alle 14 Tage sie aber kalibriert (voll-lädt). [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/HA-Automation-zum-SoC-Max-Value-setzen-in-Abh%C3%A4ngigkeit-vom-letzten-erreichen-%22Batteriestatus-100%25%22)
