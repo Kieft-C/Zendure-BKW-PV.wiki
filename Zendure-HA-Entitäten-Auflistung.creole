@@ -9,19 +9,16 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X | X | X | 
+| batvol      | int       | Gesamtspannung der Batterien im Gerät gemessen in V (auch feiner aufgelöst als totalVol)   | |  |  | X | X | 
 | maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | X |  | X | X | X | 
 | maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X |  | X | X | X |                                                                                                                                                    
 | minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | X |  | X | X | X | 
+| packType    | int       | wahrscheinlich Batterie-Typen (mögliche Werte: 70, 300, ...) | |  |  | X | X |  
 | power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X |  | X | X | X |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 | socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  | X | X | X |                                                                                                                                                                                                                                                    
 | state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X | X | X | 
 | softVersion | int       | Software version  (BMS) | X |  | X | X  | X | 
-| totalVol    | int       | Batterie Gesamtspannung in V | X |  | X | X | X |                                                                                                                                               
-
-//**Nicht eindeutige Batterie Daten**//
-| **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
-| packType    | int       | Not used                             | |  |  | X | X |  
-| batvol      | int       | selbe wie "totalVol"? nicht klar     | |  |  | X | X | 
+| totalVol    | int       | Batterie Gesamtspannung in V (von der Batterie geliefert) | X |  | X | X | X |                                                                                                                                               
 
 ----
 
@@ -29,9 +26,9 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | availablekWh    | int       | errechnte verfügare gespeicherte Energie                   | X |  | X | X | X |
-| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X |  | |
+| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X | X | X |
 | aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X |  | X | X | X |
-| aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  | ? | X | |
+| aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  | X | X | immer 0 |
 | automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X |  | X |  | |
 | connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  | X | X | X |
 | dspversion      | int       | AC-Firmeware Version                                                 |
