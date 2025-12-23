@@ -72,7 +72,8 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |  |  | X |  | |
 | blueOta         | int       | Bluetooth an/aus? (0: aus; 1: an) nicht klar                         | X |  | X |  | |
 | bindstate       | int       | unbekannt                                                            |  |  |  | X | X |
-| charge(max?)limit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  |  | X (chargemaxlimit) | X (chargemaxlimit) |
+| chargelimit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  | X |  |  |
+| chargeMaxLimit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  |  | X | X |
 | ctoff | int       | unbekannt (0; 1 ) |
 | circuitCheckMode | int       | unbekannt (0; 1 ) |
 | clusterSw       | int       | unbekannt (0; 1 ) |
