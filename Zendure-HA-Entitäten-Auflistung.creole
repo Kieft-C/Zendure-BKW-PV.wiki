@@ -15,7 +15,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X |  | X | X | X |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 | socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  | X | X | X |                                                                                                                                                                                                                                                    
 | state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  | X | X | X | 
-| softVersion | int       | Software version  (BMS) | X |  | X | X  | x | 
+| softVersion | int       | Software version  (BMS) | X |  | X | X  | X | 
 | totalVol    | int       | Batterie Gesamtspannung in V | X |  | X | X | X |                                                                                                                                               
 
 //**Nicht eindeutige Batterie Daten**//
