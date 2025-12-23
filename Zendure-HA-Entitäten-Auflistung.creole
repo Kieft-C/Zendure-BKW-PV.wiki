@@ -104,10 +104,10 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 | plugstate       | int       | OffGrid Steckdose angeschlossen (0: nein, 1: ja) |
 | reverseState    | int       | 0: No, 1: Rereverse flow ?                                              |  |  |  | X | |
 | socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" nicht genau klar ? | X ohne Funktion |  | X | X | X |
-| smartmode       | int       | unbekannt | X |  | | X | X |
+| smartmode       | int       | wahrscheinlich: 0: wird nicht ins Flash geschrieben; 1: wird ins Flash geschrieben | X |  | | X | X |
 | smartpower      | int       | unbekannt | X |  | |   | |
-| ts              | int       | unbekannt |  |  |  | X | X |
-| tsZone          | int       | unbekannt |  |  |  | X | X |
+| ts              | int       | Zeitstempel|  |  |  | X | X |
+| tsZone          | int       | Zeitzone|  |  |  | X | X |
 
 ----
 
