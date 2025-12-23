@@ -7,7 +7,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendu
 
 **Batterie Daten**
 
-| **Attribute   **| **Data Type** | **Beschreibung** | HUB1200/2000 | AIO2400 | HYPER2000 | SF800/SF800Pro | AC2400 |
+| **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / 2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | |  | X | X | X | 
 | maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | X |  | X | X | X | 
 | maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X |  | X | X | X |                                                                                                                                                    
