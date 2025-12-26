@@ -87,5 +87,12 @@ template:
         state_class: total_increasing
         value_template: "{{ states('sensor.d0_netzeinspeisung_energie') | float(0) }}"
 ```
+Schritt 4:
+🧪 Nach dem Neustart prüfen<br>
+Developer Tools → States -> Alle Sensoren vorhanden?
+
+Energy Dashboard<br>
+Netzbezug → D0 Netzbezug Gesamt<br>
+Einspeisung → D0 Netzeinspeisung Gesamt<br>
 
 **Alle Angaben ohne Gewähr und möglicherweise ist dieser Artikel veraltet und die fantatischen Entwickler der Community Integration für Zendure haben es bereits implementiert. Bitte immer dort sowohl die Issue & Discussion Seite durchsuchen & lesen. Link siehe oben.**
