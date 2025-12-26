@@ -26,6 +26,66 @@ Wenn dies dort erfolgreich auftauchte, kann HA neugestartet werden und unter "Ge
 
 Der Leistungssensor kann so für die Zendure HA Intergration zum power-sensor Abgleich genutzt werden um den Smart-Betrieb umzusetzen.
 
-Die beiden Energy Entitäten **KÖNNTEN NICHT** ohne weiteres im Energy Dashboard eingebunden werden. (Netzbezug- & einspeisung)
+### Schritt 4: Energy Dashboard<br>
+Die beiden Energy Entitäten **KÖNNTEN NICHT** ohne weiteres im Energy Dashboard eingebunden werden. (Netzbezug- & einspeisung).
+Woraround hier könnte sein zwei Dinge in der configuration.yaml hinzuzufügen:
+
+Teil 1:<br>
+```
+template:
+  - sensor:
+      - name: "D0 Netzleistung Bezug"
+        unique_id: d0_bezug
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        value_template: >
+          {{ max(states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0), 0) }}
+
+      - name: "D0 Netzleistung Einspeisung"
+        unique_id: d0_einspeisung
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        value_template: >
+          {{ max(-1 * (states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0)), 0) }}
+```
+Teil 2:
+```
+sensor:
+  - platform: integration
+    source: sensor.d0_netzleistung_bezug
+    name: D0 Netzbezug Energie
+    unit_prefix: k
+    round: 3
+    method: trapezoidal
+    unit_time: h
+
+  - platform: integration
+    source: sensor.d0_netzleistung_einspeisung
+    name: D0 Netzeinspeisung Energie
+    unit_prefix: k
+    round: 3
+    method: trapezoidal
+    unit_time: h
+```
+Teil 3:
+```
+template:
+  - sensor:
+      - name: "D0 Netzbezug Gesamt"
+        unique_id: d0_netzbezug_gesamt
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        value_template: "{{ states('sensor.d0_netzbezug_energie') | float(0) }}"
+
+      - name: "D0 Netzeinspeisung Gesamt"
+        unique_id: d0_netzeinspeisung_gesamt
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        value_template: "{{ states('sensor.d0_netzeinspeisung_energie') | float(0) }}"
+```
 
 **Alle Angaben ohne Gewähr und möglicherweise ist dieser Artikel veraltet und die fantatischen Entwickler der Community Integration für Zendure haben es bereits implementiert. Bitte immer dort sowohl die Issue & Discussion Seite durchsuchen & lesen. Link siehe oben.**
