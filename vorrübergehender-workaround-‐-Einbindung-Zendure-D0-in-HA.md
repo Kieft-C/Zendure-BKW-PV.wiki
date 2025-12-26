@@ -25,6 +25,7 @@ Wenn dies dort erfolgreich auftauchte, kann HA neugestartet werden und unter "Ge
 - Eingespeiste Energy (Summenzähler seit Nutzung des D0's)
 
 Der Leistungssensor kann so für die Zendure HA Intergration zum power-sensor Abgleich genutzt werden um den Smart-Betrieb umzusetzen.
-Die beiden Energy Entitäten sollten ohne weiteres im Energy Dashboard eingebunden werden können. (Netzbezug- & einspeisung)
+
+Die beiden Energy Entitäten **KÖNNTEN NICHT** ohne weiteres im Energy Dashboard eingebunden werden. (Netzbezug- & einspeisung)
 
 **Alle Angaben ohne Gewähr und möglicherweise ist dieser Artikel veraltet und die fantatischen Entwickler der Community Integration für Zendure haben es bereits implementiert. Bitte immer dort sowohl die Issue & Discussion Seite durchsuchen & lesen. Link siehe oben.**
