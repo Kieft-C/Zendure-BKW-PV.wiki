@@ -8,11 +8,11 @@ Vorrausetzung: HA mit Mosquitto MQTT Broker und angelegten Benutzer in HA (nicht
 
 ### Schritt 1: ZendureApp<br>
 <img width="278" height="366" alt="grafik" src="https://github.com/user-attachments/assets/68ba90aa-a5da-46f8-87a6-371b50f9ae10" /><br>
-in offizieller Zendure App MQTT bei D0 Sensor aktivieren und folgende Daten eintragen:
-MQTT Broker: IP-Adresse vom HA-Server
-MQTT Port: 1883
-MQTT User: Username aus HA
-MQTT PW: PW zum Usernamen aus HA
+in offizieller Zendure App MQTT bei D0 Sensor aktivieren und folgende Daten eintragen:<br>
+MQTT Broker: Eure IP-Adresse vom Homeassistant-Server<br>
+MQTT Port: 1883<br>
+MQTT User: Username aus HA<br>
+MQTT PW: PW zum Usernamen aus HA<br>
 
 ### Schritt 2: MQTT Explorer<br>
 via MQTT Explorer ([https://mqtt-explorer.com/](https://mqtt-explorer.com/)) kann man die selben Daten nutzen und schauen ob generell der MQTT Broker auf dem HA läuft und nach 5min warten sollte dort auch der Punkt "Zendure" auftauchen.<br>
