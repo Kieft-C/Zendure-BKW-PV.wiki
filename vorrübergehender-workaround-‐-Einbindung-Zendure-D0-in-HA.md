@@ -28,7 +28,7 @@ Der Leistungssensor kann so für die Zendure HA Intergration zum power-sensor Ab
 
 ### Schritt 4: Energy Dashboard<br>
 Die beiden Energy Entitäten **KÖNNTEN NICHT** ohne weiteres im Energy Dashboard eingebunden werden. (Netzbezug- & einspeisung).
-Woraround hier könnte sein zwei Dinge in der configuration.yaml hinzuzufügen:
+Woraround hier könnte sein drei Teile in der configuration.yaml hinzuzufügen:
 
 Teil 1:<br>
 ```
