@@ -51,6 +51,7 @@ template:
           {{ max(-1 * (states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0)), 0) }}
 ```
 Teil 4.2:<br>
+diese Helfer könnte man via Einstellungen -> Geräte&Dienste -> Helfer -> im GUI erstellen, mir persönlich gefällt der weg via die configuration.yaml aber besser:<br>
 ```
 sensor:
   - platform: integration
