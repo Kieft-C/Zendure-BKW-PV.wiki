@@ -3,7 +3,7 @@ https://github.com/Zendure/zenSDK/blob/main/docs/en_properties.md
 &
 https://github.com/Zendure/Zendure-HA/discussions/658
 &
-https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendure%E2%80%90HA-Integration
+https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration
 
 **Batterie Daten**
 
