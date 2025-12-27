@@ -85,7 +85,7 @@ sensor:
     method: trapezoidal
     unit_time: h
 ```
-Schritt 4.3:<br>
+Teil 4.3:<br>
 🧪 Nach dem Neustart prüfen<br>
 Developer Tools → States -> Alle Sensoren vorhanden?<br>
 <br>
