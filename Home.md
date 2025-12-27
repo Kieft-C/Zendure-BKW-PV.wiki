@@ -23,4 +23,6 @@
 
 #### Zendure HA Integration TroubleShoot Sammlung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
 
-#### Zendure (HA) MQTT Entitäten Auflistung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entit%C3%A4ten-Auflistung)b
+#### Zendure (HA) MQTT Entitäten Auflistung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entit%C3%A4ten-Auflistung)
+
+#### Zendure D0 in HA ‐ Einbindung ‐ vorrübergehender workaround [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-D0-in-HA-%E2%80%90-Einbindung-%E2%80%90-vorr%C3%BCbergehender-workaround)
