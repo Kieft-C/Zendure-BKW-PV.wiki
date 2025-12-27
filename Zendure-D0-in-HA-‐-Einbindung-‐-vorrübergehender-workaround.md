@@ -58,7 +58,7 @@ sensor:
     name: "D0 Netzbezug Gesamt"
     unit_prefix: k
     round: 3
-    method: trapezoidal
+    method: left
     unit_time: h
     device_class: energy
     state_class: total_increasing
@@ -68,13 +68,13 @@ sensor:
     name: "D0 Netzeinspeisung Gesamt"
     unit_prefix: k
     round: 3
-    method: trapezoidal
+    method: left
     unit_time: h
     device_class: energy
     state_class: total_increasing
 ```
 Teil 4.3:<br>
-🧪 Nach dem Neustart prüfen<br>
+🧪 Nach dem einfügen in die configuration.yaml kann man via Entwicklerwerkzeuge die yaml via "Überprüfen und neu starten".<br>
 Developer Tools → States -> Alle Sensoren vorhanden?<br>
 <br>
 Energy Dashboard<br>
