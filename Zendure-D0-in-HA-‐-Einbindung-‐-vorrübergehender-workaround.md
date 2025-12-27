@@ -19,7 +19,7 @@ via MQTT Explorer ([https://mqtt-explorer.com/](https://mqtt-explorer.com/)) kan
 <img width="1009" height="618" alt="grafik" src="https://github.com/user-attachments/assets/cd658a4c-f9b0-4052-8a6e-cb1b7ca1a7c3" /><br>
 
 ### Schritt 3: HA<br>
-Wenn dies dort erfolgreich auftauchte, kann HA neugestartet werden und unter "Geräte" in HA sollte ein neues MQTT Gerät gefunden werden welches 3 Entitäten besitzt: 
+Wenn dies dort erfolgreich auftauchte, sollte auch unter "Geräte" in HA sollte ein neues MQTT Gerät gefunden werden welches 3 Entitäten besitzt: 
 - Aktuelle Leistung
 - Verbrauchte Energy (Summenzähler seit Nutzung des D0's)
 - Eingespeiste Energy (Summenzähler seit Nutzung des D0's)
@@ -35,7 +35,7 @@ Teil 4.1:<br>
 template:
   - sensor:
       - name: "D0 Netzleistung Bezug"
-        unique_id: d0_bezug
+        unique_id: d0_netzleistung_bezug
         unit_of_measurement: "W"
         device_class: power
         state_class: measurement
@@ -43,47 +43,35 @@ template:
           {{ max(states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0), 0) }}
 
       - name: "D0 Netzleistung Einspeisung"
-        unique_id: d0_einspeisung
+        unique_id: d0_netzleistung_einspeisung
         unit_of_measurement: "W"
         device_class: power
         state_class: measurement
         state: >
           {{ max(-1 * (states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0)), 0) }}
-
-      - name: "D0 Netzbezug Gesamt"
-        unique_id: d0_netzbezug_gesamt
-        unit_of_measurement: "kWh"
-        device_class: energy
-        state_class: total_increasing
-        state: >
-          {{ states('sensor.d0_netzbezug_energie') | float(0) }}
-
-      - name: "D0 Netzeinspeisung Gesamt"
-        unique_id: d0_netzeinspeisung_gesamt
-        unit_of_measurement: "kWh"
-        device_class: energy
-        state_class: total_increasing
-        state: >
-          {{ states('sensor.d0_netzeinspeisung_energie') | float(0) }}
 ```
 Teil 4.2:<br>
 ```
 sensor:
   - platform: integration
     source: sensor.d0_netzleistung_bezug
-    name: D0 Netzbezug Energie
+    name: "D0 Netzbezug Gesamt"
     unit_prefix: k
     round: 3
     method: trapezoidal
     unit_time: h
+    device_class: energy
+    state_class: total_increasing
 
   - platform: integration
     source: sensor.d0_netzleistung_einspeisung
-    name: D0 Netzeinspeisung Energie
+    name: "D0 Netzeinspeisung Gesamt"
     unit_prefix: k
     round: 3
     method: trapezoidal
     unit_time: h
+    device_class: energy
+    state_class: total_increasing
 ```
 Teil 4.3:<br>
 🧪 Nach dem Neustart prüfen<br>
