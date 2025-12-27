@@ -4,7 +4,7 @@ Nun benötigt man aber mind. alle 14 Tage denn 100% Batteriezustand, durch die A
 Das stetige merken und überprüfen wann das letzte mal 100% erreicht wurde, war keine Option, deutlich zu mühsam.
 
 Nun kam die Integration von FireSon für HA offiziell raus, welche eine Einstellung via Homeassistant ermöglicht.
-[https://github.com/FireSon/Zendure-HA](https://github.com/FireSon/Zendure-HA)
+[https://github.com/Zendure/Zendure-HA](https://github.com/Zendure/Zendure-HA)
 
 Und darauf hin habe ich mir überlegt, dass ich eine Automation gern hätte welche prüft ob in den letzten 14 Tagen der Batteriestatus 100% war,
 falls ja, soll Soc Max Value auf 85% gesetzt werden, falls nein, soll er es auf 100% setzen.
