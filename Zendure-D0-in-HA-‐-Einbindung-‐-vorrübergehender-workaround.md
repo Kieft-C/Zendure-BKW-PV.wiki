@@ -30,7 +30,7 @@ Der Leistungssensor kann so für die Zendure HA Intergration zum power-sensor Ab
 Die beiden Energy Entitäten **KÖNNTEN NICHT** ohne weiteres im Energy Dashboard eingebunden werden. (Netzbezug- & einspeisung).
 Woraround hier könnte sein drei Teile in der configuration.yaml hinzuzufügen:
 
-Teil 1:<br>
+Teil 4.1:<br>
 ```
 template:
   - sensor:
@@ -39,7 +39,7 @@ template:
         unit_of_measurement: "W"
         device_class: power
         state_class: measurement
-        value_template: >
+        state: >
           {{ max(states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0), 0) }}
 
       - name: "D0 Netzleistung Einspeisung"
@@ -47,10 +47,26 @@ template:
         unit_of_measurement: "W"
         device_class: power
         state_class: measurement
-        value_template: >
+        state: >
           {{ max(-1 * (states('sensor.ZENDUREtotalpowersensorHIEReinsetzen') | float(0)), 0) }}
+
+      - name: "D0 Netzbezug Gesamt"
+        unique_id: d0_netzbezug_gesamt
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {{ states('sensor.d0_netzbezug_energie') | float(0) }}
+
+      - name: "D0 Netzeinspeisung Gesamt"
+        unique_id: d0_netzeinspeisung_gesamt
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {{ states('sensor.d0_netzeinspeisung_energie') | float(0) }}
 ```
-Teil 2:
+Teil 4.2:<br>
 ```
 sensor:
   - platform: integration
@@ -69,28 +85,10 @@ sensor:
     method: trapezoidal
     unit_time: h
 ```
-Teil 3:
-```
-template:
-  - sensor:
-      - name: "D0 Netzbezug Gesamt"
-        unique_id: d0_netzbezug_gesamt
-        unit_of_measurement: "kWh"
-        device_class: energy
-        state_class: total_increasing
-        value_template: "{{ states('sensor.d0_netzbezug_energie') | float(0) }}"
-
-      - name: "D0 Netzeinspeisung Gesamt"
-        unique_id: d0_netzeinspeisung_gesamt
-        unit_of_measurement: "kWh"
-        device_class: energy
-        state_class: total_increasing
-        value_template: "{{ states('sensor.d0_netzeinspeisung_energie') | float(0) }}"
-```
-Schritt 4:
+Schritt 4.3:<br>
 🧪 Nach dem Neustart prüfen<br>
-Developer Tools → States -> Alle Sensoren vorhanden?
-
+Developer Tools → States -> Alle Sensoren vorhanden?<br>
+<br>
 Energy Dashboard<br>
 Netzbezug → D0 Netzbezug Gesamt<br>
 Einspeisung → D0 Netzeinspeisung Gesamt<br>
