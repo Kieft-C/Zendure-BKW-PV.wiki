@@ -5,7 +5,7 @@ Vorraussetzungen:
 - Zendure Integration
 
 Mein setup:
-Hyper A - Outdoor, daher aggressivere Anhebung 
+Hyper A - Outdoor, daher aggressivere Anhebung<br>
 Hyper B - Indoor
 
 ```
