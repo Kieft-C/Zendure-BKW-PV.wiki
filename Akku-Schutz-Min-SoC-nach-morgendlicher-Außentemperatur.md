@@ -3,6 +3,7 @@ HA Automation für zwei Hyper, kann natürlich abgewandelt werden für nur ein G
 Vorraussetzungen:
 - Homeassistant ;-)
 - Zendure Integration
+- Sensor der Außentemperatur liefert 
 
 Mein setup:
 Hyper A - Outdoor, daher aggressivere Anhebung<br>
