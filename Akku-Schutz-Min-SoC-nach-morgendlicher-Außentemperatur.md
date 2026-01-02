@@ -1,4 +1,9 @@
-Automation für zwei Hyper, kann natürlich abgewandelt werden für nur ein Gerät.
+HA Automation für zwei Hyper, kann natürlich abgewandelt werden für nur ein Gerät.
+
+Vorraussetzungen:
+- Homeassistant ;-)
+- Zendure Integration
+
 Mein setup:
 Hyper A - Outdoor, daher aggressivere Anhebung 
 Hyper B - Indoor
