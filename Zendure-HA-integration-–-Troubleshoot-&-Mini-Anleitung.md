@@ -1,5 +1,23 @@
 ## TroubleShot Sammlung:
 
+### Zendure Manager Erläuterung
+"off"
+- AC In & AC Out Werte pro Geräte Einstellung werden nutzbar
+- ignoriert fuse Gruppen Zuordnung
+
+"manual"
+- Der manuelle Power Wert im Zendure Manager wird zur Enntladung genutzt, über die definierte Sicherungsgruppe
+
+"smart"
+– Versucht, den zugewiesenen Leistungssensor bei 0 W (Nulleinspeisung) zu halten (mit exakter Entlade- oder Ladeleistung der Geräte in der Sicherungsgruppe)
+– Überschuss-Laden ist aktiv (in den aktuellen 1.4.x-Versionen funktioniert dies noch nicht gut)
+
+"smart discharging"
+– wie „Smart“, jedoch Überschuss Laden deaktiviert
+
+"smart charging"
+- wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss Laden aktiv
+
 ### BLE Verbindung wird nicht angezeigt bzw. nur sporadisch und damit klappt Umschaltung auf lokal MQTT nicht
   - vermutlich liegt es an der schlechten Reichweite von Bluetooth Stick & Zendure Device
   - einfachste Lösung: Abstand verringern und/oder fenster/türen öffnen bei der Umschaltung von Cloud zu lokal
