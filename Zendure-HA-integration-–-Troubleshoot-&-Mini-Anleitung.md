@@ -1,19 +1,19 @@
 ## TroubleShot Sammlung:
 
-### Zendure Manager Erläuterung
+### Zendure Manager Erläuterung:
 "off"
-- AC In & AC Out Werte pro Geräte Einstellung werden nutzbar
-- ignoriert fuse Gruppen Zuordnung
+* AC In & AC Out Werte pro Geräte Einstellung werden nutzbar
+* ignoriert fuse Gruppen Zuordnung
 
 "manual"
-- Der manuelle Power Wert im Zendure Manager wird zur Enntladung genutzt, über die definierte Sicherungsgruppe
+* Der manuelle Power Wert im Zendure Manager wird zur Enntladung genutzt, über die definierte Sicherungsgruppe
 
-"smart"
-– Versucht, den zugewiesenen Leistungssensor bei 0 W (Nulleinspeisung) zu halten (mit exakter Entlade- oder Ladeleistung der Geräte in der Sicherungsgruppe)
-– Überschuss-Laden ist aktiv (in den aktuellen 1.4.x-Versionen funktioniert dies noch nicht gut)
+"smart"<br>
+* Versucht, den zugewiesenen Leistungssensor bei 0 W (Nulleinspeisung) zu halten (mit exakter Entlade- oder Ladeleistung der Geräte in der Sicherungsgruppe)<br>
+* Überschuss-Laden ist aktiv (in den aktuellen 1.4.x-Versionen funktioniert dies noch nicht gut)
 
 "smart discharging"
-– wie „Smart“, jedoch Überschuss Laden deaktiviert
+* wie „Smart“, jedoch Überschuss Laden deaktiviert
 
 "smart charging"
 - wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss Laden aktiv
