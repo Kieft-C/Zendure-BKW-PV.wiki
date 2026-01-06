@@ -10,7 +10,7 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_In
 Schreibrechte
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | zendure_manager_operation | string | Einstellung des Modus ("off" / manual / smart / smart_discharging / smart_charging | |  |  |  |  |
-| zendure_manager_manual_power | int       | Einstellung der Entladepower bei ZendureManager -> "manual" | |  |  |  |  |
+| zendure_manager_manual_power | int | Einstellung der Entladepower bei ZendureManager -> "manual" | |  |  |  |  |
 
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
