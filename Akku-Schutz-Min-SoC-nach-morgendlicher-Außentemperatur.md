@@ -53,7 +53,7 @@ actions:
                 soc_min_b_old }} % → {{ soc_min_b_new }} %
             action: notify.persistent_notification
 variables:
-  temp: "{{ states('sensor.aussentemperatur_www') | float(999) }}"
+  temp: "{{ states('sensor.aussentemperatur_www') | float(0) }}"
   soc_min_a_new: |
     {% if temp > 20 %}
       5
