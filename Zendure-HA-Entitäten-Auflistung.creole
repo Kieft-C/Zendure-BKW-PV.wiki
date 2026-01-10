@@ -27,7 +27,7 @@ Leserechte
 | aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X | X | X |
 | aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X |  | X | X | X |
 | aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  | X | X | immer 0 |
-| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X (via HA Intergration) | X |  | X |  | |
+| remainingtime   | int       | Verbleibende Zeit bis zu erreichen der SoC Min/Max Grenze bei Leistung X (via HA Intergration) | X |  | X |  | |
 
 Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X |  | X | | |
