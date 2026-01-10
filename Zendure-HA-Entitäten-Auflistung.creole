@@ -59,7 +59,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  | X | X | X |
 | dspversion      | int       | AC-Firmeware Version                                                 |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X |  | X | X | X |
-| gridInputPower  | int       | AC Ladeleistung in W                                                 | X ohne Funktion |  | X | X | X |
+| gridInputPower  | int       | Stromnetz-/Offgrid-Eingangsleistung oder AC Ladeleistung in W (nicht 100% klar)                                               | X ohne Funktion |  | X | X | X |
 | heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X |  | X | X | X |
 | hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | | X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0  | X |  | X | X | X |
