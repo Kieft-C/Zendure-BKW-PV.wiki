@@ -5,7 +5,7 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 &
 https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration
 
-**Zendure Integrations Entitäten "Zendure Manager"**
+**Zendure Integrations Entitäten "Zendure Manager" (nur via Zendure Integration via HACS)**
 
 Schreibrechte
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
