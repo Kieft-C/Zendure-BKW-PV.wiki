@@ -23,7 +23,7 @@ Leserechte
 
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
-| availablekWh    | int       | errechnte verfügare gespeicherte Energie                   | X |  | X | X | X |
+| availablekWh    | int       | errechnte verfügare gespeicherte Energie (in Abhängigkeit von SoC Min & Max grenzen)  | X |  | X | X | X |
 | aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X | X | X |
 | aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X |  | X | X | X |
 | aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  | X | X | immer 0 |
