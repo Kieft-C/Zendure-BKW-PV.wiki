@@ -104,7 +104,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | dataReady       | int       | 0: Not ready, 1: Ready                                               |  |  |  | X | X |
 | dcStatus        | int       | 0: Stopped, 1: Battery input, 2: Battery output                      |  |  |  | X | X |
 | factorymodeState| int       | unbekannt                                                            |  |  |  | X | |
-| faultlevel | int       | unbekannt |
+| faultlevel | int       | unbekannt (möglich sind wohl 0; 1; 2 & 3) |
 | fanmode         | int       |  Ventilator (bei SF800Pro) (Vermutung: 0: nicht installiert/1: installiert) |  |  |  | X | X |
 | fanspeed        | int       | Ventilator-Geschwindigkeit (bei SF800Pro) (Vermutung: 0: Aus/1: langsam/2: schnell) |  |  |  | X | X |
 | FMVolt          | int       | Voltage activation - Voltage value, unklar, selbe wie VoltWakeUp?    |  |  |  |  | |
@@ -156,3 +156,4 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | **Attribute**       | **Data Type** | **Description ** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | masterswitch | int       | unbekannt | X |  | X |  | |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |  |  |  | X | X |
+| localAPIEnable | int       | unbekannt | ? |  | ? |  | |
