@@ -156,4 +156,5 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | **Attribute**       | **Data Type** | **Description ** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
 | masterswitch | int       | unbekannt | X |  | X |  | |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |  |  |  | X | X |
-| localAPIEnable | int       | unbekannt | ? |  | ? |  | |
+| localAPIEnable | int       | unbekannt (true / false) ggf. wenn API genutzt wird aus ZendureApp | |  |  | X | |
+| isError| int       | unbekannt (0; 1) ggf. bei "error" vorhanden = 1 ? 0 = fehlerfrei ? | |  |  | X | |
