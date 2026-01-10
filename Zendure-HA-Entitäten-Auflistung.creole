@@ -5,8 +5,7 @@ https://github.com/Zendure/Zendure-HA/discussions/658
 &
 https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration
 
-**Zendure Integrations Entitäten "Zendure Manager" **<br>
-(nur via Zendure Integration via HACS)
+**Zendure Integrations Entitäten "Zendure Manager" ** (nur via Zendure Integration via HACS)
 
 Schreibrechte
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
@@ -20,8 +19,7 @@ Leserechte
 | zendure_manager_operation_state | int | 1 = Laden / 2 = Entladen / 3 = Aus/Standby            | |  |  |  |  |
 | zendure_manager_available_kwh | int | verfügbare Kapazität, summiert aus allen Akku's           | |  |  |  |  |
 
-**Zendure Integrations Entitäten "Device" **<br>
-(nur via Zendure Integration via HACS)
+**Zendure Integrations Entitäten "Device" ** (nur via Zendure Integration via HACS)
 
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
@@ -29,6 +27,11 @@ Leserechte
 | aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  | X | X | X |
 | aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X |  | X | X | X |
 | aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  | X | X | immer 0 |
+| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X (via HA Intergration) | X |  | X |  | |
+
+Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
+| mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X |  | X | | |
+| Fusegroup       | int       | via HA Intergration: "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe", "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is necessary, if you would like to use the smart control function              | X |  | X | X | X |
 
 ----
 
@@ -71,7 +74,6 @@ Leserechte
 | pvbrand         | int        | erkannte Wechselrichter Hersteller ("0": "Sonstige/integriert", "1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun")                        | X |  | X |  | |
 | remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung) | X |  | X | X | X |
 | remainInputTime | int       | Verbleibende Zeit bis Laden (via Zendure ohne SoC Max Grenz betrachtung) | X |  | X |  | |
-| remainingtime   | int       | Verbleibende Zeit bis zur SoC Min Grenze bei Leistung X (via HA Intergration) | X |  | X |  | |
 | rssi            | int       | WiFi / WLAN Signalstärke in dBm  |  |  |   | X | X |
 | solarInputPower | int       | Gesamt Solar-Eingangsleistung                                        | X |  | X | X | |
 | solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        | X |  | X | X | |
@@ -111,7 +113,6 @@ Leserechte
 | gridoffmode | int       | unbekannt (0; 1 ) |  |  |  | X | X |
 | gridoffpower | int       | unbekannt (in W ?) |  |  |  | X | X |
 | gridstandard | int       | unbekannt (0; 1 ) |  |  |  | ? | |
-| hemsstate | int       | vermutlich HEMS Status, nur via HA Intergration? | nicht unterstützt |  | X | X | X |
 | inputmode | int       | unbekannt (0; 1) | X |  | X |  | |
 | IOTState        | int       | unbekannt |  |  |  | X | X |
 | LCNState        | int       | unbekannt |  |  |  | X | X |
@@ -140,12 +141,11 @@ Leserechte
 | autorecover     | int       | Nach dem Ausschalten des Bypass (pass_mode) legt dieser Schalter fest, ob der "automatische" Bypass-Modus am nächsten Tag wieder aktiviert werden soll (0: Aus, 1: An)                        |  X |  | | | |
 | acMode          | int       | Ein- oder Ausgangsleistung aktiv (1: Eingang-, 2: Ausgangsmodus)                        |  X (nur Ausgang) |  | X | X | X |
 | connection      | int       | Verbindungsart wählen (0: Cloud, 1: Lokal, 2: zenSDK) nur via HA Zendure Integration               |  X |  | X | X | X |
-| Fusegroup       | int       | via HA Intergration: "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe", "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is necessary, if you would like to use the smart control function              | X |  | X | X | X |
 | gridStandard    | int       | Länder Netz Zuordnung (0: Germany 1: France 2: Austria)                  |
 | gridReverse     | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten)          |  |  | X | X | X | 
+| hemsstate | int       | vermutlich HEMS Status (vermutlich 0, und 1) | nicht unterstützt |  | X | X | X |
 | inputLimit      | int       | Eingangsleistung in W                                                                   | X (kein AC In) |  | X | X | X |  
 | minSoc          | int       | Max Soc Set 0%-50% (= 0-500)                                                            | X |  | X | X | X |
-| mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X |  | X | | |
 | lampswtich      | int       | LED Ein/Aus (0: aus, 1: ein)                                                            |   |  | X | X | X |
 | outputLimit     | int       | Ausgangsleistung in W                                                                   | X |  | X | X | X |
 | passmode        | int       | Bypass Modus (0: Automatisch, 1: Immer erlaubt, 2: Immer verboten)                      | X |  |  | | |
