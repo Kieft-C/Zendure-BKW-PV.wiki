@@ -8,16 +8,16 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_In
 **Zendure Integrations Entitäten "Zendure Manager" ** (nur via Zendure Integration via HACS)
 
 Schreibrechte
-| **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
-| zendure_manager_operation | string | Einstellung des Modus ("off" / manual / smart / smart_discharging / smart_charging | |  |  |  |  |
-| zendure_manager_manual_power | int | Einstellung der Entladepower bei ZendureManager -> "manual" | |  |  |  |  |
+| **Attribute   **| **Data Type** | **Beschreibung** | **Bemerkung ** |
+| zendure_manager_operation | string | Einstellung des Modus ("off" / manual / smart / smart_discharging / smart_charging |  |
+| zendure_manager_manual_power | int | Einstellung der Entladepower bei ZendureManager -> "manual" | |
 
 Leserechte
-| **Attribute   **| **Data Type** | **Beschreibung** | HUB1200 / HUB2000 | AIO2400 | HYPER2000 | SF800 / SF800Pro | AC2400 |
-| zendure_manager_power | int | Leistung die gerade via Integration aktiv Entladen/Geladen wird | |  |  |  |  |
-| zendure_manager_p1_meter | int | Leistung des zugewiesenen Abgleich Sensor für Smart-Modes    | |  |  |  |  |
-| zendure_manager_operation_state | int | 1 = Laden / 2 = Entladen / 3 = Aus/Standby            | |  |  |  |  |
-| zendure_manager_available_kwh | int | verfügbare Kapazität, summiert aus allen Akku's           | |  |  |  |  |
+| **Attribute   **| **Data Type** | **Beschreibung** | **Bemerkung ** |
+| zendure_manager_power | int | Leistung die gerade via Integration aktiv Entladen/Geladen wird | |
+| zendure_manager_p1_meter | int | Leistung des zugewiesenen Abgleich Sensor für Smart-Modes    | nur mit PR #939 oder #960 bei Verwendung einer IP-Adresse für P1|
+| zendure_manager_operation_state | int | 1 = Laden / 2 = Entladen / 3 = Aus/Standby            | |
+| zendure_manager_available_kwh | int | verfügbare Kapazität, summiert aus allen Akku's         | |
 
 **Zendure Integrations Entitäten "Device" ** (nur via Zendure Integration via HACS)
 
