@@ -14,29 +14,29 @@ Schreibrechte
 
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung** | **Bemerkung ** |
-| zendure_manager_power | int | Leistung die gerade via Integration aktiv Entladen/Geladen wird | |
+| zendure_manager_power | int | Summe der Leistung die gerade via Integration für alle Geräte aktiv Entladen/Geladen wird | |
 | zendure_manager_p1_meter | int | Leistung des zugewiesenen Abgleich Sensor für Smart-Modes    | nur mit PR #939 oder #960 bei Verwendung einer IP-Adresse für P1|
 | zendure_manager_operation_state | int | 1 = Laden / 2 = Entladen / 3 = Aus/Standby            | |
 | zendure_manager_available_kwh | int | verfügbare Kapazität, summiert aus allen Akku's         | |
 
 Um die folgenden Tabellen etwas übersichtlicher zu haben, werden folgende Abkürzungen verwendet
-| **HUB 1200 / HUB 2000** | **AIO 2400** | **ACE 1500** | **HYPER 2000** | **SF 800 / SF 800Pro** | **SF 2400AC** |
-| HUB | AIO | ACE | HYP | SF8 | SF2 |
+| **HUB 1200 / HUB 2000** | **AIO 2400** | **ACE 1500** | **HYPER 2000** | **SF 800 / SF 800Pro / SF 800Plus** | **SF 2400AC** | **SuperBase V6400 ** |**SuperBase V4600 ** | 
+| HUB | AIO | ACE | HYP | SF8 | SF2 |V64 | V46 |
 
 **Zendure Integrations Entitäten "Device" ** (nur via Zendure Integration via HACS)
 
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
-| availablekWh    | int       | errechnete verfügbare gespeicherte Energie (in Abhängigkeit von SoC Min & Max grenzen)  | X |  |  | X | X | X |
-| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X |  |  | X | X | X |
-| aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X |  |  | X | X | X |
-| aggr_solar_total | int       | tägliche Menge an PV Energy                               | X |  |  | X | X | immer 0 |
-| remainingtime   | int       | Verbleibende Zeit bis zu erreichen der SoC Min/Max Grenze bei Leistung X (via HA Intergration) | X |  |  | X |  | |
+| availablekWh    | int       | errechnete verfügbare gespeicherte Energie (in Abhängigkeit von SoC Min & Max grenzen)  | X | X | X | X | X | X |
+| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X | X | X | X | X | X |
+| aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X | X | X | X | X | X |
+| aggr_solar_total | int       | tägliche Menge an PV Energy                               | X | X | immer 0 | X | X | immer 0 |
+| remainingtime   | int       | Verbleibende Zeit bis zu erreichen der SoC Min/Max Grenze bei Leistung X (via HA Intergration) | X | X | X | X | X | X|
 
 Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
-| mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X |  |  | X | | |
-| Fusegroup       | int       | via HA Intergration: "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe", "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is necessary, if you would like to use the smart control function              | X |  |  | X | X | X |
+| mqttreset       | int       | Button für MQTT Reset, via HA Zendure Integration (nicht in jeder version verfügbar)    | X | X | X | X | | |
+| Fusegroup       | int       | via HA Intergration: "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe", "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is necessary, if you would like to use the smart control function              | X | X | X | X | X | X |
 
 ----
 
@@ -61,6 +61,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
 | automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X |  |  | X |  | |
+| batteryElectric   | int       | scheint der interne Verbrauch der Batterieelektronik zu sein, immer negativ  |  |  | X |  |  |  |
 | connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  |  | X | X | X |
 | dspversion      | int       | AC-Firmeware Version                                                 |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X |  |  | X | X | X |
