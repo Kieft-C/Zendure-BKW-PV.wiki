@@ -45,28 +45,29 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | **Attribute   **| **Data Type** | **Beschreibung** | HUB | AIO | ACE | HYP | SF8 | SF2 |
 | batcur      | int       | Batterie Strom in A (positiver Wert: Ladestrom, negativer Wert: Entladestrom) | | |  | X | X | X | 
 | batvol      | int       | Gesamtspannung der Batterien im Gerät gemessen in V (auch feiner aufgelöst als totalVol)   | | |  |  | X | X | 
-| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | X |  |  | X | X | X | 
-| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X |  |  | X | X | X |                                                                                                                                                    
-| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | X |  |  | X | X | X | 
+| maxTemp     | int       | Maximum Batterie Temperatur (maxTemp). Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C` | X | X | X | X | X | X | 
+| maxVol      | int       | Maximale Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `maxVol / 100,0` | X | X | X | X | X | X |                                                                                                                                                    
+| minVol      | int       | Minimum Zellspannung in V, Die Umrechnungsformel zur tatsächlichen Spannung lautet: `minVol / 100,0` | X | X | X | X | X | X | 
 | packType    | int       | wahrscheinlich Batterie-Typen (mögliche Werte: 70, 300, ...) | | | |  | X | X |  
-| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X |  |  | X | X | X |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X |  |  | X | X | X |                                                                                                                                                                                                                                                    
-| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  |  | X | X | X | 
-| softVersion | int       | Software version  (BMS) | X |  |  | X | X  | X | 
-| totalVol    | int       | Batterie Gesamtspannung in V (von der Batterie geliefert) | X |  |  | X | X | X |                                                                                                                                               
+| power       | int       | Batterie Leistung in W (immer positver Wert egal ob Laden/Entladen) | X | X | X | X | X | X |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+| socLevel    | int       | Batterie Ladezustand in % (SoC Level) | X | X | X | X | X | X |                                                                                                                                                                                                                                                    
+| state       | int       | Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X | X | X | X | X | X | 
+| softVersion | int       | Software version (BMS) | X | X | X | X | X  | X | 
+| totalVol    | int       | Batterie Gesamtspannung in V (von der Batterie geliefert) | X | X | X | X | X | X |                                                                                                                                               
+| sn    | string       | Seriennummer des Akkus | X | X | X | X | X | X |                                                                                                                                               
 
 ----
 
 **Geräte Daten - Nur-Leserecht**
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
-| automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X |  |  | X |  | |
+| automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X | X | X | X |  | |
 | batteryElectric   | int       | scheint der interne Verbrauch der Batterieelektronik zu sein, immer negativ  |  |  | X |  |  |  |
-| connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X |  |  | X | X | X |
-| dspversion      | int       | AC-Firmeware Version                                                 |
-| electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X |  |  | X | X | X |
-| gridInputPower  | int       | Stromnetz-/Offgrid-Eingangsleistung oder AC Ladeleistung in W (nicht 100% klar)                                               | X ohne Funktion | | | X | X | X |
-| heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X |  |  | X | X | X |
+| connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X | X | X | X | X | X |
+| dspversion      | int       | AC-Firmeware Version                                                 |  |  |  | X |  |  |
+| electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X | X | X | X | X | X |
+| gridInputPower  | int       | Stromnetz-/Offgrid-Eingangsleistung oder AC Ladeleistung in W (nicht 100% klar)                                               | X ohne Funktion | | X | X | X | X |
+| heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X | X |  | X | X | X |
 | hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | || X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0  | X |  |  | X | X | X |
 | inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)    | X |  |  | X | X | X |
@@ -77,9 +78,10 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | packState       | int       | globaler Batterie Zustand (0: Standby/Ruhezustand, 1: Laden , 2: Entladen) | X |  |  | X | X | X |
 | packNum         | int       | Anzahl der erkannten Batterien                                       | X |  |  | X | X | X |
 | pass            | int       | Bypass Zustand: (0: OFF, 1: ON)                                      | X |  |  | X | X | X |
-| pvbrand         | int        | erkannte Wechselrichter Hersteller ("0": "Sonstige/integriert", "1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun")                        | X |  |  | X |  | |
+| pvbrand         | int       | erkannte Wechselrichter Hersteller ("0": "Sonstige/integriert", "1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun")                        | X |  |  | X |  | |
 | remainOutTime   | int       | Verbleibende Zeit bis Entladen (via Zendure ohne SoC Min Grenz betrachtung) | X |  |  | X | X | X |
 | remainInputTime | int       | Verbleibende Zeit bis Laden (via Zendure ohne SoC Max Grenz betrachtung) | X |  |  | X |  | |
+| restState       | int       | Energiesparmodus um Batterielebensdauer zu sichern 0: Aus , 1: Ein   |  | X |  |  |  |  |
 | rssi            | int       | WiFi / WLAN Signalstärke in dBm  | | |  |   | X | X |
 | solarInputPower | int       | Gesamt Solar-Eingangsleistung                                        | X |  |  | X | X | |
 | solarPower1     | int       | Solar MPPT 1 Eingangsleistung                                        | X |  |  | X | X | |
