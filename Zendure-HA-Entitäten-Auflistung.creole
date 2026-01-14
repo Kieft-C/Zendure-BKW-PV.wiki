@@ -62,10 +62,16 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 **Geräte Daten - Nur-Leserecht**
 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
+| acFirmwareVersion | int     | AC-Firmware Version                                             |  |  | X |  |  |  |
+| acHardwareVersion | int     | AC-Hardware Version (bisher nur 2)                                          |  |  | X |  |  |  |
 | acOutputPower | int       | Ausgangsleistung (via AC an Netz) in W                               |  |  | X |  |  |  |
 | automodel       | int       | Energieplan ("0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis" | X | X | X | X |  | |
 | batteryElectric   | int       | scheint der interne Verbrauch der Batterieelektronik zu sein, immer negativ  |  |  | X |  |  |  |
+| bmsFirmwareVersion | int     | BMS-Firmware Version (bisher nur -1)                                          |  |  | X |  |  |  |
+| bmsHardwareVersion | int     | BMS-Hardware Version (bisher nur 2)                                          |  |  | X |  |  |  |
 | connectionstatus | int      | Verbindungsstatus (0: Unbekannt, 1: HEMS, 2: Keine Sicherungsgruppe, 10: Verbunden (Cloud), 11: Verbunden (Local), 12: Verbunden (zenSDK)                                                   | X | X | X | X | X | X |
+| dcFirmwareVersion | int     | DC-Firmware Version                                             |  |  | X |  |  |  |
+| dcHardwareVersion | int     | DC-Hardware Version                                           |  |  | X |  |  |  |
 | dcOutputPower | int       | Ausgangsleistung (via DC an DC Ausgänge) in W                          |  |  | X |  |  |  |
 | dspversion      | int       | AC-Firmeware Version                                                 |  |  |  | X |  |  |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X | X | X | X | X | X |
@@ -75,7 +81,10 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0  | X |  |  | X | X | X |
 | inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)    | X | X |  | X | X | X |
 | isError| int       | Batterietemperatur Warnung (0: über 0°C; 1: gleich oder unter 0°C | |  |  |  | X | |
-| mastersoftversion | int     | Master-Firmeware Version                                             | X | X |  | X |  | |
+| masterFirmwareVersion | int     | Master-Firmware Version                                             |  |  | X |  |  |  |
+| masterHardwareVersion | int     | Master-Hardware Version  (0)                                        |  |  | X |  |  |  |
+| mastersoftversion | int     | Master-Firmware Version                                             | X | X |  | X |  | |
+| mpptFirmwareVersion | int     | MPPT-Firmware Version                                             |  |  | X |  |  |  |
 | outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               | X | X | X | X | X | X |
 | outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               | X | X |  | X | X | X |
 | packInputPower  | int       | Batterie Ausgangsleistung (Entladen) in W                            | X | X | X | X | X | X |
@@ -101,10 +110,13 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 //**Nicht eindeutige Geräte Daten nur Leserechte Daten:**// 
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
 | acStatus        | int       | 0: Stopped, 1: Grid-connected operation, 2: Charging operation, nicht eindeutig      |  |  |  |  | X | |
+| acDelay         | int       | unbekannt (30)                                                       |  |  | X |  |  |  |
 | aistate         | int       | unbekannt                                                            |  |  |  |  | X | X |
 | autoheat        | int       | Automatik (0: Aus; 1: Ein) wobei dies unklar ist ob es deaktiviert sein kann? |  | X |  | X |  | |
 | blueOta         | int       | Bluetooth an/aus? (0: aus; 1: an) nicht klar                         | X | X |  | X |  | |
 | bindstate       | int       | unbekannt                                                            |  |  |  |  | X | X |
+| batterCapacity | int       | unbekannt (0)                     |  |  | X |  |  |  |
+| battery1Voltage | int       | unbekannt (0)                      |  |  | X |  |  |  |
 | chargelimit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  |  | X |  |  |
 | chargeMaxLimit | int       | je nach Batterieanzahl max. Ladeleistung in W                      |  |  |  |  | X | X |
 | ctoff | int       | unbekannt (0; 1 ) |
@@ -139,6 +151,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | socStatus       | int       | automatische Kalibirierung aktiv? (0: Off, 1: On) oder "Betrieb" nicht genau klar ? | X ohne Funktion |  |  | X | X | X |
 | smartmode       | int       | wahrscheinlich: 0: wird nicht ins Flash geschrieben; 1: wird ins Flash geschrieben | X |  |  | | X | X |
 | smartpower      | int       | unbekannt | X |  |  | |   | |
+| temperature | int       | unbekannt (0)                     |  |  | X |  |  |  |
 | ts              | int       | Zeitstempel|  |  |  |  | X | X |
 | tsZone          | int       | Zeitzone|  |  |  |  | X | X |
 
