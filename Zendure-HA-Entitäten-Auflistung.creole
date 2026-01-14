@@ -71,6 +71,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | || X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0  | X |  |  | X | X | X |
 | inverseMaxPower | int       | Maximales AC-Ausgangslimit (behördliche eingestellte Ausgangsleistung in ZendureApp)    | X |  |  | X | X | X |
+| isError| int       | Batterietemperatur Warnung (0: über 0°C; 1: gleich oder unter 0°C | |  |  |  | X | |
 | mastersoftversion | int     | Master-Firmeware Version                                             | X |  |  | X |  | |
 | outputPackPower | int       | Batterie Eingangsleistung (Laden) in W                               | X |  |  | X | X | X |
 | outputHomePower | int       | Ausgangsleistung (via AC an Netz) in W                               | X |  |  | X | X | X |
@@ -165,4 +166,3 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | masterswitch | int       | unbekannt | X |  |  | X |  | |
 | writeRsp        | N/A       | Read/write response acknowledgment                              |  |  |  |  | X | X |
 | localAPIEnable | int       | unbekannt (true / false) ggf. wenn API genutzt wird aus ZendureApp | |  |  |  | X | |
-| isError| int       | unbekannt (0; 1) ggf. bei "error" vorhanden = 1 ? 0 = fehlerfrei ? | |  |  |  | X | |
