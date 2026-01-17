@@ -78,17 +78,23 @@
   7. "New Issue" erstellen mit: https://github.com/Zendure/Zendure-HA/issues/new/choose
   8. Problem dort möglichst genau aber dennoch kurz beschreiben und Debug Log mit anhängen
 
+***
+
 ### Bei mir funktioniert "Dies" oder "Das" nicht, aber der rest geht, ich versteh schon wieder nicht was los ist
   - dann ist ebenfalls hilfreich ein Debug Log zu erstellen und in Github un dem DebugLog als Anhang
   1. gehe 1:1 genauso vor bei der vorherigen TroubleShoot Anleitung
   2. schalte / probiere an den Entitäten die nicht funktionieren wie sollten hin und her. Aber mit MIND. 5min Abstand mit jedem Schaltvorgang
   3. anschließend geht es weiter wie bei 5.Punkt oben
 
+***
+
 ### Wie erstelle ich ein DebugLog ?
   1. Bei "Eintellungen" -> "Geräte und Dienste" -> "Zendure Integration" -> Drei punkte oben rechts in der Statusleiste "Debug-Protokoll aktivieren" drücken<br><img width="800" height="150" alt="{96EFB17B-F198-41F6-9B43-906463360849}" src="https://github.com/user-attachments/assets/9214ec4d-b8ab-45df-8825-589046577711" /><br>
   2. anschließend sollte diese zeile auftauchen:<br>
 <img width="750" height="150" alt="{F49AFBF5-1F22-4619-9BDE-6C1B1CD50791}" src="https://github.com/user-attachments/assets/9c18fa35-1324-4afa-a1d7-e5694250be3d" /><br>
   3. sobald Ihr wieder es deaktiviert, wird das Debug-Logfile lokal auf euer Gerät gespeichert
+
+***
 
 ### MQTT Logging zeigt bei Umschaltung von "CLOUD" zu "LOCAL" - Device XXXXX nicht authorisiert
   0. Einstellungen -> Personen -> Benutzer: Check ob das Device XXXXX nicht dort aufgelistet ist, dann:
