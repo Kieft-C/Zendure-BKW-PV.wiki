@@ -21,7 +21,7 @@
 
 #### Zendure HA Intergration Tutorial [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial)
 
-#### Zendure HA Integration TroubleShoot Sammlung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
+#### Zendure HA Integration TroubleShoot Sammlung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
 #### Zendure (HA) MQTT Entitäten Auflistung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entit%C3%A4ten-Auflistung)
 
