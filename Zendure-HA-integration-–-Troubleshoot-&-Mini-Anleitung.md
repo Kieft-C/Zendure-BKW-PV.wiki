@@ -89,3 +89,11 @@
   2. anschließend sollte diese zeile auftauchen:<br>
 <img width="750" height="150" alt="{F49AFBF5-1F22-4619-9BDE-6C1B1CD50791}" src="https://github.com/user-attachments/assets/9c18fa35-1324-4afa-a1d7-e5694250be3d" /><br>
   3. sobald Ihr wieder es deaktiviert, wird das Debug-Logfile lokal auf euer Gerät gespeichert
+
+### MQTT Logging zeigt bei Umschaltung von "CLOUD" zu "LOCAL" - Device XXXXX nicht authorisiert
+  0. Einstellungen -> Personen -> Benutzer: Check ob das Device XXXXX nicht dort aufgelistet ist, dann:
+  1. Starte DeBugLog der Zendure Integration
+  2. Starte HA neu
+  3. NeuLaden der Zendure Integration via dreiPunkte Menü bei Geräte&Dienste
+  4. Check in Einstellungen -> Personen -> Benutzer ob das Device XXXXX angelegt wurde, falls ja:
+  5. Umschaltung von Communication CLOUD zu LOCAL durchführen
