@@ -86,4 +86,4 @@ Es gibt die Entität "Verbindungsstatus" welche euch ab 1.1.4 vermutlich anzeige
       "11": "Verbunden (Local)"<br>
       "12": "Verbunden (zenSDK)"<br>
 
-### TroubleShot Sammlung: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
+### TroubleShot Sammlung: [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
