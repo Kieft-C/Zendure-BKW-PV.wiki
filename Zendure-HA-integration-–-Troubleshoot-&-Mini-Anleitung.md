@@ -18,6 +18,26 @@
 "smart charging"
 - wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss Laden aktiv
 
+***
+
+### Zendure Manager - Smart - Strategie der Leistungsverteilung (bei mehr als einem Gerät)
+Verwendet ein Gerät so lang wie möglich und wechselt Sie nicht zu oft zwischen den Geräten.
+Bis 85% Geräteauslastung wird nur ein Gerät genutzt, darüber teilt sich die Leistung gleichmäßig auf.
+
+Für die Verteilung wird der relative SOC für alle Geräte berechnet  => kWh * (electricLevel-minsoc).
+Dieser SOC wird in Schritten von 0,5 kWh berechnet, um häufiges Umschalten zu vermeiden. Wenn ein Gerät den 
+SOC-Min-Grenzwert erreicht hat, wird es nicht mehr für die Verteilung verwendet.
+
+Zum Entladen der Geräte oder verwendet in der Reihenfolge des größten relativen 
+SOC.
+Zum Laden der Geräte oder verwendet in der Reihenfolge des kleinsten relativen 
+SOC.
+Auf diese Weise bleibt die maximale „Spitzenleistung” so lange wie möglich verfügbar.
+
+(Stand ist ggf. ab Version 1.2.X nicht mehr so korrekt)
+
+***
+
 ### BLE Verbindung wird nicht angezeigt bzw. nur sporadisch und damit klappt Umschaltung auf lokal MQTT nicht
   - vermutlich liegt es an der schlechten Reichweite von Bluetooth Stick & Zendure Device
   - einfachste Lösung: Abstand verringern und/oder fenster/türen öffnen bei der Umschaltung von Cloud zu lokal
