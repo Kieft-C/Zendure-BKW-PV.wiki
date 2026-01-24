@@ -135,7 +135,9 @@ Viele Nutzer denken primär an ein homogen belegtes Hausdach, bei dem alle Modul
 In solchen Fällen wird die Peak-Leistung jedoch oft nie erreicht, da Winkel und Ausrichtung nicht optimal sind – dies wird dann häufig durch reine Modulanzahl kompensiert.
 
 Grundsätzlich werden PV-Anlagen bewusst überdimensioniert, da der MPPT-Regler nur die Leistung abnimmt, die er verarbeiten kann.
-Eine echte Überlastung ist praktisch nicht möglich.
+Eine echte Überlastung ist schwierig schwmöglich. Dieses Prinzip nennt man "OverPaneling" welches im PV- Bereich öfters angwendet wird.
+Dieses Overpaneling sollte zwischen +10% und +25% maximal angewandt werden, so die Recherechen aus den letzten Jahren.
+Und meine Interpretation, dass Overpaneling sollte immer auf Ioc/Impp Werte bezogen werden. Nicht auf die Leistung (Wp).
 
 Leistungs-, Strom- und Spannungsgrenzen
 Der MPPT sollte idealerweise stromseitig nahe an seiner oberen Grenze betrieben werden.
