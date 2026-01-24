@@ -1,5 +1,57 @@
-### MPTT Tracker - Modulauswahl & Ausrichtungen
+vorab: Kurzglossar Solarmodul-Daten
 
+Nennleistung (P<sub>max</sub>)<br>
+Maximale elektrische Leistung des Moduls unter Standard-Testbedingungen (STC), angegeben in Watt peak (Wp).
+
+Watt peak (Wp)<br>
+Maßeinheit für die Spitzenleistung eines Solarmoduls unter STC.
+
+Standard-Testbedingungen (STC)<br>
+Referenzbedingungen für Leistungsangaben:
+1.000 W/m² Einstrahlung, 25 °C Zelltemperatur, AM 1.5 Spektrum.
+
+NOCT (Nominal Operating Cell Temperature)<br>
+Typische Zelltemperatur im realen Betrieb bei 800 W/m² Einstrahlung und 20 °C Umgebungstemperatur.
+
+Arbeitspunktspannung (V<sub>mpp</sub>)<br>
+Spannung am Maximum Power Point (MPP), bei der das Modul seine höchste Leistung abgibt.
+
+Arbeitspunktstrom (I<sub>mpp</sub>)<br>
+Strom am Maximum Power Point.
+
+Leerlaufspannung (V<sub>oc</sub>)<br>
+Spannung des Moduls ohne angeschlossene Last (kein Stromfluss) bzw. kurz vor Beginn der Arbeit des MPPTs.
+
+Kurzschlussstrom (I<sub>sc</sub>)<br>
+Strom, der fließt, wenn die Modulklemmen kurzgeschlossen sind (Spannung = 0).
+
+Maximum Power Point (MPP)<br>
+Der optimale Betriebspunkt eines Moduls, bei dem Leistung = Spannung × Strom maximal ist.
+
+MPPT (Maximum Power Point Tracking)<br>
+Verfahren in Wechselrichtern oder Ladereglern zur kontinuierlichen Nachführung des Maximum Power Points (MPP) eines Solarmoduls oder Strings.  
+MPPT passt Spannung und Strom dynamisch an wechselnde Einstrahlungs- und Temperaturbedingungen an, um die maximale Leistung zu erzielen.
+
+Wirkungsgrad (%)<br>
+Verhältnis zwischen abgegebener elektrischer Leistung und eingestrahlter Sonnenenergie auf die Modulfläche.
+
+Temperaturkoeffizient (P/V/I)<br>
+Gibt an, wie stark sich Leistung, Spannung oder Strom bei steigender Temperatur verändern (meist in %/°C).
+
+Modultyp<br>
+Art der Solarzellen, z. B. monokristallin, polykristallin oder Dünnschicht.
+
+Toleranz (%)<br>
+Abweichung der tatsächlichen Modulleistung von der angegebenen Nennleistung.
+
+Systemspannung (max.)<br>
+Maximal zulässige Spannung des Moduls im PV-System (z. B. 1.000 V oder 1.500 V).
+
+Leistungsdegradation<br>
+Jährlicher Leistungsabfall des Moduls über die Lebensdauer.
+
+---
+### MPTT Tracker - Modulauswahl & Ausrichtungen
 Die technischen Angaben bei Solarmodulen sind für verschiedene Betrachtungspunkte und können nicht durchmischt werden.
 1. Die "STC" Leistung is die Angabe welche im Idealzustand erreicht wird, bei perfekten Winkel, Bescheinung, Temperatur etc. - dies erreicht man selten bis nie in unseren Breiten.
 2. Die "NOCT" Leistung ist realistischer, ich nehme mir aber, um safe zu sein meist die Mitte bei manchen Werten von den NOCT & STC Angaben.
