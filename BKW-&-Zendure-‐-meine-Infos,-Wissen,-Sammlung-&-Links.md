@@ -138,6 +138,7 @@ Grundsätzlich werden PV-Anlagen bewusst überdimensioniert, da der MPPT-Regler 
 Eine echte Überlastung ist schwierig schwmöglich. Dieses Prinzip nennt man "OverPaneling" welches im PV- Bereich öfters angwendet wird.
 Dieses Overpaneling sollte zwischen +10% und +25% maximal angewandt werden, so die Recherechen aus den letzten Jahren.
 Und meine Interpretation, dass Overpaneling sollte immer auf Ioc/Impp Werte bezogen werden. Nicht auf die Leistung (Wp).
+Alles über diese Überschreitung kann durchaus möglich sein, sollte aber nicht vom Laien durchgeführt werden.
 
 Leistungs-, Strom- und Spannungsgrenzen
 Der MPPT sollte idealerweise stromseitig nahe an seiner oberen Grenze betrieben werden.
