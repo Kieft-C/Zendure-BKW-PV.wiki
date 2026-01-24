@@ -86,85 +86,51 @@ Exkurs (Vergleich mit Akkus):
 Das Prinzip ist vergleichbar mit Akkumulatoren:
 
 Im Ruhezustand liegt die Leerlaufspannung an.
-
 Unter Last sinkt die Spannung auf die Klemmspannung.
-
 Je höher der entnommene Strom, desto stärker fällt die Spannung ab.
 
 Temperaturabhängigkeit der Leerlaufspannung
-
 Die verwendeten 435-W-Module haben eine Leerlaufspannung von 51,8 V bei STC.
-Der Temperaturkoeffizient der Spannung beträgt –0,24 % pro Kelvin.
-
-STC bezieht sich auf 25 °C Zelltemperatur.
-Soll die Spannung bei 0 °C abgeschätzt werden, ergibt sich eine Temperaturdifferenz von –25 K:
-
-–0,24 % × –25 K = +6 % Spannungsanstieg
-
+Der Temperaturkoeffizient der Spannung beträgt –0,24 % pro Kelvin. STC bezieht sich auf 25 °C Zelltemperatur.
+Soll die Spannung bei 0 °C abgeschätzt werden, ergibt sich eine Temperaturdifferenz von –25 K: –0,24 % × –25 K = +6 % Spannungsanstieg
 Damit ergibt sich bei 0 °C eine Leerlaufspannung von ungefähr 54,9 V pro Modul.
-
 Der Hyper ist für maximal 55 V Eingangsspannung, der HUB1200 und HUB2000 für maximal 60 V ausgelegt.
-Damit kann es insbesondere bei Temperaturen unter 0 °C beim Hyper bereits zu kritischen Spannungswerten kommen.
+Damit kann es insbesondere bei Temperaturen unter 0 °C beim Hyper bereits zu kritischen Spannungswerten kommen. 
 Dieser Punkt ist in der Praxis sehr relevant und sollte nicht unterschätzt werden.
 
 Parallelschaltung von Modulen
-
 Bei der für Balkonkraftwerke typischen Parallelschaltung gilt:
-
-Die Spannung bleibt gleich
-
-Die Ströme addieren sich
-
+- Die Spannung bleibt gleich
+- Die Ströme addieren sich
 Das bedeutet: Die Spannung entspricht weiterhin der Modulspannung, während der Gesamtstrom mit jedem zusätzlichen Modul steigt.
 
 Betrachtung des Stroms
-
 Der maximale Modulstrom wird ebenfalls nur unter Idealbedingungen (STC bzw. NOCT) erreicht.
 Sobald Winkel, Ausrichtung oder Einstrahlung von diesen Idealbedingungen abweichen, sinkt der Strom.
 Eine exakte Berechnung ist mit einfachen Mitteln kaum möglich.
 
 Der HUB2000 kann bis zu 26 A pro MPPT-Eingang, der Hyper2000 bis zu 20,5 A pro MPPT-Eingang verarbeiten.
-
 Da der Strom extrem variabel ist und sich mit Sonnenstand, Wolken und Einstrahlungswinkel ständig ändert, ist es sehr sinnvoll, Module auf Ost / Süd / West aufzuteilen.
 So werden die Module zeitlich versetzt optimal beschienen, und der MPPT-Regler wird über den Tag hinweg gleichmäßiger ausgelastet.
 
 Bifaziale Module und Stromabschätzung
-
 Da es sich um bifaziale Module handelt, liegt der reale Strom:
-
-meist über den NOCT-Angaben,
-
-aber in der Regel unter den STC-Werten plus 10 %.
-
-Eine realistische „goldene Mitte“ ist daher, mit den reinen STC-Stromwerten zu rechnen.
+- meist über den NOCT-Angaben,
+- aber in der Regel unter den STC-Werten plus 10 %. Eine realistische „goldene Mitte“ ist daher, mit den reinen STC-Stromwerten zu rechnen.
 
 Konkret:
-
 Kurzschlussstrom (I_sc): 10,64 A
-
 Arbeitsstrom (I_mpp): 9,99 A
-
 Diese Werte werden jedoch nur erreicht, wenn die Module zur Peak-Zeit (ca. 12–13 Uhr), exakt nach Süden ausgerichtet und optimal zur Sonne geneigt sind.
-
 Daher sollte man die lokale Ausrichtung zur Peak-Zeit realistisch bewerten und prüfen, ob diese Idealwerte überhaupt erreichbar sind.
 
 Modulanzahl pro MPPT
-
-Wenn keine perfekte Ausrichtung möglich ist und zumindest eine teilweise Aufteilung nach Himmelsrichtungen erfolgt, kann man beim HUB2000 problemlos 3 Module pro MPPT anschließen.
-
-Selbst wenn theoretisch
-10,64 A × 3 = 31,9 A
-erreicht würden, ist dies praktisch kaum realistisch, da selten mehr als zwei Module gleichzeitig optimal beschienen sind.
-Der reale Strom bleibt dadurch meist unter ~20 A, ist aber über den Tag hinweg stabiler.
-
+Wenn keine perfekte Ausrichtung möglich ist und zumindest eine teilweise Aufteilung nach Himmelsrichtungen erfolgt, kann man beim HUB2000 problemlos 3 Module pro MPPT anschließen. Selbst wenn theoretisch 10,64 A × 3 = 31,9 A erreicht würden, ist dies praktisch kaum realistisch, da selten mehr als zwei Module gleichzeitig optimal beschienen sind. Der reale Strom bleibt dadurch meist unter ~20 A, ist aber über den Tag hinweg stabiler.
 Wenn der Platz es zulässt, sind sogar 4 Module pro MPPT sinnvoll, beispielsweise:
-
-zwei Module nach Osten
-
-zwei Module nach Westen
+- zwei Module nach Osten
+- zwei Module nach Westen
 
 So lässt sich über den gesamten Tag ein deutlich höherer Ertrag erzielen, auch wenn die absolute Peak-Leistung nie erreicht wird.
-
 Viele Nutzer denken primär an ein homogen belegtes Hausdach, bei dem alle Module identisch ausgerichtet sind.
 In solchen Fällen wird die Peak-Leistung jedoch oft nie erreicht, da Winkel und Ausrichtung nicht optimal sind – dies wird dann häufig durch reine Modulanzahl kompensiert.
 
@@ -172,13 +138,11 @@ Grundsätzlich werden PV-Anlagen bewusst überdimensioniert, da der MPPT-Regler 
 Eine echte Überlastung ist praktisch nicht möglich.
 
 Leistungs-, Strom- und Spannungsgrenzen
-
 Der MPPT sollte idealerweise stromseitig nahe an seiner oberen Grenze betrieben werden.
 Beim HUB2000 greift zusätzlich eine Leistungsbegrenzung, die den Eingang auf maximal 1.200 W limitiert.
 
 Beispielrechnung:
 54,9 V × 26 A = 1.497 W (theoretisch)
-
 Da der HUB jedoch auf 1.200 W begrenzt ist, wird die Leistung entsprechend reduziert.
 Diese Leistungsbegrenzung stellt eine zusätzliche Schutzstufe dar.
 
@@ -189,7 +153,6 @@ Ist der Strom hoch, ist die Spannung meist geringer – und umgekehrt.
 Ein wichtiger Punkt:
 Bei niedriger Modulspannung kann der MPPT stromseitig begrenzen, bevor die maximale Leistung erreicht wird.
 Deshalb sind hohe Modulspannungen entscheidend, damit die Leistungsbegrenzung greift, nicht die Strombegrenzung.
-
 Mit „falsch“ gewählten Modulen kann man zwar alles anschließen, erreicht aber unter Umständen nie die erwarteten Leistungswerte.
 
 ### **Akku / BMS / SoC**
