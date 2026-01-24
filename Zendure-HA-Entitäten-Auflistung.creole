@@ -75,7 +75,7 @@ Schreibrechte (indirekt, um interene Zendure Integration zu steuern)
 | dcOutputPower | int       | Ausgangsleistung (via DC an DC Ausgänge) in W                          |  |  | X |  |  |  |
 | dspversion      | int       | AC-Firmeware Version                                                 |  |  |  | X |  |  |
 | electricLevel   | int       | Durchschnitts Ladezustand in %                                       | X | X | X | X | X | X |
-| gridInputPower  | int       | Stromnetz-/Offgrid-Eingangsleistung oder AC Ladeleistung in W (nicht 100% klar)                                               | X ohne Funktion | | X | X | X | X |
+| gridInputPower  | int       | Stromnetz-/Offgrid-Eingangsleistung (AC Ladeleistung in W)           | | | X | X | X | X |
 | heatState       | int       | Batterie Heizungszustand 0: Aus , 1: Ein                             | X | X |  | X | X | X |
 | hubstate        | int       | Was passiert, wenn die untere Ladegrenze erreicht wird? (1: Ausgang stoppen und abschalten; 0: Ausgang stoppen und in Standby gehen) | X | X || X ohne Funktion |  | | 
 | hyperTmp        | int       | Hyper Temperatur in °C Umrechnung in °C: `float maxTemp_Celsius = (maxTemp - 2731) / 10.0  | X |  |  | X | X | X |
