@@ -70,78 +70,133 @@ Solarmodul 435Wp Trina Solar Vertex S+ TSM-NEG9RC.27 Doppelglas
 
 ![475102400_29188068004125510_7729565483658516775_n](https://github.com/user-attachments/assets/ac6413bf-ef01-457b-953b-7bff1697910c)
 
-Die Leerlaufspannung Uoc oder Voc ist die Spannung welche max. erreicht werden sollte, aber durch geringe Außentemperaturen erhöht wird.
-Die Leerlaufspannung ist die höchste Spannung und liegt an, wenn noch keine Sonne direkt das Panel trifft.
-Es "arbeitet" dann noch nicht, aber schon gern "loslegen" würde.
-Dementsprechend liegt eine Spannung schon an, selbst wenn das PV-Modul noch nicht arbeitet.
+Die Leerlaufspannung (U_oc bzw. V_oc) ist die maximale Spannung, die ein PV-Modul im Leerlauf liefern kann, also ohne angeschlossene Last und ohne Stromfluss.
+Sie stellt die höchste mögliche Modulspannung dar und ist insbesondere bei niedrigen Außentemperaturen höher als bei den Standard-Testbedingungen.
 
-Sobald Sonne auf das Modul trifft, reduziert sich die Spannung und wird zur Klemmspannung.
-bzw. Spannung in Mpp als Umpp.
-Klemmspannung genannt, weil die Leistung "angeklemmt" ist.
+Wichtig ist dabei:
+Die Leerlaufspannung liegt bereits an, sobald diffuses oder direktes Licht auf das Modul trifft. Es ist nicht erforderlich, dass die Sonne „direkt“ auf das Panel scheint.
+Das Modul „arbeitet“ in diesem Zustand noch nicht im Sinne einer Leistungsabgabe, stellt aber bereits eine elektrische Spannung bereit – es wäre sozusagen bereit, Leistung abzugeben, sobald eine Last angeschlossen wird.
 
-Exkurs:
-Dies ist das selbe Prinzip wie bei Akkus, "in Benutzung" ist die Klemmspannung kleiner.
-Je nachdem wie hoch der abgerufene Strom ist um die Leistung herzustellen, umso stärker bricht die Spannung ein.
-Wenn der Akku in Ruhe ist, keine Leistung abgerufen wird, ist es die Leerlaufspannung.
+Mit zunehmender Einstrahlung und sobald das Modul belastet wird, fällt die Spannung von der Leerlaufspannung auf die sogenannte Klemmspannung ab.
+Im realen Betrieb entspricht diese Klemmspannung der Arbeitspunktspannung (U_mpp) am Maximum Power Point.
 
-Die 435er Module haben ein Voc bei STC von 51,8 V
-Der Temperatur Koeffizient ist -0,24%/K. STC mit 25°C und man möchte die Spannung bei 0°C wissen, bedeutet = -0,24% * -25K = 6% on top.
-Somit ist die Voc bei 0°C = ~54,91V.
-Der Hyper verträgt max. 55 V und HUB1200 & 2000 max. 60 V.
-Somit wäre man bei unter 0°C mit dem Hyper ggf. hier bereits an einer kritischen Spannung.
+Der Begriff Klemmspannung beschreibt dabei korrekt, dass eine elektrische Last „angeklemmt“ ist und somit Leistung abgegeben wird.
 
-Bei Parallel Verschaltung von den Solarmodulen, was bei BKW üblich ist, ist damit die Spannung gleich und die Ströme addieren sich.
+Exkurs (Vergleich mit Akkus):
+Das Prinzip ist vergleichbar mit Akkumulatoren:
 
-Nun zum Strom:
-Der max. Strom fließt ebenfalls nur wenn die Idealzustände im NOCT und STC erreicht sind.
-Sobald man einen nicht perfekten Winkel & Ausrichtung lokal hätte, muss man es runter skalieren.
-Dies lässt sich nicht gut berechnen mit einfachen Mitteln.
+Im Ruhezustand liegt die Leerlaufspannung an.
 
-Der HUB2000 verarbeitet bis zu 26A pro MPPT Eingang, der Hyper2000 kann 20,5A pro MPPT Eingang.
-Die Ströme sind so extrem variabel und ändern sich mit jeder Sonnenstandsänderung bzw. Wetter.
-Daher ist es anzuraten Module auch in Ost/Süd/West aufzuteilen, dass nicht gleich beschienen werden.
-Sodass der MPPT je nach Ausrichtung & Uhrzeit immer gut "bedient" wird.
+Unter Last sinkt die Spannung auf die Klemmspannung.
 
-Da es bifiziale Module sind, ist der Strom immer höher als die NOCT Angabe, aber auch nicht so hoch wie bei der STC +10% Angabe.
-Daher wäre hier meine goldene Mitte die STC Angabe selbst.
-Heißt 10,64A bekommst du an Isc raus bzw. Arbeitsstrom Impp 9,99A.
-Diese Werte erreicht man definitiv aber NUR wenn du 12/13 Uhr die Module genau gen Süden & Winkel zur Sonne ausgerichtet wären.
+Je höher der entnommene Strom, desto stärker fällt die Spannung ab.
 
-Man sollte lokal seine Ausrichtung zur Peak Zeit bewerten und durchgehen ob Sie im Sommer deutlich höher sein könnte.
-Und dann interpretieren ob man die Idealwerte pro Modul erreichen würde.
+Temperaturabhängigkeit der Leerlaufspannung
 
-Wenn nicht und du eher sogar eine Aufteilung nur ansatzweise durchführen kannst,
-würde ich ohne mit der Wimper zu zucken 3x Module pro MPPT beim Einsatz vom HUB2000 anschließen.
+Die verwendeten 435-W-Module haben eine Leerlaufspannung von 51,8 V bei STC.
+Der Temperaturkoeffizient der Spannung beträgt –0,24 % pro Kelvin.
 
-Sodass selbst wenn von 10,64A x 3 = 31,92A theoretisch erreicht werden würden, aber nie wirklich mehr als 2 Panels "gut" ausgerichtet sind, es auch nicht mehr als die ~20A geben kann, dafür aber über den gesamten Tag rel. stabil.
-Sodass man sogar eher sagen kann, wenn es dein Platz zulässt, könntest du 4x pro MPPT machen.
-Zwei gen Ost und Zwei gen West die unterschiedlich ausgerichtet sind zur Sonne.
-Man kann da so eine Menge mehr raus holen und über den Tag mehr Ertrag erhalten.
+STC bezieht sich auf 25 °C Zelltemperatur.
+Soll die Spannung bei 0 °C abgeschätzt werden, ergibt sich eine Temperaturdifferenz von –25 K:
 
-Aber die meisten haben stumpf ein Hausdach im Kopf, wo alles plan nebeneinander liegt und die Peak Leistung Nie erreicht wird weil die Ausrichtung & Winkel nicht stimmen zur Sonne. Und dies kompensieren Sie einfach durch Quantität.
-Generell überdimensioniert man seine PV Anlage, damit dann am Ende immer eine gute "über den Tag" leistung bekommt,
-da der MPPT nur das nimmt was er verarbeiten kann, er kann nicht wirklich überlastet werden.
+–0,24 % × –25 K = +6 % Spannungsanstieg
 
-Bei der Modulanzahl pro Ausrichtung/Uhrzeit sollte man mit dem MPPT Strom immer sehr hoch an der Kotzgrenze sein,
-der HUB2000 regelt dieser es auf die maximale Leistung noch runter, als zweiten Schutz.
+Damit ergibt sich bei 0 °C eine Leerlaufspannung von ungefähr 54,9 V pro Modul.
 
-Also angenommen man hat die Werte ausgereizt mit 54,91V * 26A,
-durch 3x Module, die alle beschienen werden und ausgenutzt wird, wären dies rechnerisch = 1.497,66 W,
-Der Hub lässt aber maximal 1200W zu: Dies ist vermutlich eine zweite Sicherheit.
+Der Hyper ist für maximal 55 V Eingangsspannung, der HUB1200 und HUB2000 für maximal 60 V ausgelegt.
+Damit kann es insbesondere bei Temperaturen unter 0 °C beim Hyper bereits zu kritischen Spannungswerten kommen.
+Dieser Punkt ist in der Praxis sehr relevant und sollte nicht unterschätzt werden.
 
-Die Leistung bekommt man immer aus zwei Werte: Spannung und Strom.
-Wenn der Strom hoch ist, wird die Spannung gering sein.
+Parallelschaltung von Modulen
 
-Der HUB kann pro PV Eingan: 1200W wenn man jetzt 2x 20A Module annimmt wäre die Spannung = 1200 / 40A = 30V
-dies geht aber nicht, da der MPPT max. 26A verarbeiten kann.
-Sodass die Rechnung richtig daraus folgen würde 30V * 26A = 780 W anstelle 1200 W.
+Bei der für Balkonkraftwerke typischen Parallelschaltung gilt:
 
-Und daher ist eine hohe ModulSpannung so relevant, damit der Strom möglichst gering ist und dann die Gesamtleistungs als 1.Grenze greift, bevor der MPPT Stromregler es runter cuttet und begrenzt obwohl das System in der Leistung mehr könnte.
-Deswegen kann man mit "falschen" Modulen auch alles anschließen und ggf. nie die Werte erreichen die man glaubt gekauft zu haben.
+Die Spannung bleibt gleich
+
+Die Ströme addieren sich
+
+Das bedeutet: Die Spannung entspricht weiterhin der Modulspannung, während der Gesamtstrom mit jedem zusätzlichen Modul steigt.
+
+Betrachtung des Stroms
+
+Der maximale Modulstrom wird ebenfalls nur unter Idealbedingungen (STC bzw. NOCT) erreicht.
+Sobald Winkel, Ausrichtung oder Einstrahlung von diesen Idealbedingungen abweichen, sinkt der Strom.
+Eine exakte Berechnung ist mit einfachen Mitteln kaum möglich.
+
+Der HUB2000 kann bis zu 26 A pro MPPT-Eingang, der Hyper2000 bis zu 20,5 A pro MPPT-Eingang verarbeiten.
+
+Da der Strom extrem variabel ist und sich mit Sonnenstand, Wolken und Einstrahlungswinkel ständig ändert, ist es sehr sinnvoll, Module auf Ost / Süd / West aufzuteilen.
+So werden die Module zeitlich versetzt optimal beschienen, und der MPPT-Regler wird über den Tag hinweg gleichmäßiger ausgelastet.
+
+Bifaziale Module und Stromabschätzung
+
+Da es sich um bifaziale Module handelt, liegt der reale Strom:
+
+meist über den NOCT-Angaben,
+
+aber in der Regel unter den STC-Werten plus 10 %.
+
+Eine realistische „goldene Mitte“ ist daher, mit den reinen STC-Stromwerten zu rechnen.
+
+Konkret:
+
+Kurzschlussstrom (I_sc): 10,64 A
+
+Arbeitsstrom (I_mpp): 9,99 A
+
+Diese Werte werden jedoch nur erreicht, wenn die Module zur Peak-Zeit (ca. 12–13 Uhr), exakt nach Süden ausgerichtet und optimal zur Sonne geneigt sind.
+
+Daher sollte man die lokale Ausrichtung zur Peak-Zeit realistisch bewerten und prüfen, ob diese Idealwerte überhaupt erreichbar sind.
+
+Modulanzahl pro MPPT
+
+Wenn keine perfekte Ausrichtung möglich ist und zumindest eine teilweise Aufteilung nach Himmelsrichtungen erfolgt, kann man beim HUB2000 problemlos 3 Module pro MPPT anschließen.
+
+Selbst wenn theoretisch
+10,64 A × 3 = 31,9 A
+erreicht würden, ist dies praktisch kaum realistisch, da selten mehr als zwei Module gleichzeitig optimal beschienen sind.
+Der reale Strom bleibt dadurch meist unter ~20 A, ist aber über den Tag hinweg stabiler.
+
+Wenn der Platz es zulässt, sind sogar 4 Module pro MPPT sinnvoll, beispielsweise:
+
+zwei Module nach Osten
+
+zwei Module nach Westen
+
+So lässt sich über den gesamten Tag ein deutlich höherer Ertrag erzielen, auch wenn die absolute Peak-Leistung nie erreicht wird.
+
+Viele Nutzer denken primär an ein homogen belegtes Hausdach, bei dem alle Module identisch ausgerichtet sind.
+In solchen Fällen wird die Peak-Leistung jedoch oft nie erreicht, da Winkel und Ausrichtung nicht optimal sind – dies wird dann häufig durch reine Modulanzahl kompensiert.
+
+Grundsätzlich werden PV-Anlagen bewusst überdimensioniert, da der MPPT-Regler nur die Leistung abnimmt, die er verarbeiten kann.
+Eine echte Überlastung ist praktisch nicht möglich.
+
+Leistungs-, Strom- und Spannungsgrenzen
+
+Der MPPT sollte idealerweise stromseitig nahe an seiner oberen Grenze betrieben werden.
+Beim HUB2000 greift zusätzlich eine Leistungsbegrenzung, die den Eingang auf maximal 1.200 W limitiert.
+
+Beispielrechnung:
+54,9 V × 26 A = 1.497 W (theoretisch)
+
+Da der HUB jedoch auf 1.200 W begrenzt ist, wird die Leistung entsprechend reduziert.
+Diese Leistungsbegrenzung stellt eine zusätzliche Schutzstufe dar.
+
+Grundsätzlich gilt:
+Leistung ergibt sich immer aus Spannung × Strom.
+Ist der Strom hoch, ist die Spannung meist geringer – und umgekehrt.
+
+Ein wichtiger Punkt:
+Bei niedriger Modulspannung kann der MPPT stromseitig begrenzen, bevor die maximale Leistung erreicht wird.
+Deshalb sind hohe Modulspannungen entscheidend, damit die Leistungsbegrenzung greift, nicht die Strombegrenzung.
+
+Mit „falsch“ gewählten Modulen kann man zwar alles anschließen, erreicht aber unter Umständen nie die erwarteten Leistungswerte.
 
 ### **Akku / BMS / SoC**
 [surfer1264](https://github.com/surfer1264)
-bereits sehr gute Erläuterungen zu den Zendure Akkus (LiFePo4) geschrieben:
+Die Erläuterungen von surfer1264 zu Zendure-LiFePO₄-Akkus sind fachlich sehr gut und empfehlenswert.
+Sie decken insbesondere folgende Themen umfassend ab:
+Diese Inhalte sind für das grundlegende Verständnis von Zellchemie, BMS-Verhalten und SoC-Drift äußerst hilfreich.
 - [Lademanagement und Kalibrierung](https://github.com/surfer1264/ZendureWiki/wiki/Lademanagement-und-Kalibrierung)
 - [Allgemeines zu LiFePO Akkus](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
 - [Winterbetrieb](https://github.com/surfer1264/ZendureWiki/wiki/Winterbetrieb) + [WinterBetrieb Reloaded](https://github.com/surfer1264/ZendureWiki/wiki/Winterbetrieb-Reloaded)
@@ -157,23 +212,39 @@ externer Link zu Test von Zendure Akku's
 Ich empfehle jedem, der "Probleme" bzw. Fragen hat, dies durchzulesen, es hilft zum Grundverständnis,
 wie LiFePo4 Akku's funktionieren bzw. behandelt & überwacht werden sollten für eine lange Zukunft.
 
-Fehlen tut in der Betrachtung von "surfer1264" die neuen Funktionen bzw. Produkte "[HYPER2000](https://www.zendure.de/products/hyper-2000?_gl=1*1yn7s2z*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)" bzw. "[ACE1500](https://www.zendure.de/products/ace-1500?_gl=1*q0ypmq*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)".
+Was dort naturgemäß noch fehlt, sind die neueren Produkte Hyper2000 und ACE1500, die erstmals auch eine AC-Ladefunktion bieten.
+"[HYPER2000](https://www.zendure.de/products/hyper-2000?_gl=1*1yn7s2z*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)" bzw. "[ACE1500](https://www.zendure.de/products/ace-1500?_gl=1*q0ypmq*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI5IvR5OaviwMV6kpBAh2ItxZdEAAYASAAEgJcwfD_BwE)".
 Beide Produkte ermöglichen ua. ein Laden über das Netz (AC).
 
-Zendure hat interpretiert zwei Erfahrungsschritte in den letzten Jahren gemacht:
-1. wurde festgestellt, dass die 1.Generation ohne Heizung (AB1000) in Europa mit den Temperaturen Probleme bekommen kann und durch zu lange Kältephasen nicht geladen werden konnte. So ist die Entladung vorran geschritten und es kam zur ungewollten Tiefentladung und man konnte nichts dagegen tun. -> Resultat AB2000 und ganz neu AB1000S (bzw. AB2000S) welche eine Heizung bekommen haben.
+Entwicklung bei Zendure (Einordnung)
 
-2. die Heizung allein bringt keine stetige Sicherheit und der Drift vom nicht ausgreiften BMS führt trotzdessen zur ungewollten Tiefentladung.
-Der Zendure (AllinOne Speicher) AIO2400 ist leider wohl stark betroffen in dem Winter 2024/2025.
-Der Speicher besitzt ebenfalls eine Heizung, aber durch mangelende Ladung durch PV-Strom und fehlende Ladungfunktion via Netz (AC) ist binnen Wochen die Zellen im Akku immer weiter abgedriftet. Es wurde die min. Zell-Entladespannung unterschritten und das BMS hat den Akku "geschlossen".
-Sodass selbst bei eingehender PV-Leistung oder dem zusätzlich erwerbaren Ladegerät es nicht mehr zu retten ist. Ein Totalausfall, leider.
+Zendure hat aus den letzten Jahren offensichtlich zwei zentrale Erkenntnisse gewonnen:
 
-**_(!) Tiefentladene LiFePo4 Akkus sollte man NIE laienhaft versuchen zu laden, da sich bei der Tiefentladung die Zellchemie auflöst. Diese kann ggf. sich wieder fangen beim "beleben" aber die Gefahr ist groß das er unkontrolliert heiß wird und sich aufbläht. (!)_**
+Heizung allein reicht nicht aus
+Die erste Generation ohne Heizung (AB1000) hatte in europäischen Wintern Probleme.
+Lange Kältephasen führten dazu, dass keine Ladung mehr möglich war, während die Entladung weiterlief – mit der Folge ungewollter Tiefentladungen.
+Dies führte zur Einführung von beheizten Varianten (AB2000, AB1000S, AB2000S).
 
-3. Durch die AC-Ladefunktion vom Hyper & Ace erfolgt bei erreichen der min. Zell-Entladespannung eine "Safety-Ladung".
-Diese AC-Safetyladung erfolgt unabhängig von dem vorherigen Modi / Einstellungen und hat nichts mit der Akku-Kalibirierung zu tun.
-Er lädt den Akku auf die zuletzt persönlich gewählten eingestellten untere SoC Grenze. (Standardmäßig bei 10%).
-Dies bedeutet, wenn man die SoC Grenze auf 35% setzt und lange die 100% nicht erreicht hat, der Akku abgedriftet und die Ladestandsanzeige nicht mehr korrekt stimmt, lädt er soviel Leistung in den Akku, bis die errechneten 35% Ladung wieder hergestellt sind.
+BMS-Drift ohne Nachladung ist kritisch
+Beim AIO2400 zeigte sich im Winter 2024/2025, dass trotz Heizung ohne PV-Ertrag und ohne AC-Lademöglichkeit ein Zell-Drift auftreten kann.
+Unterschreitet eine Zelle die minimale Entladespannung, schließt das BMS den Akku vollständig.
+In diesem Zustand ist der Akku praktisch nicht mehr rettbar – ein Totalausfall.
+
+Wichtiger Sicherheitshinweis:
+Tiefentladene LiFePO₄-Akkus sollten niemals laienhaft wiederbelebt werden.
+Durch die Zersetzung der Zellchemie besteht ein erhebliches Risiko für Überhitzung und Aufblähen.
+
+AC-Safetyladung bei Hyper und ACE
+
+Durch die AC-Ladefunktion von Hyper und ACE wurde dieses Problem adressiert.
+Unterschreitet der Akku die minimale Zellspannung, startet automatisch eine Safety-Ladung über das Netz.
+
+Diese erfolgt:
+- unabhängig von Betriebsmodi
+- unabhängig von Kalibrierungszyklen
+
+Der Akku wird dabei bis zur eingestellten unteren SoC-Grenze geladen (standardmäßig 10 %, z. B. auch 35 %).
+So kann ein driftender Akku wieder in einen sicheren Betriebsbereich gebracht werden, selbst wenn längere Zeit keine 100 % erreicht wurden.
 
 ------------
 ### Homeassistant
