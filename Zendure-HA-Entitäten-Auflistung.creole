@@ -28,9 +28,9 @@ Um die folgenden Tabellen etwas übersichtlicher zu haben, werden folgende Abkü
 Leserechte
 | **Attribute   **| **Data Type** | **Beschreibung**  | HUB | AIO | ACE | HYP | SF8 | SF2 |
 | availablekWh    | int       | errechnete verfügbare gespeicherte Energie (in Abhängigkeit von SoC Min & Max grenzen)  | X | X | X | X | X | X |
-| aggr_discharge_total | int       | tägliche Menge an Entlade Energy                      | X | X | X | X | X | X |
-| aggr_charge_total| int       | tägliche Menge an Lade Energy                             | X | X | X | X | X | X |
-| aggr_solar_total | int       | tägliche Menge an PV Energy                               | X | X | immer 0 | X | X | immer 0 |
+| aggr_discharge_total | int       | kumulierte abgegebene Energie (Entladung) in kWh                      | X | X | X | X | X | X |
+| aggr_charge_total| int       | kumulierte aufgenommene Energie (Ladung) in kWh                              | X | X | X | X | X | X |
+| aggr_solar_total | int       | kumulierte erzeugte PV-Energie in kWh                                | X | X | immer 0 | X | X | immer 0 |
 | remainingtime   | int       | Verbleibende Zeit bis zu erreichen der SoC Min/Max Grenze bei Leistung X (via HA Intergration) | X | X | X | X | X | X|
 | switchcount     | int       | Ein Sensor, der einen Wechsel zählt zwischen Laden, Entladen und Leerlauf erkennt. | X | X | X | X | X | X |
 
