@@ -10,7 +10,7 @@
 
 "smart"<br>
 * Versucht, den zugewiesenen Leistungssensor bei 0 W (Nulleinspeisung) zu halten (mit exakter Entlade- oder Ladeleistung der Geräte in der Sicherungsgruppe)<br>
-* Überschuss-Laden ist aktiv (in den aktuellen 1.4.x-Versionen funktioniert dies noch nicht gut)
+* Überschuss-Laden ist aktiv (in den aktuellen 1.2.x-Versionen funktioniert dies noch nicht gut)
 
 "smart discharging"
 * wie „Smart“, jedoch Überschuss Laden deaktiviert
