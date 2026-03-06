@@ -2,7 +2,6 @@
 
 **Steuergeräte (Teil 1v2)**
 
-|     |     |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Beschreibung | HUB1200 | HUB2000 | AIO2400 | HYPER2000 | ACE 1500 | SF800 | SF800 Plus | SF 800 PRO |
 | Akku Anzahl anschliessbar | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | Fest verbaut  <br>mit 2400Wh | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -AB200X | 6x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S, AB2000X | 1x fest (1920Wh)  <br>\+ 5 erweiterbar im mix von Akkus mgl.  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -X | 1x fest (1920Wh)  <br>\+ 5 erweiterbar im mix von Akkus mgl.  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -X |
