@@ -1,4 +1,4 @@
-**Zendure Produkt Vergleich (Seite 1 von 2)**
+**Zendure Geräte Übersicht
 
 **Steuergeräte (Teil 1v2)**
 
@@ -48,8 +48,6 @@ AB1000, AB2000 & AB2000S 3000 Zyklen (Nutzkapazität≥80%)/ 6000 Zyklen(Nutzkap
 AB1000S, AB2000X, AB3000X 6.000 Zyklen (DOD≥70%)  
 
 Alle Angaben ohne Gewähr. **Stand: 06.03.2026**
-
-**Zendure Produkt Vergleich (Seite 2 von 2)**
 
 **Batterien (Teil 2v2)**
 
