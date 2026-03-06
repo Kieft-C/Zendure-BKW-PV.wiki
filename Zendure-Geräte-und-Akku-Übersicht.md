@@ -2,6 +2,7 @@
 
 **Steuergeräte (Teil 1v2)**
 
+|     |     |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Beschreibung | HUB1200 | HUB2000 | AIO2400 | HYPER2000 | ACE 1500 | SF800 | SF800 Plus | SF 800 PRO |
 | Akku Anzahl anschliessbar | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | Fest verbaut  <br>mit 2400Wh | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & AB2000X | 4x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -AB200X | 6x<br><br>Mix von Akkus mgl.:  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S, AB2000X | 1x fest (1920Wh)  <br>\+ 5 erweiterbar im mix von Akkus mgl.  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -X | 1x fest (1920Wh)  <br>\+ 5 erweiterbar im mix von Akkus mgl.  <br>Kompatibel:  <br>AB1000, AB1000S  <br>AB2000, AB2000S & -X |
@@ -46,7 +47,7 @@ Alle Akkus nutzen die LiFePo4 _(_Lithium-Eisenphosphat ) Technologie.
 AB1000, AB2000 & AB2000S 3000 Zyklen (Nutzkapazität≥80%)/ 6000 Zyklen(Nutzkapazität≥70%)  
 AB1000S, AB2000X, AB3000X 6.000 Zyklen (DOD≥70%)  
 
-Alle Angaben ohne Gewähr. By Kieft-C **Stand: 06.03.2026**
+Alle Angaben ohne Gewähr. **Stand: 06.03.2026**
 
 **Zendure Produkt Vergleich (Seite 2 von 2)**
 
@@ -78,4 +79,4 @@ Alle Akkus nutzen die LiFePo4 _(_Lithium-Eisenphosphat ) Technologie.
 AB1000, AB2000 & AB2000S 3000 Zyklen (Nutzkapazität≥80%)/ 6000 Zyklen(Nutzkapazität≥70%)  
 AB1000S, AB2000X, AB3000X 6.000 Zyklen (DOD≥70%)
 
-Alle Angaben ohne Gewähr. By Kieft-C **Stand: 06.03.2026**
+Alle Angaben ohne Gewähr. **Stand: 06.03.2026**
