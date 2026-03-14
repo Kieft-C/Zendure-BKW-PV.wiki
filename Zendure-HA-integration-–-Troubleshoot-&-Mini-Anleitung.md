@@ -1,6 +1,6 @@
 ### TroubleShot Sammlung:
 
-#### Integration scheint zu funktionieren, aber mein 2tes Gerät wird nicht angezeigt
+#### Integration scheint zu funktionieren, aber mein xtes Gerät wird nicht angezeigt
 Die Geräte dürfen **nicht **den selben Namen haben.<br>
 Wenn man zwei Geräte in der Integration nutzen möchte, muss man diese vorab in der officiellen Zendure App umbenennen .<br>
 Zusätzlich vermeide Sonderzeichen bei der Namensgebung. Klein-, Großschreibung und Zahlen sollten kein Problem sein.
