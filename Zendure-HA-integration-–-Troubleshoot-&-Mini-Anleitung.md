@@ -1,5 +1,12 @@
 ### TroubleShot Sammlung:
 
+#### Integration scheint zu funktionieren, aber mein 2tes Gerät wird nicht angezeigt
+Wenn man zwei Geräte in der Integration nutzen möchte, muss man diese vorab in der Zendure App umbenennen.
+Die Geräte dürfen **nicht **den selben Namen haben. Zusätzlich vermeide Sonderzeichen bei der Namensgebung.
+Klein-, Großschreibung und Zahlen sollten kein Problem sein.
+
+***
+
 #### Integration sieht funktional aus, aber Überschuss Laden hängt bei 50W oder startet nicht mehr richtig
 Gegenfalls wurden Sensoren / Entitäten deaktiviert die für einen sauberen Betrieb benötigt werden.
 Mindestens benötigt werden:
