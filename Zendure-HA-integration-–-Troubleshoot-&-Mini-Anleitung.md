@@ -143,9 +143,8 @@ Dann ist es hilfreich, ein Debug-Log zu erstellen und in GitHub ein Issue zu er�
 <img width="750" height="150" alt="{F49AFBF5-1F22-4619-9BDE-6C1B1CD50791}" src="https://github.com/user-attachments/assets/9c18fa35-1324-4afa-a1d7-e5694250be3d" /><br>
 3. sobald Ihr wieder es deaktiviert, wird das Debug-Logfile lokal auf euer Gerät gespeichert
 - auf dem Telefon muss ggf. das Speichern noch als extra Schritt erfolgen (bei Apple Geräten zb.:)
-
+<br>
 Zusatzinfo: zusätzlich sollte bei dem Setup herstellen, dass mqtt logging aktiviert worden sein, für eine bessere Fehleranalyse
-  
 
 ***
 
