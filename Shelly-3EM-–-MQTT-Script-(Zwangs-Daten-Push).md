@@ -95,6 +95,6 @@ mqtt:
 ```
 Nach erfolgreicher Einrichtung stehen folgende Sensoren zur Verfügung:
 - Hausleistung Echtzeit (Skript)
-- Phase A (Skript)
-- Phase B (Skript)
-- Phase C (Skript)
+- Leistung Phase A (Skript)
+- Leistung Phase B (Skript)
+- Leistung Phase C (Skript)
