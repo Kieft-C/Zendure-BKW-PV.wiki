@@ -25,20 +25,13 @@ Bevor du startest, stelle sicher, dass Folgendes erfüllt ist:
 
 Die Zendure-Integration unterscheidet bei der Umschaltung auf lokales MQTT zwischen zwei Technologien. Das solltest du kennen, **bevor** du dich mit Bluetooth beschäftigst:
 
-| Gerät | Umschaltung Cloud → Lokal | Quelle/Sicherheit |
+| Gerät | Umschaltung Cloud → Lokal | Klarheit |
 |---|---|---|
-| Hub 1200 | Bluetooth (BLE) | community-bestätigt |
-| Hub 2000 | Bluetooth (BLE) | community-bestätigt |
-| AIO 2400 | Bluetooth (BLE) | community-bestätigt |
-| Hyper 2000 / Ace 1500 | Bluetooth (BLE) | community-bestätigt |
+| Hub1200, Hub2000, AIO2400, Hyper2000, ACE1500 | Bluetooth (BLE) | rel. gesichert |
 | SolarFlow 800 (ohne Zusatz) | Bluetooth (BLE) | ⚠️ nur eine Community-Quelle, nicht offiziell gegengeprüft |
-| SolarFlow 800 Pro | ZenSDK, kein Bluetooth | community-bestätigt |
-| SolarFlow 2400 AC | ZenSDK, kein Bluetooth | community-bestätigt |
-| SolarFlow 800 Plus | vermutlich ZenSDK | ⚠️ nicht bestätigt, gleiche Geräte-Generation wie Pro/2400 AC |
-| SolarFlow 1600 AC+, 2400 AC+, 2400 Pro (2026er Generation) | vermutlich ZenSDK | ⚠️ nicht bestätigt, neuere Generation als Pro/2400 AC |
+| SolarFlow 800 Pro, 2400AC, 800 Plus | ZenSDK, kein Bluetooth | rel. gesichert |
+| SolarFlow 1600 AC+, 2400 AC+, 2400 Pro (2026er Generation) | ZenSDK, kein Bluetooth | ⚠️ nicht bestätigt, neuere Generation als Pro/2400 AC |
 
-> Die Einordnung für die älteren Geräte (Hub/AIO/Hyper, SF800 Pro, SF2400 AC) stammt aus der Community-Troubleshoot-Seite dieses Wikis. Für das einfache SF800 sowie alle 2026er-Geräte gibt es aktuell **keine zweite, unabhängige Bestätigung** – bei Unsicherheit lieber vorab in der [offiziellen Zendure-HA-Doku](https://github.com/Zendure/Zendure-HA/wiki) oder im [Zendure-Forum](https://forum.zendure.com/) nachfragen.
->
 > Mehr zu ZenSDK: <https://github.com/Zendure/zenSDK/blob/main/docs/de.md>
 
 Prüfe also zuerst, zu welcher Gruppe dein Gerät gehört – das entscheidet, ob du überhaupt einen Bluetooth-Stick brauchst oder die Zusatz BLE Tool Web-Seite von FireSon nutzen kannst.
@@ -189,9 +182,11 @@ Diese Meldung taucht auf, wenn das Gerät versucht, sich lokal mit MQTT zu verbi
 3. Erneut unter „Personen → Benutzer" prüfen, ob der Benutzer jetzt angelegt wurde.
 4. Ist das der Fall, die Umschaltung von **Cloud → Lokal** erneut durchführen.
 
+> den Benutzer NICHT manuell anlegen, weder in Mosquitto noch in der Benutzer Übersicht, die Integration selbst muss dies anlegen beim setup.
+
 ### 6.2 Bluetooth-Verbindung wird nicht oder nur sporadisch angezeigt
 
-⚠️ Dieses Problem betrifft nur Geräte mit **Bluetooth-Umschaltung** (siehe Tabelle in Kapitel 1) – Geräte mit ZenSDK sind davon nicht betroffen, da sie kein Bluetooth nutzen.
+Dieses Problem betrifft nur Geräte mit **Bluetooth-Umschaltung** (siehe Tabelle in Kapitel 1) – Geräte mit ZenSDK sind davon nicht betroffen, da sie kein Bluetooth nutzen.
 
 Die häufigste Ursache ist **Reichweite**: Der Bluetooth-Stick ist zu weit vom Zendure-Gerät entfernt oder es gibt Störungen (Wände, Metall, andere 2,4-GHz-Geräte).
 
@@ -205,7 +200,7 @@ Die häufigste Ursache ist **Reichweite**: Der Bluetooth-Stick ist zu weit vom Z
 
 FireSon hat für genau diesen Fall eine kleine, browserbasierte Web-App entwickelt, mit der du ein Gerät mit Bluetooth-Umschaltung **direkt über Bluetooth deines Smartphones/Laptops** auf einen lokalen MQTT-Server umschalten kannst – unabhängig vom Bluetooth-Stick deines HA-Servers.
 
-- 🚀 Live-App (läuft direkt im Browser, nutzt Web-Bluetooth): <https://fireson.github.io/ZendureBle/>
+- Live-App (läuft direkt im Browser, nutzt Bluetooth vom Telefon): <https://fireson.github.io/ZendureBle/>
 - Quellcode: <https://github.com/FireSon/ZendureBle>
 
 **So funktioniert es:**
@@ -215,8 +210,6 @@ FireSon hat für genau diesen Fall eine kleine, browserbasierte Web-App entwicke
    - **Mosquitto-AddOn:** den angezeigten Benutzernamen als Benutzer in Home Assistant anlegen (genau wie bei der regulären Umschaltung über die Integration).
 3. Verbinde dich per Web-Bluetooth mit dem Zendure-Gerät und trage die MQTT-Zieldaten (Server, Port, Zugangsdaten) ein.
 4. Nach erfolgreicher Umschaltung kommuniziert das Gerät wie gewohnt per WLAN/MQTT mit deinem lokalen Server – die Zendure-Integration erkennt es genauso wie bei einer Umschaltung über den HA-eigenen Bluetooth-Stick.
-
-> 💡 **Praktisch bei:** großen Häusern/Gärten, Geräten im Keller oder Garage weit vom HA-Server entfernt, oder wenn du gar keinen Bluetooth-Stick am HA-Server betreiben möchtest.
 
 ### 6.3 Umschaltung schlägt fehl oder hängt
 
@@ -261,15 +254,15 @@ Die Integration wurde überarbeitet, sodass ein fehlgeschlagenes Setup nicht meh
 4. Zendure-Integration erneut über „Geräte & Dienste" hinzufügen.
 5. Nach 5–10 Minuten das Debug-Log wieder deaktivieren – dann liegen genug Daten vor.
 6. Über dein GitHub-Konto (das du ohnehin für HACS hast) ein neues Issue eröffnen:
-   👉 <https://github.com/Zendure/Zendure-HA/issues/new/choose>
+   <https://github.com/Zendure/Zendure-HA/issues/new/choose>
 7. Problem möglichst genau, aber kurz beschreiben und das Debug-Log anhängen.
 
 ---
 
 ## Weiterführende Links
 
-- 📖 [Ausführliche Troubleshoot-Sammlung](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
-- 📖 [Offizielle Zendure-HA Wiki](https://github.com/Zendure/Zendure-HA/wiki)
-- 📖 [ZenSDK-Dokumentation (deutsch)](https://github.com/Zendure/zenSDK/blob/main/docs/de.md)
-- 🌐 [ZendureBle – browserbasierte BLE-Umschaltung für Legacy-Geräte](https://github.com/FireSon/ZendureBle) ([Live-App](https://fireson.github.io/ZendureBle/))
-- 📋 [Zendure Geräte-Übersicht & Technikvergleich (Community, surfer1264)](https://github.com/surfer1264/ZendureWiki/wiki/Links) – Erscheinungsjahre, Akku-Kompatibilität, technische Daten aller Zendure-Hubs
+- [Ausführliche Troubleshoot-Sammlung](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
+- [Offizielle Zendure-HA Wiki](https://github.com/Zendure/Zendure-HA/wiki)
+- [ZenSDK-Dokumentation (deutsch)](https://github.com/Zendure/zenSDK/blob/main/docs/de.md)
+- [ZendureBle – browserbasierte BLE-Umschaltung für Legacy-Geräte](https://github.com/FireSon/ZendureBle) ([Live-App](https://fireson.github.io/ZendureBle/))
+- [Zendure Geräte-Übersicht & Technikvergleich (Community, surfer1264)](https://github.com/surfer1264/ZendureWiki/wiki/Links) – Erscheinungsjahre, Akku-Kompatibilität, technische Daten aller Zendure-Hubs
