@@ -1,8 +1,8 @@
 ### TroubleShot Sammlung:
 
 #### Integration scheint zu funktionieren, aber mein xtes Gerät wird nicht angezeigt
-Die Geräte dürfen **nicht **den selben Namen haben.<br>
-Wenn man zwei Geräte in der Integration nutzen möchte, muss man diese vorab in der officiellen Zendure App umbenennen .<br>
+Die Geräte dürfen **nicht** den selben Namen haben.<br>
+Wenn man zwei Geräte in der Integration nutzen möchte, muss man diese vorab in der offiziellen Zendure App umbenennen.<br>
 Zusätzlich vermeide Sonderzeichen bei der Namensgebung. Klein-, Großschreibung und Zahlen sollten kein Problem sein.
 
 ***
@@ -42,10 +42,10 @@ Mindestens benötigt werden:
 - Überschuss-Laden ist aktiv: Wenn Überschuss erkannt wird, lädt er das Gerät mit dieser Leistung
 
 "smart discharging"
-- wie „Smart“, jedoch Überschuss-Laden deaktiviert
+- wie „Smart", jedoch Überschuss-Laden deaktiviert
 
 "smart charging"
-- wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss-Laden aktiv
+- wie „Smart", jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss-Laden aktiv
 
 ***
 
@@ -60,7 +60,7 @@ Wenn ein Gerät den SOC-Min-Grenzwert erreicht hat, wird es nicht mehr für die 
 Zum Entladen der Geräte wird in der Reihenfolge des größten relativen SOC gearbeitet.
 Zum Laden der Geräte wird in der Reihenfolge des kleinsten relativen SOC gearbeitet.
 
-Auf diese Weise bleibt die maximale „Spitzenleistung“ so lange wie möglich verfügbar.
+Auf diese Weise bleibt die maximale „Spitzenleistung" so lange wie möglich verfügbar.
 (Achtung: Stand ist ggf. ab Version 1.2.X nicht mehr vollständig korrekt)
 
 ***
@@ -70,7 +70,7 @@ Auf diese Weise bleibt die maximale „Spitzenleistung“ so lange wie möglich 
 - einfachste Lösung: Abstand verringern und/oder Fenster/Türen öffnen bei der Umschaltung von Cloud zu lokal
 - mittels https://github.com/agittins/bermuda kann man die Geräte-Signalstärke via RSSI-Angabe besser einschätzen<br>
 <img width="335" height="90" alt="{A66A49C1-32CB-4A41-8F61-CFCB57A9FFB6}" src="https://github.com/user-attachments/assets/3d92447b-fff3-45e1-94bc-3640b2361d96" /><br>
-
+- kein Bluetooth-Stick vorhanden oder Gerät zu weit vom HA-Server entfernt? Alternative: [ZendureBle](https://github.com/FireSon/ZendureBle) – browserbasierte Umschaltung per Bluetooth vom Smartphone/Laptop aus
 
 ***
 
@@ -105,6 +105,7 @@ mit Einführung des Zendure-API-Tokens ist die Integration nicht mehr mit dem Zw
   - steht bei dem Zendure Kopf Gerät eine Bluetooth MAC-Adresse? Dies ist das Zeichen, dass die BLE Verbindung vorhanden ist
   - ist die Entität "Verbindungsstatus: Verbunden" bei Cloud? falls nein -> Integration neu konfigurieren und Daten prüfen 
 <img width="371" height="59" alt="{8784A806-DF82-46F7-80EC-D7CD00DFD37C}" src="https://github.com/user-attachments/assets/b4410c86-2b52-4c22-af49-279d14150a18" />
+- betrifft nur Geräte mit Bluetooth-Umschaltung (Hub1200, Hub2000, AIO2400, Hyper2000, ACE1500, SF800) – bei ZenSDK-Geräten (SF800 Pro, 2400AC, 800 Plus) entfällt dieser Schritt komplett
 
 ***
 
@@ -112,6 +113,13 @@ mit Einführung des Zendure-API-Tokens ist die Integration nicht mehr mit dem Zw
   - ZenSDK ist die neue Kommunikationsart um die lokale Kommunikation via MQTT herzustellen, ohne Umstellung via Bluetooth
   - SF800 Pro & 2400AC können ZenSDK und vermutlich alle zukünftigen Zendure Geräte
   - HUB1200, HUB2000, AIO2400, HYPER2000 und SF800 benötigen eine Bluetooth Verbindung für die Umstellung auf lokales MQTT und sind nicht ZenSDK kompatibel
+
+***
+
+#### Mosquitto-Log zeigt "no shared cipher" / "Protocol error" nach einem Firmware-Update, alle Entitäten liefern keine Daten mehr
+- **Ursache:** kein Zertifikatsproblem, sondern reines Cipher-Negotiation-Problem – neuere Firmware verbindet lokal jetzt verschlüsselt auf Port 8883 (EU-Vorgabe EN 18031), Standard-Mosquitto bietet dafür keine passende Cipher-Suite an
+- **Lösung:** selbstsigniertes RSA-Zertifikat für Mosquitto hinterlegen (Gerät validiert das Zertifikat nicht) – HA-eigene MQTT-Integration bleibt unberührt (läuft weiter auf Port 1883), kein neues Pairing nötig
+- Ausführliche Schritt-für-Schritt-Anleitung: **[Troubleshoot: „Protocol error" im Mosquitto-Log nach Zendure-Firmware-Update](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/%E2%80%9EProtocol-error%22-im-Mosquitto%E2%80%90Log-nach-Zendure%E2%80%90Firmware%E2%80%90Update-(KW26-27-in-2026))**
 
 ***
 
@@ -125,6 +133,8 @@ Dann ist es hilfreich, ein Debug-Log zu erstellen und in GitHub ein Issue zu er�
 6. jeder hat mit der Nutzung von HACS ein Profil bei GitHub, damit könnt ihr euch einloggen
 7. "New Issue" erstellen mit: https://github.com/Zendure/Zendure-HA/issues/new/choose
 8. Problem dort möglichst genau, aber dennoch kurz beschreiben und Debug-Log anhängen
+
+> Falls du dabei komplett feststeckst, hat der Entwickler selbst einen allgemeinen Diagnose-Ablauf veröffentlicht (Cloud-Verbindung aufbauen → Fusegroup setzen → Firmware prüfen → BLE-MAC-Adresse prüfen → Verbindungsstatus prüfen → 10 Minuten warten → Manual Power testen → Smart Matching testen), den du bei anhaltenden Problemen Schritt für Schritt durchgehen kannst: [Offizielle Troubleshooting-Seite](https://github.com/Zendure/Zendure-HA/wiki/Troubleshooting)
 
 ***
 
@@ -155,3 +165,5 @@ Zusatzinfo: zusätzlich sollte bei dem Setup herstellen, dass mqtt logging aktiv
 3. NeuLaden der Zendure Integration via dreiPunkte Menü bei Geräte&Dienste
 4. Check in Einstellungen -> Personen -> Benutzer ob das Device XXXXX angelegt wurde, falls ja:
 5. Umschaltung von Communication CLOUD zu LOCAL durchführen
+
+> den Benutzer NICHT manuell anlegen, weder in Mosquitto noch in der Benutzer Übersicht, die Integration selbst muss dies anlegen beim setup.
