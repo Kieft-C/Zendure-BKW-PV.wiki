@@ -108,7 +108,7 @@ Nach korrekter Eingabe und Bestätigung sollten deine Geräte in einer Liste ers
 ### Angelegte Geräte
 Nach der Einrichtung werden folgende Geräte-Typen getrennt angelegt:
 
-- **Zendure Manager** – zentrale Steuerungslogik, siehe Betriebsmodi weiter unten
+- **Zendure Manager** – zentrale Steuerungslogik, siehe Abschnitt „Der Zendure Manager und seine Betriebsmodi" weiter unten
 - **jeder Akku** einzeln
 - **jedes „Kopf"-Gerät** (z. B. Hyper, SF800) einzeln
 
@@ -121,6 +121,28 @@ So gehst du vor:
 4. Steht ein Gerät allein auf seiner Phase, wähle „Gerät hat eigenen Stromkreis/eigene Phase".
 
 <img width="230" height="425" alt="{BB79CC01-1AA5-4A49-903C-B1EB928BD467}" src="https://github.com/user-attachments/assets/3a22a69d-ae57-43ee-acfa-7022cafbe4c5" />
+
+### Der Zendure Manager und seine Betriebsmodi
+
+Sobald die Fusegroups gesetzt sind, die Integration grundsätzlich läuft und (falls gewünscht) ein P1-Sensor zum Netzabgleich hinterlegt ist, stehen über den **Zendure Manager** verschiedene Modi zur Steuerung deiner Geräte bereit. Über dessen Entität `select.zendure_manager_operation` (bzw. „Betriebsmodus" in der deutschen Übersetzung) wählst du, wie gesteuert wird. Folgende Modi stehen zur Verfügung:
+
+| Modus | Bedeutung |
+|---|---|
+| **Aus / None** | Der Zendure Manager greift nicht ein – die Geräte laufen nach ihren eigenen, in der Zendure-App eingestellten Programmen. |
+| **Smarte Leistungsregelung / Smart Matching (CT-Modus)** | **Der Standardmodus** für die Nulleinspeiseregelung. Der Manager gleicht die Leistung laufend anhand deines P1-/Netz-Sensors ab, sodass möglichst nichts unnötig ins Netz eingespeist wird. |
+| **Manuelle Leistungsregelung / Manual Power** | Du gibst direkt einen festen Watt-Wert vor (z. B. über eine Automation oder ein Helper-Entity), den der Manager an die Geräte weitergibt – nützlich zum Testen oder für eigene Steuerlogiken. |
+| **Smartes Laden / Smart Charging** | Es wird nur geladen, auch wenn gerade nicht genug PV-Überschuss vorhanden wäre – sinnvoll z. B. um in einer günstigen Strompreisphase gezielt zu laden. |
+| **Smartes Entladen / Smart Discharging** | Es wird nur entladen, selbst wenn eigentlich Solarleistung zum Laden verfügbar wäre – sinnvoll z. B. um Batteriekapazität vor einer teuren Netzbezugsphase gezielt freizugeben. |
+
+> ℹ️ **Praxis-Tipp:** Bei stark wechselnder Sonneneinstrahlung (viele Wolken) kann der Standard-Smart-Matching-Modus häufig zwischen Laden/Entladen hin- und herspringen. In solchen Fällen kann es sinnvoll sein, tagsüber gezielt „Smartes Laden" und abends „Smarte Leistungsregelung" bzw. „Smartes Entladen" zu nutzen, um unnötiges Hin-und-Her-Schalten zu vermeiden.
+
+Der Zendure Manager liefert außerdem eigene Sensoren, u. a.:
+- **Verfügbare Energie / Available Energy** – wie viel Energie aktuell in deinem System gespeichert ist
+- **Global SOC** – der gewichtete Ladezustand über alle Online-Geräte hinweg
+- **Leistung / Power** – die aktuell vom Manager gesteuerte Gesamtleistung
+
+**Warum das Ganze über Home Assistant statt direkt in der Zendure-App?**
+Die Zendure-App erlaubt dir nur, zwischen ihren fest vorgegebenen Programmen zu wählen. Da der Zendure Manager aber eine ganz normale Home-Assistant-Entität ist, kannst du ihn mit **allem anderen in deinem Smart Home kombinieren**: Automationen, die je nach Strompreis, Tageszeit, Wetterprognose oder dem Zustand ganz anderer Geräte den Modus wechseln; Zusammenspiel mit weiteren Entitäten (z. B. Wärmepumpe, Wallbox, andere Batteriespeicher); oder einfache, selbst gebaute Regellogiken, die so in der Zendure-App gar nicht abbildbar wären. Das ist letztlich der Kernvorteil dieser Integration gegenüber der reinen Herstellersteuerung – es gibt darüber hinaus noch viele weitere Einstellmöglichkeiten und Optionen in der Integration, die hier nicht alle im Detail behandelt werden können.
 
 ---
 
