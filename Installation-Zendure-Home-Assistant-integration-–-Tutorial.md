@@ -244,6 +244,21 @@ Die Integration wurde überarbeitet, sodass ein fehlgeschlagenes Setup nicht meh
 - **Überschuss-Laden hängt bei 50 W oder startet nicht:** Vermutlich wurden benötigte Sensoren/Entitäten deaktiviert (u. a. `gridInputPower`, `outputHomePower`, `packInputPower`, `outputPackPower`, `socLimit`, `outputLimit`, `inputLimit`, `minSoc`, `socSet`, `socStatus`, `pass`, `electricLevel`, `acMode`, `hemsState`, ggf. `solarInputPower`, `gridOffPower`).
 - **Nach einem Update funktioniert plötzlich nichts mehr:** Meist ein Upgrade von einer sehr alten Version – seit Einführung des API-Tokens ist das alte Zwei-Account-Modell nicht mehr kompatibel. Integration entfernen (aus „Geräte & Dienste" **und** HACS) und komplett neu einrichten.
 
+### 6.6 „no shared cipher" / „Protocol error" im Mosquitto-Log nach einem Firmware-Update
+
+Wenn nach einem **Firmware-Update deines Zendure-Geräts** (z. B. Hyper 2000) plötzlich alle Entitäten keine Daten mehr liefern und im Mosquitto-Log Meldungen wie
+
+```
+OpenSSL Error while trying to get the error[0]: error:0A0000C1:SSL routines::no shared cipher
+Client <IP> disconnected: Protocol error.
+```
+
+auftauchen, liegt das **nicht** an einem Zertifikatsproblem, sondern an einer neuen TLS-Pflicht: Neuere Firmware verbindet sich lokal jetzt verschlüsselt auf **Port 8883** (EU-Vorgabe EN 18031), und der Standard-Mosquitto-Broker bietet dafür noch keine passende Cipher-Suite an.
+
+**Kurzlösung:** Dem Mosquitto-Broker ein selbstsigniertes RSA-Zertifikat hinterlegen (das Gerät verbindet sich per IP und validiert das Zertifikat nicht). Die HA-eigene MQTT-Integration bleibt davon unberührt, da sie weiterhin unverschlüsselt auf Port 1883 läuft – ein erneutes Pairing ist nicht nötig, das Gerät verbindet sich automatisch neu, sobald der Broker akzeptiert wird.
+
+Ausführliche Schritt-für-Schritt-Anleitung inkl. Verbindungstest: **[Troubleshoot: TLS-Cipher-Fehler bei lokalem MQTT](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/%E2%80%9EProtocol-error%22-im-Mosquitto%E2%80%90Log-nach-Zendure%E2%80%90Firmware%E2%80%90Update-(KW26-27-in-2026))**
+
 ---
 
 ## 7. Wenn gar nichts hilft: Debug-Log erstellen und Issue eröffnen
