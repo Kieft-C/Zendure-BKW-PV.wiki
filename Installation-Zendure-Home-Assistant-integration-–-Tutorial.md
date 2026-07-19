@@ -28,9 +28,9 @@ Die Zendure-Integration unterscheidet bei der Umschaltung auf lokales MQTT zwisc
 | Gerät | Umschaltung Cloud → Lokal | Klarheit |
 |---|---|---|
 | Hub1200, Hub2000, AIO2400, Hyper2000, ACE1500 | Bluetooth (BLE) | rel. gesichert |
-| SolarFlow 800 (ohne Zusatz) | Bluetooth (BLE) | ⚠️ nur eine Community-Quelle, nicht offiziell gegengeprüft |
+| SolarFlow 800 (ohne Zusatz) | Bluetooth (BLE) | nur eine Community-Quelle, nicht offiziell gegengeprüft |
 | SolarFlow 800 Pro, 2400AC, 800 Plus | ZenSDK, kein Bluetooth | rel. gesichert |
-| SolarFlow 1600 AC+, 2400 AC+, 2400 Pro (2026er Generation) | ZenSDK, kein Bluetooth | ⚠️ nicht bestätigt, neuere Generation als Pro/2400 AC |
+| SolarFlow 1600 AC+, 2400 AC+, 2400 Pro (2026er Generation) | ZenSDK, kein Bluetooth | rel. gesichert |
 
 > Mehr zu ZenSDK: <https://github.com/Zendure/zenSDK/blob/main/docs/de.md>
 
@@ -40,7 +40,7 @@ Prüfe also zuerst, zu welcher Gruppe dein Gerät gehört – das entscheidet, o
 ## 2. Schritt 1 – HACS installieren (falls noch nicht vorhanden)
 
 Falls HACS bei dir noch nicht läuft, folge dieser Anleitung:
-👉 <https://hobbyblogging.de/home-assistant-hacs-installation>
+ <https://hobbyblogging.de/home-assistant-hacs-installation>
 
 ---
 
@@ -71,7 +71,7 @@ Im folgenden Konfigurationsdialog werden mehrere Angaben abgefragt:
 ### Zendure-Token
 - Den API-Token findest du in der **Zendure-App**: Profil → **„Autorisierung Cloud-Schlüssel"**.
 - Der Token wird für dich erstellt – **niemals mit anderen teilen.**
-- ⚠️ **Wichtig:** Der Token muss aus dem Zendure-**Hauptaccount** stammen, in dem die Geräte registriert sind – **nicht** aus einem Zweitaccount (z. B. falls du die Integration früher noch ohne Token, mit einem separaten Account genutzt hast).
+- **Wichtig:** Der Token muss aus dem Zendure-**Hauptaccount** stammen, in dem die Geräte registriert sind – **nicht** aus einem Zweitaccount (z. B. falls du die Integration früher noch ohne Token, mit einem separaten Account genutzt hast).
 
 ### P1-Sensor für Smart Matching
 - Wird nur benötigt, wenn du nicht nur Daten anzeigen, sondern auch eine **Nulleinspeiseregelung** nutzen willst.
@@ -86,7 +86,7 @@ Im folgenden Konfigurationsdialog werden mehrere Angaben abgefragt:
 ### Lokalen Mosquitto-MQTT-AddOn verwenden
 Nur aktivieren, wenn du dich **von der Zendure-Cloud abkoppeln** möchtest.
 
-> ⚠️ **Für Einsteiger nicht empfohlen** – dieser Schritt braucht etwas mehr technisches Verständnis. Wenn du unsicher bist, überspringe ihn zunächst und betreibe die Integration erst eine Weile über die Cloud.
+> **Für Einsteiger nicht empfohlen** – dieser Schritt braucht etwas mehr technisches Verständnis. Wenn du unsicher bist, überspringe ihn zunächst und betreibe die Integration erst eine Weile über die Cloud.
 Voraussetzung: Das **Mosquitto MQTT-AddOn** muss vorher installiert sein → <https://www.home-assistant.io/integrations/mqtt/>
 Wenn aktiviert, fragt ein weiteres Fenster folgende Daten ab:
 
@@ -103,7 +103,7 @@ Wenn aktiviert, fragt ein weiteres Fenster folgende Daten ab:
 
 Nach korrekter Eingabe und Bestätigung sollten deine Geräte in einer Liste erscheinen.
 
-> 🔍 **Prüf-Tipp:** Mit dem [MQTT Explorer](https://mqtt-explorer.com/) kannst du kontrollieren, ob Daten vom HA-Server korrekt ankommen.
+> **Prüf-Tipp:** Mit dem [MQTT Explorer](https://mqtt-explorer.com/) kannst du kontrollieren, ob Daten vom HA-Server korrekt ankommen.
 
 ### Angelegte Geräte
 Nach der Einrichtung werden folgende Geräte-Typen getrennt angelegt:
