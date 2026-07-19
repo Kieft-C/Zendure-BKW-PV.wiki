@@ -21,6 +21,8 @@
 
 #### Zendure HA Intergration Tutorial [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial)
 
+#### [Troubleshoot: TLS-Cipher-Fehler bei lokalem MQTT nach Update Zendure KW26/27 2026](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/%E2%80%9EProtocol-error%22-im-Mosquitto%E2%80%90Log-nach-Zendure%E2%80%90Firmware%E2%80%90Update-(KW26-27-in-2026))
+
 #### Zendure HA Integration TroubleShoot Sammlung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
 #### Zendure (HA) MQTT Entitäten Auflistung [LINK](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entit%C3%A4ten-Auflistung)
