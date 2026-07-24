@@ -28,8 +28,7 @@ Die Zendure-Integration unterscheidet bei der Umschaltung auf lokales MQTT zwisc
 | Gerät | Umschaltung Cloud → Lokal | Klarheit |
 |---|---|---|
 | Hub1200, Hub2000, AIO2400, Hyper2000, ACE1500 | Bluetooth (BLE) | rel. gesichert |
-| SolarFlow 800 (ohne Zusatz) | Bluetooth (BLE) | nur eine Community-Quelle, nicht offiziell gegengeprüft |
-| SolarFlow 800 Pro, 2400AC, 800 Plus | ZenSDK, kein Bluetooth | rel. gesichert |
+| SolarFlow 800, 800 Pro, 2400AC, 800 Plus | ZenSDK, kein Bluetooth | rel. gesichert |
 | SolarFlow 1600 AC+, 2400 AC+, 2400 Pro (2026er Generation) | ZenSDK, kein Bluetooth | rel. gesichert |
 
 > Mehr zu ZenSDK: <https://github.com/Zendure/zenSDK/blob/main/docs/de.md>
