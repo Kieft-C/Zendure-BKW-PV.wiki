@@ -177,9 +177,10 @@ Die Entität **„Verbindungsstatus"** (ab Version 1.1.4) zeigt dir, ob die Umsc
 
 | Wert | Bedeutung |
 |---|---|
-| `0` | Unbekannt |
-| `1` | HEMS |
-| `2` | Keine Sicherungsgruppe |
+| `0` | Offline / nie gesehen |
+| `1` | SoC-Status leer |
+| `2` | HEMS aktiv |
+| `3` | Fuse-Group „unused" |
 | `10` | Verbunden (Cloud) |
 | `11` | Verbunden (Lokal) |
 | `12` | Verbunden (ZenSDK) |
